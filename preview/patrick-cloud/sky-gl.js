@@ -26,27 +26,27 @@
     ' vec2 uv=gl_FragCoord.xy/uRes.xy;',
     ' float asp=uRes.x/uRes.y;',
     ' vec2 m=uMouse;',
-    // sky gradient: warmer low, deep blue high; uGrade shifts toward dusk
-    ' vec3 top=mix(vec3(0.21,0.47,0.84),vec3(0.17,0.24,0.52),uGrade);',
-    ' vec3 bot=mix(vec3(0.82,0.91,0.99),vec3(0.98,0.78,0.72),uGrade);',
+    // sky gradient: warmer low, deep blue high; uGrade shifts toward a dramatic dusk
+    ' vec3 top=mix(vec3(0.21,0.47,0.84),vec3(0.08,0.09,0.30),uGrade);',
+    ' vec3 bot=mix(vec3(0.82,0.91,0.99),vec3(1.0,0.52,0.40),uGrade);',
     ' vec3 col=mix(bot,top,clamp(uv.y*1.08,0.,1.));',
-    // sun position (upper right), nudged by the cursor
-    ' vec2 sun=vec2(0.74+m.x*0.06,0.74+m.y*0.05);',
+    // sun position (upper right), nudged by the cursor; sinks toward the horizon at dusk
+    ' vec2 sun=vec2(0.74+m.x*0.06,0.74-uGrade*0.30+m.y*0.05);',
     ' vec2 d=vec2((uv.x-sun.x)*asp,uv.y-sun.y);',
     ' float sd=length(d);',
-    ' vec3 sunCol=mix(vec3(1.0,0.90,0.60),vec3(1.0,0.70,0.42),uGrade);',
+    ' vec3 sunCol=mix(vec3(1.0,0.90,0.60),vec3(1.0,0.48,0.28),uGrade);',
     ' col+=sunCol*smoothstep(0.30,0.0,sd)*0.45;',          // soft golden halo
     ' col+=sunCol*smoothstep(0.12,0.015,sd)*0.8;',         // inner glow
     ' col+=vec3(1.0,0.97,0.88)*smoothstep(0.038,0.0,sd);', // tight disc',
     // cloud field: domain-warped fbm scrolling, parallaxed by the cursor
-    ' vec2 q=vec2(uv.x*asp,uv.y)*1.85;',
-    ' q+=vec2(uTime*0.016,uTime*0.004);',
+    ' vec2 q=vec2(uv.x*asp,uv.y)*1.7;',
+    ' q+=vec2(uTime*0.028,uTime*0.008);',                   // faster drift
     ' q+=m*0.12;',
-    ' float warp=fbm(q*0.55+uTime*0.012);',
-    ' float f=fbm(q+warp*1.1);',
-    ' f=f*1.35-0.12;',                                      // more contrast / billow
-    ' float lower=smoothstep(0.95,0.14,uv.y);',             // more cloud low, clear up high
-    ' float cl=smoothstep(0.50,0.74,f)*lower;',
+    ' float warp=fbm(q*0.55+uTime*0.022);',
+    ' float f=fbm(q+warp*1.25);',
+    ' f=f*1.42-0.10;',                                      // more contrast / billow
+    ' float lower=smoothstep(1.02,0.12,uv.y);',             // cloudier, fuller sky
+    ' float cl=smoothstep(0.42,0.70,f)*lower;',
     // light the clouds toward the sun: bright rims, cooler shadowed bellies
     ' float lit=smoothstep(0.62,0.0,sd);',
     ' vec3 cloudCol=mix(vec3(0.99,0.995,1.0),sunCol,lit*0.55);',
