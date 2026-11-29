@@ -314,3 +314,8 @@ body{visibility:visible}
   .hero-media img{animation:none;opacity:1;filter:none}
   .hero-inner .label,.hero-title,.hero-aside{animation:none;opacity:1;transform:none}
 }
+
+/* Live WebGL analog-film overlay on the hero photo (screen-blended, progressive) */
+.hero-media .fx-gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease;pointer-events:none;mix-blend-mode:screen}
+.hero.gl-active .hero-media .fx-gl{opacity:1}
+@media (prefers-reduced-motion: reduce){.hero-media .fx-gl{transition:none}}
