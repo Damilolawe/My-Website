@@ -258,3 +258,9 @@ body{visibility:visible}
 .album-art.playing .tonearm{animation:kb-drop 1.1s cubic-bezier(.34,.68,.3,1) both}
 @keyframes kb-drop{0%{transform:rotate(-34deg)}52%{transform:rotate(-34deg)}100%{transform:rotate(-8deg)}}
 @media(prefers-reduced-motion:reduce){.album-art.playing .tonearm{animation:none;transform:rotate(-8deg)}}
+
+/* Live WebGL editorial raking-light backdrop (progressive enhancement; stays light) */
+.fx-gl{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:0;transition:opacity 1.3s ease;pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.hero.gl-active .fx-gl{opacity:1}
+@media (prefers-reduced-motion: reduce){.fx-gl{transition:none}}
