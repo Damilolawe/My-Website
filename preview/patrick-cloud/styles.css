@@ -567,3 +567,14 @@ body{visibility:visible}
   .hero::after{display:none}
   .hero .sun{animation:none;translate:0 0;scale:1;opacity:1}
 }
+
+/* ============================================================
+   PREMIUM: live volumetric WebGL sky (sky-gl.js)
+   The generative GLSL cloud/sun backdrop sits behind the hero. When it
+   initialises, .gl-active hides the flat SVG sky it replaces. If WebGL
+   is unavailable the canvas stays empty and the SVG sky shows as before.
+   ============================================================ */
+.sky-gl{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1s ease-out}
+.hero.gl-active .sky-gl{opacity:1}
+.hero.gl-active .scene{opacity:0;transition:opacity .6s ease-out}
+@media(prefers-reduced-motion:reduce){.sky-gl{transition:none}.hero.gl-active .scene{transition:none}}
