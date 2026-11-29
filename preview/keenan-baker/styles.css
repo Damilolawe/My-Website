@@ -264,3 +264,24 @@ body{visibility:visible}
 .hero-inner{position:relative;z-index:1}
 .hero.gl-active .fx-gl{opacity:1}
 @media (prefers-reduced-motion: reduce){.fx-gl{transition:none}}
+
+
+/* ── Accessibility & interaction audit pass ──────────────────────────── */
+:root{color-scheme:light}
+html{-webkit-tap-highlight-color:rgba(0,0,0,0)}
+a,button,[role="button"],input,select,textarea,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid #7e2639;outline-offset:3px;border-radius:3px}
+/* minimum 24px interactive targets (WCAG 2.2 Target Size) */
+nav a,#nav a,.nav a,.nav-links a,.site-nav a{display:inline-flex;align-items:center;min-height:24px}
+.burger,.nav-toggle,button[aria-label="Menu"]{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+
+/* standalone footer nav + CTA links meet the 24px target size.
+   Inline links inside prose (.credit, .photo-credit, .concept-note, .book-note)
+   are intentionally left alone per the WCAG 2.5.8 inline exception. */
+.footer-links a,.flinks a{display:inline-flex;align-items:center;min-height:24px}
+.watch-copy a{display:inline-flex;align-items:center;min-height:24px}
+
+/* skip-link target: programmatically focusable, no visible ring (not tab-reachable) */
+main[tabindex="-1"]:focus{outline:none}

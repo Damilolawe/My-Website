@@ -362,3 +362,28 @@ body{visibility:visible}
   .hero.gl-active .hero-copy::before{content:"";position:absolute;inset:-8% -12%;z-index:-1;
     background:radial-gradient(75% 62% at 32% 46%,rgba(7,8,14,.86),rgba(7,8,14,.45) 58%,transparent);pointer-events:none}
 }
+
+
+/* ── Accessibility & interaction audit pass ──────────────────────────── */
+:root{color-scheme:dark}
+html{-webkit-tap-highlight-color:rgba(0,0,0,0)}
+a,button,[role="button"],input,select,textarea,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid #2fe6ff;outline-offset:3px;border-radius:3px}
+/* minimum 24px interactive targets (WCAG 2.2 Target Size) */
+nav a,#nav a,.nav a,.nav-links a,.site-nav a{display:inline-flex;align-items:center;min-height:24px}
+.burger,.nav-toggle,button[aria-label="Menu"]{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:9999;padding:11px 18px;border-radius:8px;
+  background:#2fe6ff;color:#07080e;font-weight:600;text-decoration:none;transition:top .18s ease}
+.skip-link:focus{top:14px}
+@media (prefers-reduced-motion: reduce){.skip-link{transition:none}}
+
+/* standalone footer nav + CTA links meet the 24px target size.
+   Inline links inside prose (.credit, .photo-credit, .concept-note, .book-note)
+   are intentionally left alone per the WCAG 2.5.8 inline exception. */
+.footer-links a,.flinks a{display:inline-flex;align-items:center;min-height:24px}
+.screen-link{display:inline-flex;align-items:center;min-height:24px}
+
+/* skip-link target: programmatically focusable, no visible ring (not tab-reachable) */
+main[tabindex="-1"]:focus{outline:none}
