@@ -355,3 +355,9 @@ body{visibility:visible}
 .profile .profile-social{animation:tm-boot .5s ease-out .88s both}
 @keyframes tm-pop{0%{opacity:0;transform:scale(.6);box-shadow:0 0 0 0 rgba(198,241,53,.6)}60%{opacity:1;box-shadow:0 0 36px 6px rgba(198,241,53,.5)}100%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(198,241,53,0)}}
 @keyframes tm-boot{from{opacity:0;transform:translateY(14px)}}
+
+/* Live WebGL broadcast-signal hero backdrop (progressive enhancement) */
+.hero-fx{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;z-index:0;pointer-events:none;overflow:hidden}
+.hero-fx .fx-gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.hero-fx.gl-active .fx-gl{opacity:1}
+@media (prefers-reduced-motion: reduce){.hero-fx .fx-gl{transition:none}}
