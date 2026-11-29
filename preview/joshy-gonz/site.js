@@ -91,7 +91,10 @@
       var id = a.getAttribute('href');
       if (id.length < 2) return;
       var t = document.querySelector(id);
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        // move focus to the target so keyboard and screen-reader users follow the jump
+        if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+        t.focus({ preventScroll: true }); }
     });
   });
 })();

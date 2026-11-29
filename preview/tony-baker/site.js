@@ -31,7 +31,10 @@
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // move focus to the target so keyboard and screen-reader users follow the jump
+        if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+        t.focus({ preventScroll: true }); }
     });
   });
 })();
@@ -62,10 +65,17 @@
   var video = document.getElementById('tour-video');
   var fallback = document.getElementById('tour-graphic-fallback');
   if (!video || !fallback) return;
+  // Opt-in: only request a clip when data-src names one, so no 404 is fired by default.
+  var src = (video.getAttribute('data-src') || '').trim();
+  if (!src) return;
   function showVideo() { video.hidden = false; fallback.hidden = true; }
   function showFallback() { video.hidden = true; fallback.hidden = false; }
+  var source = document.createElement('source');
+  source.src = src;
+  source.type = video.getAttribute('data-type') || 'video/mp4';
+  source.addEventListener('error', showFallback);
   video.addEventListener('loadedmetadata', showVideo);
   video.addEventListener('error', showFallback);
-  video.querySelector('source').addEventListener('error', showFallback);
+  video.appendChild(source);
   if (video.readyState >= 1 && !video.error) showVideo();
 })();

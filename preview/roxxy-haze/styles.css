@@ -519,3 +519,33 @@ body{visibility:visible}
 .fx-gl{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
 .hero.gl-active .fx-gl{opacity:1}
 @media (prefers-reduced-motion: reduce){.fx-gl{transition:none}}
+
+
+/* ── Accessibility & interaction audit pass ──────────────────────────── */
+:root{color-scheme:light}
+html{-webkit-tap-highlight-color:rgba(0,0,0,0)}
+a,button,[role="button"],input,select,textarea,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid #ff3ea5;outline-offset:3px;border-radius:3px}
+/* minimum 24px interactive targets (WCAG 2.2 Target Size) */
+nav a,#nav a,.nav a,.nav-links a,.site-nav a{display:inline-flex;align-items:center;min-height:24px}
+.burger,.nav-toggle,button[aria-label="Menu"]{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:9999;padding:11px 18px;border-radius:8px;
+  background:#141018;color:#f4ecde;font-weight:600;text-decoration:none;transition:top .18s ease}
+.skip-link:focus{top:14px}
+@media (prefers-reduced-motion: reduce){.skip-link{transition:none}}
+
+/* anchor offset so headings clear the fixed nav */
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+section[id],header[id],main[id],div[id]{scroll-margin-top:92px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* standalone footer nav + CTA links meet the 24px target size.
+   Inline links inside prose (.credit, .photo-credit, .concept-note, .book-note)
+   are intentionally left alone per the WCAG 2.5.8 inline exception. */
+.footer-links a,.flinks a{display:inline-flex;align-items:center;min-height:24px}
+.sp-link{display:inline-flex;align-items:center;justify-content:center;min-height:24px}
+
+/* skip-link target: programmatically focusable, no visible ring (not tab-reachable) */
+main[tabindex="-1"]:focus{outline:none}
