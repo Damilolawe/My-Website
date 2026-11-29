@@ -27,6 +27,7 @@
 <header class="hero">
   <div class="hero-media">
     <img src="https://images.squarespace-cdn.com/content/v1/57c52becff7c5074da3bacc5/1541473675552-WPDLTJCGTFXV4JLJELWU/Wireless_BasxCole_18+%2884+of+106%29.jpg" alt="Live concert photograph by Joshy Gonz" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1000" data-fallback="assets/photography-fallback.svg" referrerpolicy="no-referrer">
+    <canvas id="fxCanvas" class="fx-gl" aria-hidden="true"></canvas>
   </div>
   <div class="hero-inner">
     <div>
@@ -86,6 +87,35 @@
   </div>
 </footer>
 
+<script id="fxFrag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+// screen-blended analog-film overlay: black = photo untouched, bright = added light
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes.xy;
+  float asp=uRes.x/uRes.y;
+  vec3 col=vec3(0.0);
+  float t=uTime*0.08;
+  // warm light leak drifting in from the right edge
+  vec2 l1=vec2(1.04+0.05*sin(t)+uMouse.x*0.05,0.52+0.26*sin(t*0.7)+uMouse.y*0.04);
+  float d1=length(vec2((uv.x-l1.x)*asp,uv.y-l1.y));
+  col+=vec3(1.0,0.50,0.18)*smoothstep(0.75,0.0,d1)*(0.34+0.16*sin(uTime*0.5));
+  // cooler leak from the lower-left
+  vec2 l2=vec2(-0.06,0.12+0.10*sin(t*0.9));
+  float d2=length(vec2((uv.x-l2.x)*asp,uv.y-l2.y));
+  col+=vec3(0.28,0.48,0.90)*smoothstep(0.58,0.0,d2)*0.12;
+  // halation band along the top edge
+  col+=vec3(1.0,0.72,0.42)*smoothstep(0.34,1.0,uv.y)*0.04;
+  // animated film grain (subtle)
+  float g=hash(gl_FragCoord.xy+floor(uTime*24.0));
+  col+=vec3(g)*0.05;
+  // faint projector flicker
+  col*=0.9+0.1*sin(uTime*7.0+hash(vec2(floor(uTime*24.0),3.0))*6.283);
+  gl_FragColor=vec4(col,1.0);
+}
+</script>
+<script src="./fx-gl.js" defer></script>
 <script src="./site.js"></script>
 </body>
 </html>

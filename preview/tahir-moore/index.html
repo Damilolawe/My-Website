@@ -63,6 +63,8 @@
   <span class="grid-lines"></span>
 </div>
 
+<div class="hero-fx" aria-hidden="true"><canvas id="fxCanvas" class="fx-gl"></canvas></div>
+
 <main class="hub">
 
   <header id="top" class="profile reveal">
@@ -218,6 +220,42 @@
 
 </main>
 
+<script id="fxFrag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes.xy;
+  float asp=uRes.x/uRes.y;
+  vec3 col=vec3(0.027,0.043,0.024);                 // deep broadcast green
+  vec3 lime=vec3(0.70,0.92,0.12), mag=vec3(1.0,0.18,0.56);
+  // transmission rings radiating from a point above-centre (the signal source)
+  vec2 src=vec2(0.5+uMouse.x*0.04,0.96);
+  float r=length(vec2((uv.x-src.x)*asp,(uv.y-src.y)));
+  float rings=sin(r*26.0-uTime*2.2);
+  float ringMask=smoothstep(0.4,1.0,rings)*smoothstep(1.1,0.15,r)*smoothstep(0.0,0.18,r);
+  col+=lime*ringMask*0.12;
+  // horizontal RF scan sweeping down the frame
+  float scan=fract(uv.y*1.0+uTime*0.08);
+  float scanBand=smoothstep(0.0,0.03,scan)*smoothstep(0.14,0.03,scan);
+  col+=lime*scanBand*0.06;
+  // carrier waveform low in the frame (the podcast signal)
+  float amp=0.05*(0.6+0.4*sin(uTime*1.4));
+  float wav=0.20+amp*sin(uv.x*20.0+uTime*2.5)+amp*0.5*sin(uv.x*47.0-uTime*3.0);
+  col+=lime*smoothstep(0.010,0.0,abs(uv.y-wav))*0.7;
+  col+=mag*smoothstep(0.05,0.0,abs(uv.y-wav))*0.08;
+  // edge glows echoing the brand orbs
+  col+=lime*smoothstep(0.7,0.0,length(vec2((uv.x-0.92)*asp,uv.y-0.92)))*0.10;
+  col+=mag*smoothstep(0.7,0.0,length(vec2((uv.x-0.06)*asp,uv.y-0.08)))*0.10;
+  // RF static, denser toward the edges
+  float edge=smoothstep(0.2,0.6,length(uv-0.5));
+  col+=(hash(gl_FragCoord.xy+floor(uTime*20.0))-0.5)*0.05*edge;
+  // keep the centre calm so the name stays legible
+  vec2 c=uv-vec2(0.5,0.6); col*=1.0-smoothstep(0.5,0.05,length(c))*0.35;
+  gl_FragColor=vec4(col,1.0);
+}
+</script>
+<script src="./fx-gl.js" defer></script>
 <script src="./site.js"></script>
 </body>
 </html>

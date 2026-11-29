@@ -92,6 +92,7 @@
 </nav>
 
 <header id="top" class="stage">
+  <canvas id="fxCanvas" class="fx-gl" aria-hidden="true"></canvas>
   <div class="stage-grid container">
     <div class="stage-copy">
       <p class="now">On the network now</p>
@@ -344,6 +345,43 @@
   </div>
 </footer>
 
+<script id="fxFrag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes.xy;
+  float asp=uRes.x/uRes.y;
+  vec2 p=vec2(uv.x*asp,uv.y);
+  vec3 col=vec3(0.043,0.043,0.067);
+  // broad warm spotlight washing down from the top
+  vec2 sp=vec2(0.42*asp+uMouse.x*0.08,1.12);
+  col+=vec3(0.52,0.40,0.18)*smoothstep(1.05,0.0,length(p-sp))*0.15;
+  // drifting defocused stage-light bokeh
+  for(int i=0;i<7;i++){
+    float fi=float(i);
+    float s1=hash(vec2(fi,1.0)),s2=hash(vec2(fi,2.0)),s3=hash(vec2(fi,3.0));
+    vec2 c=vec2(s1*asp,s2);
+    c.x+=0.06*sin(uTime*(0.2+s3*0.3)+fi);
+    c.y+=0.05*cos(uTime*(0.15+s1*0.3)+fi*1.7);
+    c+=uMouse*(0.02+s3*0.03);
+    float r=0.06+s3*0.14;
+    float d=length(p-c);
+    float disc=smoothstep(r,r*0.2,d);
+    float rim=smoothstep(r*1.1,r*0.86,d)*smoothstep(r*0.72,r*0.96,d);
+    float tw=0.5+0.5*sin(uTime*(0.6+s2)+fi*2.0);
+    vec3 bc=mix(vec3(0.89,0.70,0.23),vec3(0.94,0.83,0.55),s2);
+    col+=bc*(disc*0.07+rim*0.11)*(0.6+0.4*tw);
+  }
+  // subtle broadcast scanline drift
+  col*=0.97+0.03*sin(uv.y*360.0-uTime*3.0);
+  // grain + vignette
+  col+=(hash(gl_FragCoord.xy+uTime)-0.5)*0.012;
+  vec2 cc=uv-0.5; col*=1.0-dot(cc,cc)*0.5;
+  gl_FragColor=vec4(col,1.0);
+}
+</script>
+<script src="./fx-gl.js" defer></script>
 <script src="./site.js"></script>
 </body>
 </html>

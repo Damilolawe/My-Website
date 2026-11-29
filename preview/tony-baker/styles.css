@@ -272,3 +272,9 @@ strong{color:#fff;font-weight:600}
   .booth::after{display:none}
   .console .status,.console .name,.console .tagline,.console .hero-cta,.booth-grid .portrait{animation:none;opacity:1;transform:none;text-shadow:none}
 }
+
+/* Live WebGL booth waveform backdrop (progressive enhancement) */
+.fx-gl{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.booth.gl-active .fx-gl{opacity:1}
+.booth.gl-active::before{opacity:.3;transition:opacity 1.1s ease}
+@media (prefers-reduced-motion: reduce){.fx-gl{transition:none}}

@@ -305,3 +305,9 @@ body{visibility:visible}
   .sig-on .wordmark .wm-line>span{animation:none;opacity:1;transform:none;clip-path:none;text-shadow:none}
   .stage-copy .now,.stage-copy .stage-sub,.stage-copy .stage-cta,.stage-screen{animation:none;opacity:1;transform:none}
 }
+
+/* Live WebGL stage-light bokeh backdrop (progressive enhancement) */
+.fx-gl{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.stage.gl-active .fx-gl{opacity:1}
+.stage.gl-active::before{opacity:.35;transition:opacity 1.2s ease}
+@media (prefers-reduced-motion: reduce){.fx-gl{transition:none}}

@@ -29,6 +29,7 @@
 <header id="top" class="page cover">
   <span class="page-no" aria-hidden="true">01</span>
   <div class="panel panel-cover">
+    <canvas id="fxCanvas" class="fx-gl" aria-hidden="true"></canvas>
     <div class="actionlines" aria-hidden="true"></div>
     <div class="halftone" aria-hidden="true"></div>
     <div class="cover-inner">
@@ -173,6 +174,54 @@
   <p class="credit">Designed by <a href="https://aweconcepts.com/" target="_blank" rel="noopener"><strong>Awe Concepts</strong></a></p>
 </footer>
 
+<script id="fxFrag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  float a=hash(i),b=hash(i+vec2(1.,0.)),c=hash(i+vec2(0.,1.)),d=hash(i+vec2(1.,1.));
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=.5;}return v;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes.xy;
+  float asp=uRes.x/uRes.y;
+  vec2 p=vec2((uv.x-0.5)*asp,uv.y-0.5);
+  // focal point drifts and follows the cursor (the "impact" center)
+  vec2 foc=vec2(uMouse.x*0.28,uMouse.y*0.22)+0.06*vec2(sin(uTime*0.4),cos(uTime*0.33));
+  vec2 d=p-foc;
+  float ang=atan(d.y,d.x);
+  float rad=length(d);
+  // dark ink page base
+  vec3 col=vec3(0.055,0.055,0.075);
+  // radial manga speed lines sweeping out of the focal point
+  float spokes=sin(ang*46.0+sin(ang*7.0)*1.2);
+  float lines=smoothstep(0.55,0.98,spokes);
+  float lfade=smoothstep(0.14,0.62,rad)*smoothstep(1.2,0.4,rad);
+  col+=vec3(0.10,0.10,0.14)*lines*lfade;                 // subtle grey action lines
+  // drifting halftone screentone (ben-day dots), density modulated by flow
+  float sc=uRes.y/9.0;                                   // ~9px cells
+  vec2 g=gl_FragCoord.xy/ (uRes.y/60.0);
+  g+=vec2(uTime*1.4, sin(uTime*0.5)*2.0);
+  vec2 cell=fract(g)-0.5;
+  float flow=fbm(g*0.12+uTime*0.08);
+  float dotR=0.12+0.34*flow;                             // breathing dot size
+  float dots=smoothstep(dotR,dotR-0.12,length(cell));
+  // tone the dots with brand ink -> orange -> magenta depending on flow + radius
+  vec3 toneA=vec3(1.0,0.35,0.12);                        // orange
+  vec3 toneB=vec3(1.0,0.18,0.47);                        // magenta
+  vec3 tone=mix(toneA,toneB,smoothstep(0.3,0.75,flow));
+  float toneAmt=smoothstep(0.35,0.9,flow)*smoothstep(1.25,0.25,rad);
+  col=mix(col,tone,dots*toneAmt*0.5);
+  col+=vec3(0.16,0.16,0.2)*dots*(1.0-toneAmt)*0.25;      // neutral dots elsewhere
+  // bright impact flash at the focal point
+  col+=vec3(1.0,0.86,0.4)*smoothstep(0.26,0.0,rad)*0.22;
+  col+=vec3(1.0,0.3,0.5)*smoothstep(0.5,0.0,rad)*0.06;
+  // page vignette
+  col*=1.0-dot(p,p)*0.35;
+  gl_FragColor=vec4(col,1.0);
+}
+</script>
+<script src="./fx-gl.js" defer></script>
 <script src="./site.js"></script>
 </body>
 </html>
