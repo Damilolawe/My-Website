@@ -28,7 +28,7 @@ test("template selection clearly explains that designs can become individual web
 
 test("template selection page respects quote-only Premium and unmodified Starter and Signature prices",async()=>{
  const html=await read("order.html");
- assert(html.includes("One page $75 · Multi-page $150 · Premium / AWE Custom: Custom Quote."));
+ assert(html.includes("One page $100 · Multi-page $200 · Premium / AWE Custom: Custom Quote."));
  assert(!html.includes("$250+"),"Premium starting price should not return");
  assert(html.includes('id="app"'),"Existing tier selector must remain mounted");
 });

@@ -4,8 +4,8 @@ import {zipDesigns,zipDesignFor} from "./zip-design-catalog.mjs";
 // Central package-to-template eligibility rules shared by the browser and server.
 // A tier sets minimum design eligibility; package terms determine deliverables.
 export const tiers = Object.freeze([
-  { id: "starter", name: "Starter", inquiry: "$75", note: "One beautiful single-page website." },
-  { id: "signature", name: "Signature", inquiry: "$150", note: "A complete five-page website with linked navigation." },
+  { id: "starter", name: "Starter", inquiry: "$100", note: "One beautiful single-page website." },
+  { id: "signature", name: "Signature", inquiry: "$200", note: "A complete five-page website with linked navigation." },
   { id: "premium", name: "Premium / AWE Custom", inquiry: "Custom Quote", note: "Bespoke design and development. Tell us your idea for a custom quote." },
 ]);
 const levels = Object.freeze(Object.fromEntries(tiers.map((t, index) => [t.id, index])));
