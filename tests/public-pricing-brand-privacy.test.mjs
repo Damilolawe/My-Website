@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 const read = path => readFile(new URL("../"+path, import.meta.url), "utf8");
 test("Public inquiry rates do not activate checkout",async()=>{
  const home=await read("index.html"), order=await read("order.html"), contact=await read("contact.html");
- for(const price of ["$75","$150"]) {
+ for(const price of ["$100","$200"]) {
   assert(home.includes(price),"Homepage missing "+price);
   assert(contact.includes(price),"Contact page missing "+price);
  }
