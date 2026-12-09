@@ -21,7 +21,7 @@ test("Premium offers custom quoting instead of advertising a fixed or starting p
  ]);
  assert.equal(front,server,"Browser and publisher tier metadata differ");
  assert.equal(tiers.find(t=>t.id==="premium").inquiry,"Custom Quote");
- assert.deepEqual(tiers.slice(0,2).map(t=>t.inquiry),["$75","$150"]);
+ assert.deepEqual(tiers.slice(0,2).map(t=>t.inquiry),["$100","$200"]);
  assert(home.includes('<p class="pricing-price pricing-custom">Custom Quote</p>'));
  assert(!home.includes("$250+")&&!contact.includes("$250+"));
  assert(home.includes('href="/account.html?custom=1"'));
