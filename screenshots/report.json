@@ -1,16 +1,10 @@
 {
-  "generatedAt": "2026-11-29T08:10:43.973Z",
+  "generatedAt": "2026-12-15T23:36:43.878Z",
   "mode": "desktop",
   "baseUrl": "https://preview.aweconcepts.com",
   "testedSites": 33,
-  "issues": 3,
+  "issues": 1,
   "findings": [
-    {
-      "site": "shotsbyriq",
-      "viewport": "desktop-1440",
-      "type": "visual",
-      "message": "clipped text: a VIEW PHOTOGRAPHY ON INSTAGRAM"
-    },
     {
       "site": "fat-boy-finesse",
       "viewport": "desktop-1440",
@@ -20,12 +14,6 @@
         "ok": false,
         "pixelsMoved": 0
       }
-    },
-    {
-      "site": "shotsbyriq",
-      "viewport": "desktop-1920",
-      "type": "visual",
-      "message": "clipped text: a VIEW PHOTOGRAPHY ON INSTAGRAM"
     }
   ]
 }
