@@ -386,3 +386,5 @@ nav a,#nav a,.nav a,.nav-links a,.site-nav a{display:inline-flex;align-items:cen
 
 /* skip-link target: programmatically focusable, no visible ring (not tab-reachable) */
 main[tabindex="-1"]:focus{outline:none}
+
+html{overflow-x:clip}
