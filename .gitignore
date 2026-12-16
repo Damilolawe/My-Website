@@ -14,3 +14,7 @@ artifacts/
 branded-previews/public/
 .firebase/
 .playwright-mcp/
+
+# QA scratch (headless Chrome profiles + screenshots)
+preview/**/.taste-skill/
+preview/**/shots/
