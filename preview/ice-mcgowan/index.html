@@ -5,229 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0b0b10" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Ice McGowan — Filmmaker · Stand-Up · Anime Lover</title>
-<meta name="description" content="Ice McGowan — filmmaker, stand-up comedian and anime lover. Stand-up, films, the Raised By Wolves podcast and more. You're the main character of your story!" />
+<title>Ice McGowan — Main Character</title>
+<meta name="description" content="Ice McGowan — filmmaker, stand-up comedian and anime lover. Western short Sheriff Du Bois, the Raised By Wolves podcast, and anime takes on YouTube. An independent design concept by Awe Concepts." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bungee:wght@400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>html{background:#0b0b10}body{visibility:hidden}</style>
-<link rel="stylesheet" href="./styles.css" onerror="document.body.style.visibility='visible'" />
-<script>document.documentElement.classList.add('ice-boot')</script>
+<link rel="stylesheet" href="./styles.css?v=overhaul" onerror="document.body.style.visibility='visible'" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a href="#top" class="brand"><span class="brand-ice">ICE</span> McGOWAN</a>
-  <button id="navToggle" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="nav" class="nav">
+  <a href="#top" class="brand"><span class="sq"></span>ICE&nbsp;McGOWAN</a>
+  <button id="burger" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <div id="navLinks" class="nav-links">
     <a href="#about">About</a>
-    <a href="#work">Work</a>
+    <a href="#film">Film</a>
     <a href="#podcast">Podcast</a>
-    <a href="#connect" class="nav-cta">Contact</a>
+    <a href="#connect" class="cta">Connect</a>
   </div>
 </nav>
 
-<!-- ============ COVER PANEL (page 01) ============ -->
-<header id="top" class="page cover">
-  <span class="page-no" aria-hidden="true">01</span>
-  <div class="panel panel-cover">
-    <canvas id="fxCanvas" class="fx-gl" aria-hidden="true"></canvas>
-    <div class="actionlines" aria-hidden="true"></div>
-    <div class="halftone" aria-hidden="true"></div>
-    <div class="cover-inner">
-      <p class="eyebrow">Filmmaker · Stand-Up Comedian · Anime Lover</p>
-      <h1 class="hero-title"><span class="ink">ICE</span><br><span class="charge">McGOWAN</span></h1>
-      <div class="bubble bubble-cover">
-        <p class="hero-catch">"You're the main character of your story!"</p>
-      </div>
+<header id="top" class="hero">
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="ln"></span>Filmmaker · Stand-Up Comedian · Anime Lover</p>
+      <h1><span class="l1"><span class="w">ICE</span></span><br><span class="l2"><span class="w">McGOWAN</span></span></h1>
+      <p class="hero-quote">"You're the main character of your story."</p>
+      <p class="hero-lead">From the stage to the edit bay — Ice turns personal stories into comedy, then brings that same point of view to <strong>film and conversation</strong>, with anime running through all of it.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#work">See the Work</a>
-        <a class="btn btn-ghost" href="#connect">Get in Touch</a>
+        <a class="btn btn-primary" href="#film">Watch the film</a>
+        <a class="btn btn-ghost" href="#podcast">Raised By Wolves</a>
       </div>
     </div>
-    <figure class="cover-photo">
-      <img src="assets/ice-mcgowan-portrait.webp" alt="Portrait of Ice McGowan wearing a yellow shirt and dark green overshirt against a pink backdrop" width="360" height="360" loading="eager" decoding="async">
-      <figcaption>ICE McGOWAN / PORTRAIT</figcaption>
+    <figure class="hero-photo">
+      <span class="star">MAIN<br>CHARACTER</span>
+      <img src="assets/ice-mcgowan-portrait.webp" alt="Portrait of Ice McGowan wearing a yellow shirt and dark green overshirt against a pink backdrop" width="1000" height="1250" fetchpriority="high" decoding="async">
     </figure>
-  </div>
-  <div class="gutter-strip" aria-hidden="true">
-    <span>STAND-UP</span><b></b><span>FILMMAKING</span><b></b><span>ANIME</span><b></b><span>HOT TAKES</span><b></b><span>PODCAST</span><b></b><span>FITNESS</span><b></b><span>FATHERHOOD</span>
   </div>
 </header>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m">Film</span><span class="s">◆</span><span class="m">Stand-Up</span><span class="s">◆</span><span class="m">Anime</span><span class="s">◆</span><span class="m">Podcast</span><span class="s">◆</span>
+    <span class="m">Film</span><span class="s">◆</span><span class="m">Stand-Up</span><span class="s">◆</span><span class="m">Anime</span><span class="s">◆</span><span class="m">Podcast</span><span class="s">◆</span>
+  </div>
+</div>
+
 <main id="main" tabindex="-1">
-<!-- ============ ORIGIN PANELS (page 02) ============ -->
-<section id="about" class="page about">
-  <span class="page-no" aria-hidden="true">02</span>
-  <div class="panel-row about-row">
-    <div class="panel panel-title about-head">
-      <span class="kicker">Who</span>
-      <h2>Behind<br>the bit.</h2>
-      <div class="chip-row">
-        <span>Comedian</span><span>Filmmaker</span><span>Writer / Director</span><span>Actor</span><span>Podcast Host</span><span>Anime Head</span>
+<section id="about" class="sec wrap pad">
+  <div class="sec-head reveal"><span class="tag">Who</span><h2 class="disp">From the stage to the edit bay.</h2></div>
+  <div class="about">
+    <div class="about-copy reveal">
+      <p>One point of view, told four ways — comedy, film, anime and real conversation.</p>
+      <p>Ice turns personal stories into stand-up, then carries that voice into filmmaking and podcasting. His projects range from <em>western shorts</em> to unscripted episodes, with an unmistakable love for anime running through the work.</p>
+      <p>No separate lanes — just the main character, building the story in whatever medium fits.</p>
+    </div>
+    <div class="role-tiles reveal">
+      <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10l3-4 4 2 3-2 4 2-3 2z"/></svg></span><div><b>Filmmaker</b><span>Writer, director, lead</span></div></div>
+      <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg></span><div><b>Comedian</b><span>Personal-story stand-up</span></div></div>
+      <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v8l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2z"/><circle cx="9.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1.1" fill="currentColor"/></svg></span><div><b>Anime Lover</b><span>Reviews, rankings, takes</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="film" class="sec film">
+  <div class="wrap pad">
+    <div class="sec-head reveal"><span class="tag ice">The film</span><h2 class="disp">The western short.</h2></div>
+    <div class="film-spread">
+      <div class="vframe reveal"><iframe src="https://www.youtube-nocookie.com/embed/JyhGx3dxp1Q" title="Sheriff Du Bois — short film by Ice McGowan" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="film-copy reveal">
+        <p class="sub">Western short · 2022</p>
+        <h3>Written, directed and starring Ice.</h3>
+        <p>A western short with Ice as Sheriff Du Bois — the full range of the main-character approach, on screen.</p>
+        <a class="btn btn-ghost big" href="https://www.youtube.com/@ice.mcgowan" target="_blank" rel="noopener">More on YouTube</a>
       </div>
     </div>
-    <div class="panel panel-body about-body">
-      <div class="halftone soft" aria-hidden="true"></div>
-      <p class="lead">From the stage to the edit bay.</p>
-      <p>Ice turns personal stories into comedy, then brings that same point of view to filmmaking and conversation. His projects range from western shorts to unscripted podcasts, with an unmistakable love for anime running through his work.</p>
-      <figure class="about-creator-art" aria-label="Original clapperboard graphic for Ice McGowan — stand-up, film, anime and podcast">
-        <div class="ice-creator-poster" aria-hidden="true">
-          <div class="slate-clap">
-            <span class="slate-sticks"></span>
-            <span class="slate-rec">REC</span>
-          </div>
-          <div class="slate-body">
-            <span class="slate-row"><b>DIR</b><i>ICE McGOWAN</i></span>
-            <span class="slate-row"><b>REEL</b><i>STAND-UP · FILM</i></span>
-            <span class="slate-row"><b>SOUND</b><i>ANIME · PODCAST</i></span>
-            <span class="slate-foot"><span>SCENE 01</span><span>TAKE 1</span><span>STAGE TO EDIT BAY</span></span>
-          </div>
+  </div>
+</section>
+
+<section id="podcast" class="sec pod">
+  <div class="wrap pad">
+    <div class="pod-spread">
+      <figure class="pod-art reveal"><img src="assets/raised-by-wolves.webp" alt="Raised By Wolves podcast, episode 10, with Ice McGowan" width="600" height="600" loading="lazy" decoding="async"></figure>
+      <div class="pod-copy reveal">
+        <p class="sub">The podcast</p>
+        <h3>Raised By Wolves.</h3>
+        <p>Fatherhood, anime, hot takes and the occasional <span class="flame">"Orange Flame."</span> Real conversations, real laughs — episodes to watch on YouTube.</p>
+        <div class="vframe reveal" style="margin-bottom:24px"><iframe src="https://www.youtube-nocookie.com/embed/wxydF8CU9Cs" title="Raised By Wolves — featured episode" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="hero-cta">
+          <a class="btn btn-mag" href="https://www.youtube.com/@RaisedByWolvesPodcast" target="_blank" rel="noopener">Subscribe</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@RaisedByWolvesPodcast" target="_blank" rel="noopener">All episodes</a>
         </div>
-        <figcaption>AN ORIGINAL CREATOR GRAPHIC</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ACTION SPREAD — THE WORK (page 03) ============ -->
-<section id="work" class="page work">
-  <span class="page-no" aria-hidden="true">03</span>
-  <div class="sec-head"><span class="kicker flame">What I Do</span><h2>The Work</h2></div>
-  <div class="work-spread">
-    <div class="work-left">
-      <div class="panel panel-screen">
-        <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/JyhGx3dxp1Q" title="DEADEYE — a short film by Ice McGowan" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      </div>
-      <div class="panel work-quote">
-        <div class="halftone soft" aria-hidden="true"></div>
-        <span class="kicker ice">The throughline</span>
-        <p class="wq-text">Comedy, film and anime takes &mdash; <em>different lanes, one voice.</em></p>
-      </div>
-    </div>
-    <div class="work-stack">
-      <article class="panel work-card feature">
-        <span class="wc-tag">Film · 2022</span>
-        <h3>DEADEYE</h3>
-        <p>A western short film written, directed and starring Ice as Sheriff Du Bois. Released in 2022.</p>
-        <a class="wc-link" href="https://www.youtube.com/watch?v=JyhGx3dxp1Q" target="_blank" rel="noopener">Watch the film <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <article class="panel work-card">
-        <figure class="wc-shot"><img src="assets/on-stage.webp" alt="Ice McGowan performing stand-up on stage" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <span class="wc-tag">Stand-Up</span>
-        <h3>Live Comedy</h3>
-        <p>Stand-up built around personal stories, unexpected punchlines and the fun of being in the room.</p>
-        <a class="wc-link" href="#connect">Get in Touch <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <article class="panel work-card">
-        <span class="wc-tag">Content</span>
-        <h3>Anime &amp; Hot Takes</h3>
-        <p>Go down the rabbit hole with Ice's anime reviews, rankings and offbeat opinions.</p>
-        <a class="wc-link" href="https://www.youtube.com/@ice.mcgowan" target="_blank" rel="noopener">Subscribe <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PODCAST PANEL (page 04) ============ -->
-
-
-
-<section id="podcast" class="page podcast">
-  <span class="page-no" aria-hidden="true">04</span>
-  <div class="pod-spread">
-    <div class="panel panel-screen pod-screen">
-      <div class="embed-frame"><button type="button" class="video-facade" data-embed="https://www.youtube-nocookie.com/embed/wxydF8CU9Cs?autoplay=1&amp;rel=0" aria-label="Play the featured Raised By Wolves episode"><img src="assets/raised-by-wolves.webp" alt="Raised By Wolves podcast, episode 10, with Ice McGowan" width="1280" height="720" loading="lazy" decoding="async"><span class="vf-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
-    </div>
-    <div class="panel panel-body pod-copy">
-      <div class="actionlines side" aria-hidden="true"></div>
-      <span class="kicker ice">Podcast</span>
-      <h2>Raised By Wolves</h2>
-      <p>Ice's podcast — fatherhood, anime, hot takes and the occasional "Orange Flame." Real conversations, real laughs, episodes to watch on YouTube.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=wxydF8CU9Cs" target="_blank" rel="noopener">Featured Episode</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@RaisedByWolvesPodcast" target="_blank" rel="noopener">All Episodes</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FINAL PANEL — CONNECT (page 05) ============ -->
-<section id="connect" class="page connect">
-  <span class="page-no" aria-hidden="true">05</span>
-  <div class="panel connect-inner">
-    <div class="actionlines" aria-hidden="true"></div>
-    <div class="bubble bubble-connect">
-      <span class="kicker ice">Connect</span>
-      <h2>Let's Work</h2>
-      <p>Booking, collabs and everything else — slide into the inbox.</p>
-      <a class="btn btn-primary big" href="mailto:iwmcomedy@gmail.com">iwmcomedy@gmail.com</a>
-    </div>
+<section id="work" class="sec wrap pad">
+  <div class="sec-head reveal"><span class="tag mag">More of the work</span><h2 class="disp">Stand-up and anime takes.</h2></div>
+  <div class="work-grid">
+    <article class="wk reveal">
+      <div class="wk-img"><img src="assets/on-stage.webp" alt="Ice McGowan performing stand-up on stage" width="640" height="400" loading="lazy" decoding="async"></div>
+      <div class="wk-body"><span class="wbadge">Stand-Up</span><h3>Built around personal stories.</h3><p>Unexpected punchlines and the fun of being in the room — comedy drawn straight from his own life.</p><a class="go" href="https://www.youtube.com/@ice.mcgowan" target="_blank" rel="noopener">Watch clips →</a></div>
+    </article>
+    <article class="wk reveal">
+      <div class="wk-img"><img src="assets/ice-mcgowan-portrait.webp" alt="Ice McGowan portrait used for the anime content card" width="640" height="400" loading="lazy" decoding="async"></div>
+      <div class="wk-body"><span class="wbadge">Anime takes</span><h3>Down the rabbit hole.</h3><p>Anime reviews, rankings and offbeat opinions — the fandom that runs through everything Ice makes.</p><a class="go" href="https://www.youtube.com/@ice.mcgowan" target="_blank" rel="noopener">On YouTube →</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="connect" class="sec connect">
+  <div class="wrap pad connect-inner reveal">
+    <h2 class="disp">Let's work.</h2>
+    <p>Booking, collabs and everything else — slide into the inbox through his channels.</p>
     <div class="social-row">
-      <a href="https://www.instagram.com/ice.mcgowan/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@ice.mcgowan" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.youtube.com/@RaisedByWolvesPodcast" target="_blank" rel="noopener">The Podcast</a>
+      <a class="so" href="https://www.instagram.com/ice.mcgowan/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="so" href="https://www.youtube.com/@ice.mcgowan" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm7 2.2v5.6l5-2.8z"/></svg>YouTube</a>
+      <a class="so" href="https://www.youtube.com/@RaisedByWolvesPodcast" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>The Podcast</a>
     </div>
   </div>
 </section>
-
 </main>
 
 <footer class="footer">
-  <div class="footer-big">ICE McGOWAN</div>
-  <p class="footer-links"><a href="#about">About</a> · <a href="#work">Work</a> · <a href="#podcast">Podcast</a> · <a href="#connect">Contact</a></p>
-  <p class="concept-note">Independent design concept by Awe Concepts. Not affiliated with, authorized by, or endorsed by Ice McGowan. Find him on <a href="https://www.instagram.com/ice.mcgowan/" target="_blank" rel="noopener">Instagram</a>.</p>
-  <p class="credit">Designed by <a href="https://aweconcepts.com/" target="_blank" rel="noopener"><strong>Awe Concepts</strong></a></p>
+  <div class="big" aria-hidden="true">ICE McGOWAN</div>
+  <p class="flinks"><a href="#about">About</a><a href="#film">Film</a><a href="#podcast">Podcast</a><a href="#connect">Connect</a></p>
+  <p class="note">Independent design concept by Awe Concepts. Not affiliated with, authorized by, or endorsed by Ice McGowan.</p>
+  <p class="credit">Designed by <a href="https://aweconcepts.com/" target="_blank" rel="noopener">Awe Concepts</a></p>
 </footer>
 
-<script id="fxFrag" type="x-shader/x-fragment">
-precision highp float;
-uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
-float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-  float a=hash(i),b=hash(i+vec2(1.,0.)),c=hash(i+vec2(0.,1.)),d=hash(i+vec2(1.,1.));
-  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=.5;}return v;}
-void main(){
-  vec2 uv=gl_FragCoord.xy/uRes.xy;
-  float asp=uRes.x/uRes.y;
-  vec2 p=vec2((uv.x-0.5)*asp,uv.y-0.5);
-  // focal point drifts and follows the cursor (the "impact" center)
-  vec2 foc=vec2(uMouse.x*0.28,uMouse.y*0.22)+0.06*vec2(sin(uTime*0.4),cos(uTime*0.33));
-  vec2 d=p-foc;
-  float ang=atan(d.y,d.x);
-  float rad=length(d);
-  // dark ink page base
-  vec3 col=vec3(0.055,0.055,0.075);
-  // radial manga speed lines sweeping out of the focal point
-  float spokes=sin(ang*46.0+sin(ang*7.0)*1.2);
-  float lines=smoothstep(0.55,0.98,spokes);
-  float lfade=smoothstep(0.14,0.62,rad)*smoothstep(1.2,0.4,rad);
-  col+=vec3(0.10,0.10,0.14)*lines*lfade;                 // subtle grey action lines
-  // drifting halftone screentone (ben-day dots), density modulated by flow
-  float sc=uRes.y/9.0;                                   // ~9px cells
-  vec2 g=gl_FragCoord.xy/ (uRes.y/60.0);
-  g+=vec2(uTime*1.4, sin(uTime*0.5)*2.0);
-  vec2 cell=fract(g)-0.5;
-  float flow=fbm(g*0.12+uTime*0.08);
-  float dotR=0.12+0.34*flow;                             // breathing dot size
-  float dots=smoothstep(dotR,dotR-0.12,length(cell));
-  // tone the dots with brand ink -> orange -> magenta depending on flow + radius
-  vec3 toneA=vec3(1.0,0.35,0.12);                        // orange
-  vec3 toneB=vec3(1.0,0.18,0.47);                        // magenta
-  vec3 tone=mix(toneA,toneB,smoothstep(0.3,0.75,flow));
-  float toneAmt=smoothstep(0.35,0.9,flow)*smoothstep(1.25,0.25,rad);
-  col=mix(col,tone,dots*toneAmt*0.5);
-  col+=vec3(0.16,0.16,0.2)*dots*(1.0-toneAmt)*0.25;      // neutral dots elsewhere
-  // bright impact flash at the focal point
-  col+=vec3(1.0,0.86,0.4)*smoothstep(0.26,0.0,rad)*0.22;
-  col+=vec3(1.0,0.3,0.5)*smoothstep(0.5,0.0,rad)*0.06;
-  // page vignette
-  col*=1.0-dot(p,p)*0.35;
-  gl_FragColor=vec4(col,1.0);
-}
-</script>
-<script src="./fx-gl.js" defer></script>
-<script src="./site.js"></script>
+<script src="./site.js?v=overhaul"></script>
 </body>
 </html>

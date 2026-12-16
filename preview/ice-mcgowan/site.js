@@ -1,89 +1,28 @@
-// Ice McGowan concept — manga poster-panel interactions
+// Ice McGowan — Main Character interactions
 (function () {
   var nav = document.getElementById('nav');
-  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 50); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  function onScroll(){ if(nav) nav.classList.toggle('scrolled', window.scrollY>30); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  var toggle = document.getElementById('navToggle');
+  var burger = document.getElementById('burger');
   var links = document.getElementById('navLinks');
-  toggle.addEventListener('click', function () {
-    var open = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  links.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
-  });
-
-  // Reveal panels as the reader moves down the page (vertical manga flow)
-  var els = document.querySelectorAll('.panel,.sec-head,.gutter-strip,.social-row');
-  els.forEach(function (el) { el.classList.add('reveal'); });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(function (el) { io.observe(el); });
-  } else { els.forEach(function (el) { el.classList.add('visible'); }); }
-
-  // Stagger the panel stamp so a stack of cards inks in one after another
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.work-stack, .about-row, .work-spread, .pod-spread').forEach(function (group) {
-      [].slice.call(group.children).forEach(function (child, i) {
-        if (child.classList.contains('reveal')) child.style.transitionDelay = (i * 0.09).toFixed(2) + 's';
-      });
-    });
+  if (burger && links){
+    burger.addEventListener('click', function(){ var o=links.classList.toggle('open'); burger.setAttribute('aria-expanded',o?'true':'false'); });
+    links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ links.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }); });
   }
 
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // move focus to the target so keyboard and screen-reader users follow the jump
-        if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
-        t.focus({ preventScroll: true }); }
-    });
-  });
-})();
+  document.body.classList.add('sig-on');
+  document.querySelectorAll('.hero h1 .w').forEach(function(w,i){ w.style.animationDelay=(i*0.1).toFixed(2)+'s'; });
 
-// Click-to-play video facades: show authentic poster art, load the YouTube
-// iframe only on activation (lighter, works offline, real podcast branding).
-(function () {
-  document.querySelectorAll('.video-facade[data-embed]').forEach(function (facade) {
-    function play() {
-      var src = facade.getAttribute('data-embed');
-      if (!src) return;
-      var f = document.createElement('iframe');
-      f.src = src;
-      f.title = facade.getAttribute('aria-label') || 'Video player';
-      f.loading = 'eager';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      f.setAttribute('allowfullscreen', '');
-      var frame = facade.parentNode;
-      frame.replaceChildren(f);
-      f.focus();
-    }
-    facade.addEventListener('click', play);
-  });
-})();
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('seen');}); }
+  else {
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);} });},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
 
-// Creator photo fallback — local, CSP-safe replacement for unavailable external media.
-(function () {
-  function wireCreatorPhotoFallbacks() {
-    document.querySelectorAll('img[data-fallback]').forEach(function (img) {
-      function recover() {
-        var local = img.getAttribute('data-fallback');
-        if (!local) return;
-        img.removeAttribute('data-fallback');
-        img.src = local;
-      }
-      img.addEventListener('error', recover, { once: true });
-      if (img.complete && img.naturalWidth === 0) recover();
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', wireCreatorPhotoFallbacks, { once: true });
-  } else {
-    wireCreatorPhotoFallbacks();
-  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){ var h=a.getAttribute('href'); if(h==='#'||h.length<2) return; var t=document.querySelector(h); if(t){ e.preventDefault(); t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); } });
+  });
 })();
