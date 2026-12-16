@@ -46,10 +46,14 @@
 </div>
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- HERO — sticky, name reveal                 -->
+<!-- HERO — pinned, layered parallax            -->
 <!-- ═══════════════════════════════════════════ -->
 <section class="hero" id="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg">
+    <div class="hero-smoke" aria-hidden="true">
+      <img src="./smoke-atmosphere.jpg" alt="" class="hero-smoke-img" loading="eager">
+    </div>
+  </div>
   <div class="hero-content">
     <p class="hero-eyebrow">A Fragrance Editorial</p>
     <h1 class="hero-name">
@@ -69,9 +73,9 @@
 <!-- ═══════════════════════════════════════════ -->
 <section class="ch ch-person" id="the-person">
   <div class="ch-wrap">
-    <div class="ch-num">01</div>
+    <div class="ch-num" data-parallax>01</div>
     <div class="ch-body">
-      <h2 class="ch-title reveal-text">The Person</h2>
+      <h2 class="ch-title reveal-split">The Person</h2>
       <p class="ch-lead reveal-up">I'm Walter Jennette, better known as Fat Boy Finesse. I started reviewing fragrances because too many people in this space act like you need a trust fund to smell good.</p>
       <p class="ch-copy reveal-up">Designer, niche, dupes&#8202;&#8212;&#8202;it doesn't matter. If it smells incredible, I'm putting you on. No pretension, no paywalls, no gatekeeping. Just real opinions from someone who wears everything he reviews.</p>
       <div class="ch-tags reveal-up">
@@ -84,13 +88,23 @@
 </section>
 
 <!-- ═══════════════════════════════════════════ -->
+<!-- ATMOSPHERE BREAK — full-bleed image        -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="atmo-break" aria-hidden="true">
+  <div class="atmo-img-wrap">
+    <img src="./perfume-dark.jpg" alt="" class="atmo-img" loading="lazy">
+  </div>
+  <div class="atmo-gradient"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
 <!-- CHAPTER: THE CHANNEL                       -->
 <!-- ═══════════════════════════════════════════ -->
 <section class="ch ch-channel" id="the-channel">
   <div class="ch-wrap">
-    <div class="ch-num">02</div>
+    <div class="ch-num" data-parallax>02</div>
     <div class="ch-body">
-      <h2 class="ch-title reveal-text">The Channel</h2>
+      <h2 class="ch-title reveal-split">The Channel</h2>
       <p class="ch-lead reveal-up">Honest reviews, blind comparisons, and the occasional hot take&#8202;&#8212;&#8202;all on YouTube.</p>
     </div>
   </div>
@@ -110,11 +124,13 @@
 <!-- ═══════════════════════════════════════════ -->
 <section class="ch ch-podcast" id="the-conversation">
   <div class="podcast-inner">
-    <div class="ch-num ch-num-light">03</div>
+    <div class="ch-num ch-num-light" data-parallax>03</div>
     <div class="podcast-content">
-      <h2 class="ch-title ch-title-light reveal-text">The Conversation</h2>
+      <h2 class="ch-title ch-title-light reveal-split">The Conversation</h2>
       <div class="podcast-card reveal-up">
-        <img src="./podcast-cover.jpg" alt="The Take Notes Podcast cover art" class="podcast-img" width="280" height="280" loading="lazy">
+        <div class="podcast-img-wrap">
+          <img src="./podcast-cover.jpg" alt="The Take Notes Podcast cover art" class="podcast-img" width="280" height="280" loading="lazy">
+        </div>
         <div class="podcast-meta">
           <h3 class="podcast-name">The Take Notes Podcast</h3>
           <p class="podcast-desc">Longer talks, deeper dives, unfiltered opinions on everything fragrance and beyond.</p>
@@ -129,19 +145,31 @@
 </section>
 
 <!-- ═══════════════════════════════════════════ -->
+<!-- ATMOSPHERE BREAK 2 — clear bottle          -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="atmo-break atmo-break--light" aria-hidden="true">
+  <div class="atmo-img-wrap">
+    <img src="./perfume-clear.jpg" alt="" class="atmo-img" loading="lazy">
+  </div>
+  <div class="atmo-gradient"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
 <!-- CHAPTER: THE FAMILY (merch)                -->
 <!-- ═══════════════════════════════════════════ -->
 <section class="ch ch-merch" id="the-family">
   <div class="ch-wrap">
-    <div class="ch-num">04</div>
+    <div class="ch-num" data-parallax>04</div>
     <div class="ch-body">
-      <h2 class="ch-title reveal-text">The Family</h2>
+      <h2 class="ch-title reveal-split">The Family</h2>
       <p class="ch-lead reveal-up">Wear the movement.</p>
     </div>
   </div>
   <div class="merch-stack">
     <a href="https://fatboyfinesse.fourthwall.com/products/extraitvert-tee" class="merch-item reveal-up" target="_blank" rel="noopener">
-      <img src="./merch-extraitvert.jpg" alt="ExtraitVert Tee" class="merch-img" width="400" height="400" loading="lazy">
+      <div class="merch-img-wrap">
+        <img src="./merch-extraitvert.jpg" alt="ExtraitVert Tee" class="merch-img" width="400" height="400" loading="lazy">
+      </div>
       <div class="merch-info">
         <span class="merch-name">ExtraitVert Tee</span>
         <span class="merch-cta">
@@ -151,7 +179,9 @@
       </div>
     </a>
     <a href="https://fatboyfinesse.fourthwall.com/products/fat-boy-layers-tee" class="merch-item reveal-up" target="_blank" rel="noopener">
-      <img src="./merch-layers.jpg" alt="Fat Boy Layers Tee" class="merch-img" width="400" height="400" loading="lazy">
+      <div class="merch-img-wrap">
+        <img src="./merch-layers.jpg" alt="Fat Boy Layers Tee" class="merch-img" width="400" height="400" loading="lazy">
+      </div>
       <div class="merch-info">
         <span class="merch-name">Fat Boy Layers Tee</span>
         <span class="merch-cta">
@@ -161,7 +191,9 @@
       </div>
     </a>
     <a href="https://fatboyfinesse.fourthwall.com/products/only-fragcomm-cares-tee" class="merch-item reveal-up" target="_blank" rel="noopener">
-      <img src="./merch-fragcomm.jpg" alt="Only Fragcomm Cares Tee" class="merch-img" width="400" height="400" loading="lazy">
+      <div class="merch-img-wrap">
+        <img src="./merch-fragcomm.jpg" alt="Only Fragcomm Cares Tee" class="merch-img" width="400" height="400" loading="lazy">
+      </div>
       <div class="merch-info">
         <span class="merch-name">Only Fragcomm Cares Tee</span>
         <span class="merch-cta">
@@ -178,7 +210,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <section class="ch ch-connect" id="the-trail">
   <div class="connect-inner">
-    <h2 class="connect-heading reveal-text">The trail<br>continues.</h2>
+    <h2 class="connect-heading reveal-split">The trail<br>continues.</h2>
     <div class="connect-links reveal-up">
       <a href="https://www.youtube.com/@fatboyfinesse" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.instagram.com/thefatboyfinesse/" target="_blank" rel="noopener">Instagram</a>
@@ -192,6 +224,7 @@
 <footer class="colophon">
   <p class="colophon-line">This is an independent design concept by <a href="https://aweconcepts.com" target="_blank" rel="noopener">Awe Concepts</a> and is not affiliated with or endorsed by the creator featured.</p>
   <p class="colophon-credit">Designed by <a href="https://aweconcepts.com" target="_blank" rel="noopener">Awe Concepts</a></p>
+  <p class="colophon-photos">Photos: Unsplash</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
