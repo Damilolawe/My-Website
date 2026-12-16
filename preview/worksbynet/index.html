@@ -1,85 +1,130 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An editorial studio concept for WorksbyNET, a Bushwick artist-run ceramics and photography practice by Nicholas Talamo.">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#121212">
-<title>WorksbyNET | Bushwick Artist Studio</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#e9e5db" />
+<meta name="robots" content="noindex,nofollow" />
+<title>WorksbyNET — Made Slowly</title>
+<meta name="description" content="WorksbyNET — a multidisciplinary studio by Nicholas Talamo in Bushwick. Small-batch ceramic vessels, sculptural forms and limited photographic works. An independent design concept by Awe Concepts." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html{background:#e9e5db}body{visibility:hidden}</style>
+<link rel="stylesheet" href="./styles.css?v=overhaul" onerror="document.body.style.visibility='visible'">
 </head>
-<body id="top">
-<header>
-  <a class="logo" href="#top" aria-label="WorksbyNET home">Works<span>by</span>NET</a>
-  <nav data-nav aria-label="Primary">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav id="nav" class="nav">
+  <a href="#top" class="brand"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h8l-1 3a5 5 0 0 1 2 4v6a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-6a5 5 0 0 1 2-4z"/></svg>WorksbyNET</a>
+  <button id="burger" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div id="navLinks" class="nav-links">
     <a href="#practice">Practice</a>
-    <a href="#objects">Objects</a>
+    <a href="#directions">Work</a>
     <a href="#contact">Contact</a>
-  </nav>
-  <a class="header-cta" href="https://www.instagram.com/worksbynet/" target="_blank" rel="noopener">Instagram</a>
-  <button data-menu aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-</header>
+    <a href="#contact" class="cta">Inquiries</a>
+  </div>
+</nav>
 
-<main>
-  <section class="hero">
-    <div class="hero-copy" data-reveal>
-      <p class="eyebrow">Bushwick <span class="sep">/</span> Artist-run studio <span class="sep">/</span> Founded 2025</p>
-      <h1>Useful objects.<br><em>Unquiet images.</em></h1>
-      <p class="sub">A multidisciplinary practice by Nicholas Talamo &mdash; small-batch ceramic vessels, sculptural forms and limited photographic works.</p>
-      <div class="hero-actions">
-        <a class="button" href="#objects">See the work</a>
-        <a class="button ghost" href="https://www.instagram.com/worksbynet/" target="_blank" rel="noopener">Follow on Instagram</a>
+<header id="top" class="hero">
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="ln"></span>Nicholas Talamo · Bushwick Studio</p>
+      <h1><span class="w">Useful</span> <span class="w">objects.</span><br><em class="w">Made slowly.</em></h1>
+      <p class="hero-sub">A multidisciplinary practice by Nicholas Talamo — small-batch ceramic vessels, sculptural forms and limited photographic works.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#directions">See the work</a>
+        <a class="btn btn-ghost" href="#contact">Start a conversation</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <span class="swatch clay"></span>
-      <span class="swatch silver"></span>
-      <span class="swatch riso"></span>
+    <div class="still reveal" role="img" aria-label="Illustration of three hand-thrown ceramic vessels on a shelf">
+      <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- bottle -->
+        <path d="M150 300V150c0-10-14-16-14-34V96h28v20c0 18-14 24-14 34" fill="#c97b3c" stroke="#141311" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="134" y="86" width="32" height="12" rx="3" fill="#dfdacb" stroke="#141311" stroke-width="3"/>
+        <!-- wide bowl -->
+        <path d="M196 236c0 24 26 44 58 44s58-20 58-44l-10-40H206z" fill="#b24a2e" stroke="#141311" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="254" cy="196" rx="58" ry="14" fill="#dfdacb" stroke="#141311" stroke-width="3"/>
+        <!-- round pot -->
+        <path d="M92 252c0 24-18 40-40 40s-40-16-40-40 18-56 40-56 40 32 40 56z" fill="#c98a63" stroke="#141311" stroke-width="3"/>
+        <ellipse cx="52" cy="200" rx="20" ry="7" fill="#dfdacb" stroke="#141311" stroke-width="3"/>
+        <!-- small line details -->
+        <path d="M44 236h16M250 240h8" stroke="#141311" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+      </svg>
+      <div class="shelf"></div>
     </div>
-  </section>
+  </div>
+</header>
 
-  <section id="practice" class="practice">
-    <div class="practice-head" data-reveal>
-      <p class="eyebrow dark">01 / The practice</p>
-      <h2>Made slowly,<br>held onto.</h2>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m">Ceramics</span><span class="s">✦</span><span class="m">Photography</span><span class="s">✦</span><span class="m">Painting</span><span class="s">✦</span><span class="m">Graphic Design</span><span class="s">✦</span><span class="m">Small Batch</span><span class="s">✦</span>
+    <span class="m">Ceramics</span><span class="s">✦</span><span class="m">Photography</span><span class="s">✦</span><span class="m">Painting</span><span class="s">✦</span><span class="m">Graphic Design</span><span class="s">✦</span><span class="m">Small Batch</span><span class="s">✦</span>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<section id="practice" class="sec wrap pad">
+  <div class="sec-head reveal"><p class="eyebrow">01 / The practice</p><h2 class="disp">One studio, <em>human scale.</em></h2></div>
+  <div class="practice">
+    <div class="practice-copy reveal">
+      <p>WorksbyNET brings ceramics, digital and analog photography, graphic design and painting into one human-scale studio.</p>
+      <p>Each piece is made in small batches, with <strong>material integrity</strong> and a direct, personal connection at the center. No mass production — just considered objects, made by hand, one run at a time.</p>
+      <div class="principles">
+        <div class="principle"><span class="n">01</span><div><b>Small batches</b><span>Limited runs, made by hand in the studio</span></div></div>
+        <div class="principle"><span class="n">02</span><div><b>Material integrity</b><span>Honest materials, finished with care</span></div></div>
+        <div class="principle"><span class="n">03</span><div><b>Personal connection</b><span>A direct line from maker to collector</span></div></div>
+      </div>
     </div>
-    <p class="practice-lead" data-reveal>WorksbyNET brings ceramics, digital and analog photography, graphic design and painting into one human-scale studio. Each piece is made in small batches, with material integrity and a direct, personal connection at the center.</p>
-  </section>
+    <div class="reveal">
+      <blockquote class="pull">Made slowly, with <em>material integrity</em> — objects for daily rituals.</blockquote>
+    </div>
+  </div>
+</section>
 
-  <section id="objects" class="objects">
-    <p class="eyebrow" data-reveal>02 / Selected directions</p>
-    <div class="object-grid">
-      <article data-reveal>
-        <div class="tile clay" aria-hidden="true"></div>
-        <h3>Home ceramics</h3>
-        <p>Functional vessels and sculptural objects for daily rituals.</p>
+<section id="directions" class="sec dirs">
+  <div class="wrap pad">
+    <div class="sec-head reveal"><p class="eyebrow">02 / Selected directions</p><h2 class="disp">What comes out <em>of the studio.</em></h2></div>
+    <div class="dir-grid">
+      <article class="dir reveal">
+        <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 8h12l-2 6a8 8 0 0 1 3 6v14a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V20a8 8 0 0 1 3-6z"/><path d="M18 26h12" opacity=".5"/></svg>
+        <div class="num">Objects</div>
+        <h3>Vessels &amp; forms</h3>
+        <p>Functional vessels and sculptural objects for daily rituals — thrown and finished in small batches.</p>
       </article>
-      <article data-reveal>
-        <div class="tile silver" aria-hidden="true"></div>
-        <h3>Printed matter</h3>
-        <p>Limited photographic works with a tactile, analog point of view.</p>
+      <article class="dir reveal">
+        <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="6"/><path d="M24 10v6M38 24h-6M24 38v-6M10 24h6" opacity=".5"/></svg>
+        <div class="num">Image</div>
+        <h3>Photographic works</h3>
+        <p>Limited photographic works with a tactile, analog point of view — digital and film, printed to last.</p>
       </article>
-      <article data-reveal>
-        <div class="tile riso" aria-hidden="true"></div>
+      <article class="dir reveal">
+        <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36c6-2 9-6 14-16 2-4 6-6 10-4-2 6-6 10-14 16-4 3-7 4-10 4z"/><path d="M12 36l-2 2"/></svg>
+        <div class="num">Studio</div>
         <h3>Commissions</h3>
-        <p>Small-batch work for collectors, spaces and thoughtful gifts.</p>
+        <p>Small-batch work for collectors, spaces and thoughtful gifts — made to brief, kept personal.</p>
       </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <div data-reveal>
-      <p class="eyebrow light">03 / Start a conversation</p>
-      <h2>Bring a good idea<br>to the workbench.</h2>
-      <a class="button light" href="https://www.instagram.com/worksbynet/" target="_blank" rel="noopener">Instagram / inquiries</a>
-    </div>
-  </section>
+<section id="contact" class="sec contact">
+  <div class="wrap pad contact-inner reveal">
+    <p class="eyebrow">03 / Start a conversation</p>
+    <h2 class="disp">Bring a good idea<br>to the workbench.</h2>
+    <p>Commissions, collaborations and studio inquiries — the conversation starts on Instagram.</p>
+    <a class="button big" href="https://www.instagram.com/worksbynet/" target="_blank" rel="noopener">Instagram / inquiries</a>
+  </div>
+</section>
 </main>
 
-<script src="./site.js"></script>
+<footer class="footer">
+  <div class="big" aria-hidden="true">WorksbyNET</div>
+  <p class="flinks"><a href="#practice">Practice</a><a href="#directions">Work</a><a href="#contact">Contact</a><a href="https://www.instagram.com/worksbynet/" target="_blank" rel="noopener">Instagram</a></p>
+  <p class="note">Independent design concept by Awe Concepts. Not affiliated with, authorized by, or endorsed by WorksbyNET or Nicholas Talamo. Illustrations are original; no photographs of the studio's work are implied.</p>
+  <p class="credit">Designed by <a href="https://aweconcepts.com/" target="_blank" rel="noopener">Awe Concepts</a></p>
+</footer>
+
+<script src="./site.js?v=overhaul"></script>
 </body>
 </html>
