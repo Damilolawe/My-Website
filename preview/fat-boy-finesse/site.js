@@ -1,273 +1,37 @@
-document.documentElement.classList.add('js');
-const menu=document.getElementById('menu-toggle');const nav=document.getElementById('primary-nav');if(menu&&nav){const close=()=>{menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');nav.classList.remove('open')};menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));window.addEventListener('resize',()=>{if(window.innerWidth>1100)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
-const reveal=document.querySelectorAll('[data-reveal]');if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px 50px 0px'});reveal.forEach(el=>observer.observe(el))}else{reveal.forEach(el=>el.classList.add('seen'))}
-/* Two identical strips create a true continuous loop. Each strip is
-   longer than the viewport, so an empty red banner can never scroll into view.
-   ResizeObserver watches the banner's WIDTH (not mobile browser chrome
-   height changes), preventing animation restarts while people scroll. */
-const ticker=document.querySelector('.ticker');
-const tickerTrack=ticker?.querySelector('.ticker-track');
-if(ticker&&tickerTrack){
- const groups=[...tickerTrack.querySelectorAll(':scope > .ticker-group')];
- const originals=groups[0]?[...groups[0].children].map(node=>node.cloneNode(true)):[];
- if(groups.length===2&&originals.length){
-  let lastWidth=0,queued=false;
-  const fillTicker=()=>{
-   const viewport=Math.ceil(ticker.getBoundingClientRect().width);
-   if(!viewport||(viewport===lastWidth&&tickerTrack.dataset.loopReady==='1'))return;
-   lastWidth=viewport;
-   const first=groups[0];
-   first.replaceChildren(...originals.map(node=>node.cloneNode(true)));
-   let repeats=1;
-   while(first.getBoundingClientRect().width<viewport+120&&repeats<24){
-    first.append(...originals.map(node=>node.cloneNode(true)));
-    repeats++;
-   }
-   // The second strip is an exact duplicate of the first, including widths.
-   groups[1].replaceChildren(...[...first.children].map(node=>node.cloneNode(true)));
-   const cycleWidth=first.getBoundingClientRect().width;
-   tickerTrack.style.setProperty('--ticker-duration',(cycleWidth/58).toFixed(2)+'s');
-   tickerTrack.dataset.loopReady='1';
-  };
-  const schedule=()=>{
-   if(queued)return;
-   queued=true;
-   requestAnimationFrame(()=>{queued=false;fillTicker();});
-  };
-  fillTicker();
-  if('ResizeObserver'in window){
-   const observer=new ResizeObserver(entries=>{
-    if(Math.abs(Math.ceil(entries[0].contentRect.width)-lastWidth)>1)schedule();
-   });
-   observer.observe(ticker);
-  }else{
-   window.addEventListener('resize',schedule,{passive:true});
-  }
-  // Recalculate once fonts settle so the two repeated strips stay identical.
-  if(document.fonts?.ready)document.fonts.ready.then(()=>{
-   lastWidth=0;
-   schedule();
-  }).catch(()=>{});
- }
-}
-/* The watch room always starts on the newest known *video ID*, never an
-   uploads-playlist embed (which may render no player in browsers).
-   A scheduled GitHub Action syncs this ID against YouTube's official RSS feed.
-   YouTube IFrame API separately detects embeddable livestreams.
-*/
+// Fat Boy Finesse — No Gatekeeping interactions
+// Long-form uploads (auto-synced; newest first). Hero embed uses the first id.
 const longFormVideoIds=["JZDmA0w6nvA","UBbtyJ0vch0","fLd6aGAc7ZI","awSPhJQPWxM","qV0OFwGX4aY","_UkgZykod2o","I97RDnOmewQ","OAoxEMV98LE","-6pNvBstsT8","PhddUEsSEL8","HDSEbV_UNdI","FatRLDgXjCc","DJb4xBSUryc","oQbOUW6HLoQ","Gqj1NNd6qqY"];
-const latestVideoId=longFormVideoIds[0];
-const watchRoom=document.getElementById('live-set');
-const videoFrame=document.getElementById('live-player');
-const liveFrame=document.getElementById('live-frame');
-const probeHost=document.getElementById('live-probe-host');
-if(watchRoom&&videoFrame&&liveFrame&&probeHost){
- const channel='UC_-FXJoPsApGI_xV1SvRFNw';
- const directUrl=videoId=>'https://www.youtube.com/embed/'+videoId+'?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';
- let currentMode='latest';
- let longFormIndex=0,consecutiveErrors=0;
- let mainPlayer=null,mainReady=false,probePlayer=null,probeTimeout=null,checkSequence=0,lastCheck=0;
- const markFallback=()=>{
-  liveFrame.classList.add('player-failed');
-  const fallback=document.getElementById('latest-video-link');
-  if(fallback)fallback.setAttribute('tabindex','0');
- };
- const updateFallback=videoId=>{
-  const link=document.getElementById('latest-video-link');
-  const poster=document.getElementById('latest-video-thumbnail');
-  if(link)link.href='https://www.youtube.com/watch?v='+videoId;
-  if(poster)poster.src='https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg';
- };
- // A published text queue lets open tabs notice new long-form uploads without a refresh.
- let syncingUploads=false,lastUploadCheck=0;
- const syncNewUploads=async()=>{
-  if(document.hidden||syncingUploads)return;
-  syncingUploads=true;
-  lastUploadCheck=Date.now();
+(function () {
+  // Keep the hero embed in sync with the newest long-form upload if the list updates.
   try{
-   const url=new URL('./latest-videos.txt',location.href);
-   url.searchParams.set('checked',String(Date.now()));
-   const response=await fetch(url.toString(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
-   if(!response.ok)return;
-   const found=(await response.text()).trim().split(/\r?\n/).filter(Boolean);
-   if(found.length<2||found.length>15||found.some(id=>!/^[A-Za-z0-9_-]{11}$/.test(id))||new Set(found).size!==found.length)return;
-   const oldLatest=longFormVideoIds[0];
-   const playingId=longFormVideoIds[longFormIndex];
-   longFormVideoIds.splice(0,longFormVideoIds.length,...found);
-   if(found[0]!==oldLatest){
-    updateFallback(found[0]);
-    // A new upload replaces normal playback immediately, not a verified live stream.
-    if(currentMode==='latest')playLongFormAt(0);
-   }else{
-    const updatedIndex=longFormVideoIds.indexOf(playingId);
-    if(updatedIndex>=0)longFormIndex=updatedIndex;
-   }
-  }catch(error){
-   // Keep existing playback if the update check is temporarily unavailable.
-  }finally{syncingUploads=false;}
- };
- const playLongFormAt=index=>{
-  if(currentMode!=='latest')return;
-  longFormIndex=((index%longFormVideoIds.length)+longFormVideoIds.length)%longFormVideoIds.length;
-  const id=longFormVideoIds[longFormIndex];
-  updateFallback(id);
-  liveFrame.classList.remove('player-failed');
-  if(mainReady&&mainPlayer){
-   try{
-    mainPlayer.loadVideoById(id);
-    mainPlayer.playVideo();
-    return;
-   }catch(error){}
-  }
-  videoFrame.src=directUrl(id);
- };
- const playNextLongForm=()=>{
-  if(currentMode==='latest')playLongFormAt(longFormIndex+1);
- };
- const setMode=(mode,liveId)=>{
-  if(currentMode===mode)return;
-  currentMode=mode;
-  const isLive=mode==='live';
-  watchRoom.classList.toggle('is-live',isLive);
-  liveFrame.classList.remove('player-failed');
-  if(!isLive){consecutiveErrors=0;playLongFormAt(0);return;}
-  const targetId=liveId;
-  if(!targetId)return;
-  if(mainReady&&mainPlayer){
-   try{
-    mainPlayer.mute();
-    mainPlayer.loadVideoById(targetId);
-    mainPlayer.playVideo();
-    return;
-   }catch(error){}
-  }
-  videoFrame.src=directUrl(targetId);
- };
- const detectId=player=>{
-  try{
-   const id=new URL(player.getVideoUrl()).searchParams.get('v')||'';
-   return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
-  }catch(error){return null;}
- };
- const clearProbe=()=>{
-  if(probeTimeout){clearTimeout(probeTimeout);probeTimeout=null;}
-  if(probePlayer){try{probePlayer.destroy();}catch(error){}probePlayer=null;}
-  probeHost.replaceChildren();
- };
- const checkLive=()=>{
-  if(!window.YT||typeof window.YT.Player!=='function')return;
-  const sequence=++checkSequence;
-  clearProbe();
-  lastCheck=Date.now();
-  let finished=false;
-  const finish=id=>{
-   if(finished||sequence!==checkSequence)return;
-   finished=true;
-   clearProbe();
-   if(id)setMode('live',id);
-   else if(currentMode==='live')setMode('latest');
-  };
-  probeTimeout=setTimeout(()=>finish(null),11000);
-  const probe=document.createElement('iframe');
-  probe.title='Background livestream check';
-  probe.setAttribute('aria-hidden','true');
-  probe.tabIndex=-1;
-  probe.allow='autoplay; encrypted-media';
-  const url=new URL('https://www.youtube.com/embed/live_stream');
-  url.searchParams.set('channel',channel);
-  url.searchParams.set('enablejsapi','1');
-  url.searchParams.set('origin',location.origin);
-  url.searchParams.set('playsinline','1');
-  url.searchParams.set('autoplay','1');
-  url.searchParams.set('mute','1');
-  probe.src=url.toString();
-  probeHost.append(probe);
-  // A video ID alone is not proof of a livestream. Require playback
-  // with zero duration twice, or YouTube's explicit isLive flag.
-  let verifying=false;
-  const verifyLive=player=>{
-   if(verifying||finished)return;
-   const id=detectId(player);
-   if(!id)return;
-   let live=false;
-   try{
-    const state=player.getPlayerState();
-    const duration=Number(player.getDuration());
-    const data=player.getVideoData();
-    live=(data?.isLive===true)||(state===1&&duration===0);
-   }catch(error){return;}
-   if(!live)return;
-   verifying=true;
-   setTimeout(()=>{
-    verifying=false;
-    if(finished||sequence!==checkSequence)return;
-    try{
-     const stillPlaying=player.getPlayerState()===1;
-     const duration=Number(player.getDuration());
-     const explicitLive=player.getVideoData()?.isLive===true;
-     if(explicitLive||(stillPlaying&&duration===0))finish(id);
-    }catch(error){}
-   },1250);
-  };
-  try{
-   probePlayer=new window.YT.Player(probe,{
-    events:{
-     onReady:event=>{try{event.target.mute();event.target.playVideo();}catch(error){}verifyLive(event.target);},
-     onStateChange:event=>{if(event.data===1)verifyLive(event.target);},
-     onError:()=>finish(null)
+    if(longFormVideoIds&&longFormVideoIds[0]){
+      var f=document.querySelector('.hero-media .vframe iframe');
+      if(f){var want='https://www.youtube-nocookie.com/embed/'+longFormVideoIds[0];if(f.getAttribute('src').indexOf(longFormVideoIds[0])===-1)f.setAttribute('src',want);}
     }
-   });
-  }catch(error){finish(null);}
- };
- const init=()=>{
-  if(!window.YT||typeof window.YT.Player!=='function')return;
-  if(!mainPlayer){
-   try{
-    mainPlayer=new window.YT.Player(videoFrame,{
-     events:{
-      onReady:event=>{
-       mainReady=true;
-       liveFrame.classList.add('is-ready');
-       liveFrame.classList.remove('player-failed');
-       try{event.target.mute();event.target.playVideo();}catch(error){}
-      },
-      onStateChange:event=>{
-       if(currentMode!=='latest')return;
-       if(event.data===0)playNextLongForm();
-       if(event.data===1)consecutiveErrors=0;
-      },
-      onError:()=>{
-       if(currentMode==='live'){setMode('latest');return;}
-       consecutiveErrors+=1;
-       if(consecutiveErrors<longFormVideoIds.length)playNextLongForm();
-       else markFallback();
-      }
-     }
-    });
-   }catch(error){markFallback();}
+  }catch(e){}
+  var nav = document.getElementById('nav');
+  function onScroll(){ if(nav) nav.classList.toggle('scrolled', window.scrollY>30); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navLinks');
+  if (burger && links){
+    burger.addEventListener('click', function(){ var o=links.classList.toggle('open'); burger.setAttribute('aria-expanded',o?'true':'false'); });
+    links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ links.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }); });
   }
-  checkLive();
- };
- window.onYouTubeIframeAPIReady=init;
- if(window.YT&&typeof window.YT.Player==='function')init();
- else{
-  const script=document.createElement('script');
-  script.src='https://www.youtube.com/iframe_api';
-  script.async=true;
-  document.head.append(script);
- }
- syncNewUploads();
- // Safety net: if the player never signals ready (API blocked, offline), reveal the
- // tap-through fallback so the Watch Room is never stuck behind an endless loader.
- window.setTimeout(()=>{if(!mainReady&&currentMode!=='live')markFallback();},7000);
- document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){
-   syncNewUploads();
-   if(Date.now()-lastCheck>2*60*1000)checkLive();
+
+  document.body.classList.add('sig-on');
+  document.querySelectorAll('.hero h1 .w').forEach(function(w,i){ w.style.animationDelay=(i*0.1).toFixed(2)+'s'; });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('seen');}); }
+  else {
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);} });},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
   }
- });
- window.addEventListener('focus',()=>{if(Date.now()-lastUploadCheck>10000)syncNewUploads();});
- window.addEventListener('online',syncNewUploads);
- window.setInterval(()=>{if(!document.hidden)checkLive();},2*60*1000);
- window.setInterval(()=>{if(!document.hidden)syncNewUploads();},60*1000);
-}
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){ var h=a.getAttribute('href'); if(h==='#'||h.length<2) return; var t=document.querySelector(h); if(t){ e.preventDefault(); t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); } });
+  });
+})();
