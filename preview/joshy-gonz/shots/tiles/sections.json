@@ -1,0 +1,192 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 76,
+   "scrollHeight": 4074,
+   "screens": 4.53,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "work",
+     "cls": "sec wrap pad",
+     "top": 693,
+     "h": 2085,
+     "hScreens": 2.32,
+     "offGrid": 285,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 693
+      },
+      {
+       "file": "desktop-sec-01-b.jpg",
+       "scrollY": 1593
+      },
+      {
+       "file": "desktop-sec-01-c.jpg",
+       "scrollY": 1878
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "podcast",
+     "cls": "sec pod",
+     "top": 2778,
+     "h": 449,
+     "hScreens": 0.5,
+     "offGrid": 449,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 2778
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "studio",
+     "cls": "sec studio",
+     "top": 3227,
+     "h": 478,
+     "hScreens": 0.53,
+     "offGrid": 478,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 3174,
+       "cutTop": 53,
+       "height": 478
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "footer",
+     "id": "",
+     "cls": "footer",
+     "top": 3705,
+     "h": 370,
+     "hScreens": 0.41,
+     "offGrid": 370,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 3174,
+       "cutTop": 531,
+       "height": 369
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 76,
+   "scrollHeight": 7371,
+   "screens": 8.73,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "work",
+     "cls": "sec wrap pad",
+     "top": 799,
+     "h": 5262,
+     "hScreens": 6.23,
+     "offGrid": 198,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 799
+      },
+      {
+       "file": "mobile-sec-01-b.jpg",
+       "scrollY": 1643
+      },
+      {
+       "file": "mobile-sec-01-c.jpg",
+       "scrollY": 2487
+      },
+      {
+       "file": "mobile-sec-01-d.jpg",
+       "scrollY": 3331
+      },
+      {
+       "file": "mobile-sec-01-e.jpg",
+       "scrollY": 4175
+      },
+      {
+       "file": "mobile-sec-01-f.jpg",
+       "scrollY": 5019
+      },
+      {
+       "file": "mobile-sec-01-g.jpg",
+       "scrollY": 5217
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "podcast",
+     "cls": "sec pod",
+     "top": 6061,
+     "h": 450,
+     "hScreens": 0.53,
+     "offGrid": 450,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 6061
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "studio",
+     "cls": "sec studio",
+     "top": 6511,
+     "h": 575,
+     "hScreens": 0.68,
+     "offGrid": 575,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 6511
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "footer",
+     "id": "",
+     "cls": "footer",
+     "top": 7087,
+     "h": 285,
+     "hScreens": 0.34,
+     "offGrid": 285,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 6527,
+       "cutTop": 560,
+       "height": 284
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-16T09:11:21.078Z"
+}
