@@ -5,147 +5,287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#f4ecde" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Roxxy Haze — Issue 01</title>
-<meta name="description" content="Roxxy Haze — comedian, writer, actor and pop-culture polymath. Author of Half Famous, musician, Twitch streamer and anime superfan. An independent design concept by Awe Concepts." />
+<title>Roxxy Haze — Comedian · Writer · Actor · Pop Culture Polymath</title>
+<meta name="description" content="Roxxy Haze is a comedian, writer, actor and pop culture polymath. Author of the book 'Half Famous', musician, Twitch streamer and anime superfan. Book, music, streams & links." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>html{background:#f4ecde}body{visibility:hidden}</style>
-<link rel="stylesheet" href="./styles.css?v=overhaul" onerror="document.body.style.visibility='visible'" />
+<link rel="stylesheet" href="./styles.css" onerror="document.body.style.visibility='visible'" />
+
+
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav" class="nav">
-  <a href="#top" class="brand"><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7z"/></svg>ROXXY&nbsp;HAZE</a>
-  <button id="burger" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="grain" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="#top" class="brand"><span class="brand-star"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M12 2l1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7z"/></svg></span>ROXXY&nbsp;HAZE</a>
+  <button id="navToggle" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <div id="navLinks" class="nav-links">
     <a href="#about">About</a>
     <a href="#book">Book</a>
     <a href="#music">Music</a>
     <a href="#stream">Stream</a>
-    <a href="#connect" class="cta">Connect</a>
+    <a href="#connect" class="nav-cta">Connect</a>
   </div>
 </nav>
 
-<header id="top" class="cover">
-  <span class="blob b1" aria-hidden="true"></span>
-  <span class="blob b2" aria-hidden="true"></span>
-  <div class="cover-inner wrap">
-    <div class="cover-copy">
-      <p class="issue-line"><span>Issue 01</span><span class="rule"></span><span>Pop culture, remixed</span></p>
-      <h1 class="cover-title disp"><span class="w c-pink">ROXXY</span><br><span class="w c-ink">HAZE</span></h1>
-      <p class="cover-roles">Comedian · Writer · Actor · <i>Pop Culture Polymath</i></p>
-      <p class="cover-lead">One mind, every medium. Stand-up, pages, pixels and playlists — <strong>pop culture, remixed</strong> by someone who lives inside all of it.</p>
-      <div class="cover-cta">
-        <a class="btn btn-primary" href="#book">Get "Half Famous"</a>
-        <a class="btn btn-ghost" href="#music">Hear the music</a>
+<header id="top" class="hero">
+  <canvas id="fxCanvas" class="fx-gl" aria-hidden="true"></canvas>
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="hero-collage container">
+    <span class="tape tape-a" aria-hidden="true"></span>
+    <span class="tape tape-b" aria-hidden="true"></span>
+    <span class="big-quote" aria-hidden="true">&ldquo;</span>
+
+    <p class="eyebrow sticker-strip">Comedian · Writer · Actor · Pop Culture Polymath</p>
+
+    <h1 class="hero-title">
+      <span class="ht-chunk ht-roxxy" data-text="ROXXY">ROXXY</span>
+      <span class="ht-chunk ht-haze" data-text="HAZE">HAZE</span>
+    </h1>
+
+    <div class="hero-scatter" aria-hidden="true">
+      <i class="chip c1"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg> comedy</i>
+      <i class="chip c2"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M12 6c-2-1.5-5-2-8-1.5v12c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-12c-3-.5-6 0-8 1.5z"/><path d="M12 6v12"/></svg> author</i>
+      <i class="chip c3"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><rect x="3" y="8" width="18" height="9" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg> gaming</i>
+      <i class="chip c4"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="3.6" height="6" rx="1.6"/><rect x="17.4" y="13.5" width="3.6" height="6" rx="1.6"/></svg> music</i>
+      <i class="chip c5"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M3 7c3-2.2 15-2.2 18 0"/><path d="M5 9.5h14"/><path d="M6.5 8v11M17.5 8v11"/></svg> anime</i>
+    </div>
+
+    <div class="hero-note card-torn">
+      <p class="hero-sub">One mind, every medium. Stand-up, pages, pixels and playlists — <strong>pop culture, remixed</strong> by someone who lives inside all of it.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#book">Get "Half Famous" <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#music">Hear the Music</a>
       </div>
     </div>
-    <figure class="cover-photo">
-      <span class="flash">Issue<br>01</span>
-      <img src="assets/portrait.webp" alt="Roxxy Haze studio portrait" width="1000" height="1250" fetchpriority="high" decoding="async">
+
+    <figure class="photo-paste pp-hero hero-photos">
+      <span class="tape tape-e" aria-hidden="true"></span>
+      <span class="photo-star" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M12 2l1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7z"/></svg></span>
+      <img src="assets/portrait.webp" alt="Roxxy Haze, comedian, writer and actor, in a studio portrait" loading="lazy" decoding="async" width="1000" height="1500" />
     </figure>
   </div>
 </header>
 
-<div class="contents" aria-hidden="true">
-  <div class="contents-track">
-    <span>Comedy</span><span class="d p"></span><span>Author</span><span class="d c"></span><span>Acting</span><span class="d y"></span><span>Music</span><span class="d p"></span><span>Gaming</span><span class="d c"></span><span>Anime</span><span class="d y"></span>
-    <span>Comedy</span><span class="d p"></span><span>Author</span><span class="d c"></span><span>Acting</span><span class="d y"></span><span>Music</span><span class="d p"></span><span>Gaming</span><span class="d c"></span><span>Anime</span><span class="d y"></span>
-  </div>
-</div>
-
 <main id="main" tabindex="-1">
-<section id="about" class="sec wrap pad">
-  <div class="sec-head reveal"><span class="tag pink">Who is</span><h2 class="disp">She doesn't pick a lane. She builds the whole highway.</h2></div>
-  <div class="hats-grid reveal">
-    <div class="hat"><span class="hic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg></span><b>Comedian</b><span>On the mic</span></div>
-    <div class="hat"><span class="hic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4L16 5l3 3L8.2 18.8z"/><path d="M14 7l3 3"/></svg></span><b>Writer</b><span>"Half Famous"</span></div>
-    <div class="hat"><span class="hic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-4 4 2 3-2 4 2-3 2z"/></svg></span><b>Actor</b><span>On screen</span></div>
-    <div class="hat"><span class="hic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2.5V16"/><circle cx="6.5" cy="18" r="2.3" fill="currentColor"/><circle cx="16.5" cy="16" r="2.3" fill="currentColor"/></svg></span><b>Musician</b><span>Streaming now</span></div>
-    <div class="hat"><span class="hic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v8l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2z"/><circle cx="9.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1.1" fill="currentColor"/></svg></span><b>Anime &amp; Gaming</b><span>Certified superfan</span></div>
-  </div>
-  <div class="about-copy reveal">
-    <p>From the mic to the manuscript, the stage to the stream, Roxxy moves fluently across comedy, writing, acting and music. Her credits include BET+'s <em>Churchy</em>, the BET+ series <em>The Hospital</em> (where she also wrote), and voicing Venus McFlytrap in Mattel's <em>Monster High</em> series.</p>
-    <p>A lifelong anime and gaming obsessive, Roxxy pours that fandom straight into the work — whether she's cracking jokes, writing pages, dropping tracks, or going live for the chat. Half famous, fully committed.</p>
-  </div>
-</section>
-
-<section id="book" class="sec book">
-  <div class="wrap pad">
-    <div class="sec-head reveal"><span class="tag yellow">The book</span><h2 class="disp">Half Famous.</h2></div>
-    <div class="book-spread">
-      <div class="book-art reveal">
-        <span class="burst">Out<br>now</span>
-        <img src="assets/half-famous-cover.jpg" alt="Cover of Half Famous by Roxxy Haze" width="320" height="480" loading="lazy" decoding="async">
+<section id="about" class="about collage-sec">
+  <div class="container">
+    <div class="sec-head"><span class="tag">Who Is</span><h2 class="wonk">Roxxy Haze</h2></div>
+    <figure class="photo-paste pp-about">
+      <span class="tape tape-f" aria-hidden="true"></span>
+      <img src="assets/editorial.webp" alt="Roxxy Haze in an editorial fashion photo shoot" loading="lazy" decoding="async" width="1000" height="1500" />
+    </figure>
+    <div class="about-grid">
+      <div class="about-copy card-paste tilt-l">
+        <span class="tape tape-c" aria-hidden="true"></span>
+        <p class="lead">Comedian, writer, actor &amp; pop culture polymath — Roxxy Haze doesn't pick a lane, she builds the whole highway.</p>
+        <p>From the mic to the manuscript, the stage to the stream, Roxxy moves fluently across comedy, writing, acting and music. Her credits include BET+'s <em>Churchy</em>, the BET+ series <em>The Hospital</em> (where she also wrote), and voicing Venus McFlytrap in Mattel's <em>Monster High</em> series.</p>
+        <p>A lifelong anime and gaming obsessive, Roxxy pours that fandom straight into the work — whether she's cracking jokes, writing pages, dropping tracks, or going live for the chat. Half famous, fully committed.</p>
       </div>
-      <div class="book-copy reveal">
-        <h3>A guide to making it from someone still making it.</h3>
-        <p>Roxxy's book is out now — grab the <strong>autographed hardcover</strong> straight from her shop. Funny, honest and unmistakably Roxxy.</p>
-        <a class="btn btn-ghost big" href="https://roxxyhaze.square.site" target="_blank" rel="noopener">Get the autographed hardcover</a>
-        <p class="note">Signed copies ship from <a href="https://roxxyhaze.square.site" target="_blank" rel="noopener">roxxyhaze.square.site</a></p>
-      </div>
+      <aside class="facets card-paste tilt-r">
+        <span class="tape tape-d" aria-hidden="true"></span>
+        <h3>The Many Hats</h3>
+        <ul>
+          <li><span class="fx-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg></span><b>Comedian</b><small>On the mic, cracking up rooms</small></li>
+          <li><span class="fx-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M4 20l1.2-4L16 5l3 3L8.2 18.8z"/><path d="M14 7l3 3"/></svg></span><b>Writer</b><small>Author of "Half Famous"</small></li>
+          <li><span class="fx-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-4 4 2 3-2 4 2-3 2z"/></svg></span><b>Actor</b><small>On screen &amp; in character</small></li>
+          <li><span class="fx-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M9 18V6l10-2.5V16"/><circle cx="6.5" cy="18" r="2.3" fill="currentColor"/><circle cx="16.5" cy="16" r="2.3" fill="currentColor"/></svg></span><b>Musician</b><small>Streaming everywhere</small></li>
+          <li><span class="fx-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M6 9a6 6 0 0 1 12 0v8l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2z"/><circle cx="9.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1.1" fill="currentColor"/></svg></span><b>Anime &amp; Gaming</b><small>Superfan, certified</small></li>
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
 
-<section id="music" class="sec wrap pad">
-  <div class="sec-head reveal"><span class="tag cyan">Listen</span><h2 class="disp">Music.</h2></div>
-  <div class="music-embed reveal"><iframe src="https://open.spotify.com/embed/album/3sxt7fMtvSrNO8YE1gdC7l" title="Roxxy Haze — featured album on Spotify" loading="lazy" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <div class="music-grid reveal">
-    <article class="mu wave">
-      <span class="mbadge">Spotlight</span><h3>On Spotify</h3>
-      <p>Game- and anime-inspired nerdcore tracks and the featured project.</p>
-      <a class="go" href="https://open.spotify.com/artist/4Nr5lGdK7iDLqKDzscJRhf" target="_blank" rel="noopener">Artist page <svg aria-hidden="true" class="gi" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-    </article>
-    <article class="mu">
-      <div class="mu-img"><img src="assets/roxxy-blue-hair.jpg" alt="Roxxy Haze blue-haired artist portrait" width="640" height="400" loading="lazy" decoding="async"></div>
-      <div class="mu-body"><span class="mbadge">Deep cuts</span><h3>SoundCloud</h3><p>More tracks, experiments and loosies.</p><a class="go" href="https://soundcloud.com/roxxyhaze" target="_blank" rel="noopener">Open SoundCloud <svg aria-hidden="true" class="gi" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a></div>
-    </article>
-    <article class="mu">
-      <div class="mu-img"><img src="assets/roxxy-podcast.webp" alt="Roxxy Haze in a green-backdrop portrait" width="640" height="400" loading="lazy" decoding="async"></div>
-      <div class="mu-body"><span class="mbadge">On camera</span><h3>YouTube</h3><p>Videos, bits and more of the Roxxy Haze universe.</p><a class="go" href="https://www.youtube.com/roxxyhaze" target="_blank" rel="noopener">Watch on YouTube <svg aria-hidden="true" class="gi" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a></div>
-    </article>
-  </div>
-</section>
-
-<section id="stream" class="sec stream">
-  <div class="wrap pad stream-inner reveal">
-    <p class="issue">Roxxy's corner of the internet / No. 01</p>
-    <h2 class="disp">Pull up. <em>Stay weird.</em></h2>
-    <p>Anime deep dives. Gaming detours. Pop-culture opinions nobody asked for. It's Roxxy's corner of Twitch, and everyone's invited.</p>
-    <div class="stream-cta">
-      <a class="btn btn-primary" href="https://www.twitch.tv/roxxyhaze" target="_blank" rel="noopener noreferrer">Join Roxxy on Twitch</a>
-      <a class="btn btn-ghost" href="https://www.youtube.com/roxxyhaze" target="_blank" rel="noopener noreferrer">Catch her on YouTube</a>
+<section id="book" class="book collage-sec">
+  <div class="container book-inner">
+    <div class="book-art">
+      <figure class="book-cover">
+        <img src="assets/half-famous-cover.jpg" alt="Official cover of Half Famous: A Guide to Making It from a Person Who Hasn't Made It Yet by Roxxy Haze" width="320" height="480" loading="lazy" decoding="async">
+        <span class="bc-shine" aria-hidden="true"></span>
+      </figure>
+      <span class="sticker-burst" aria-hidden="true">OUT<br>NOW</span>
     </div>
-    <div class="stream-strip"><span>01 / Anime</span><span>02 / Games</span><span>03 / Pop culture</span><span>04 / Whatever's next</span></div>
+    <div class="book-copy card-paste tilt-r">
+      <span class="tape tape-c" aria-hidden="true"></span>
+      <span class="tag light">The Book</span>
+      <h2 class="wonk">Half Famous</h2>
+      <p>Roxxy's book is out now — grab the <strong>autographed hardcover</strong> straight from her shop. Funny, honest and unmistakably Roxxy.</p>
+      <div class="book-cta">
+        <a class="btn btn-primary" href="https://roxxyhaze.square.site" target="_blank" rel="noopener">Autographed Hardcover</a>
+      </div>
+      <p class="book-note"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M12 2l1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7z"/></svg> Signed copies ship from <a href="https://roxxyhaze.square.site" target="_blank" rel="noopener">roxxyhaze.square.site</a></p>
+    </div>
   </div>
 </section>
 
-<section id="connect" class="sec connect wrap pad">
-  <div class="sec-head reveal" style="text-align:center"><span class="tag violet">Say hi</span><h2 class="disp">Connect.</h2><p style="margin-inline:auto">Everywhere, all at once. Follow along, support the work, or just come say hey.</p></div>
-  <div class="social-grid reveal">
-    <a class="so" href="https://instagram.com/roxxyhaze" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg><b>Instagram</b></a>
-    <a class="so" href="https://x.com/roxxyhaze" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><b>X</b></a>
-    <a class="so" href="https://www.facebook.com/roxxyhaze" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8V6c0-1 .5-2 2-2h2V1h-3c-2.5 0-4 1.6-4 4v3H8v3h3v9h3v-9h3l1-3z"/></svg><b>Facebook</b></a>
-    <a class="so" href="https://www.twitch.tv/roxxyhaze" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v11l-5 5h-4l-3 3H6v-3H4zm3 2v12h3v2l2-2h4l3-3V5zm5 2h2v5h-2zm5 0h2v5h-2z"/></svg><b>Twitch</b></a>
-    <a class="so" href="https://www.youtube.com/roxxyhaze" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zm7 2.2v5.6l5-2.8z"/></svg><b>YouTube</b></a>
-    <a class="so" href="https://soundcloud.com/roxxyhaze" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="3.6" height="6" rx="1.6"/><rect x="17.4" y="13.5" width="3.6" height="6" rx="1.6"/></svg><b>SoundCloud</b></a>
-  </div>
-  <div class="patreon-bar reveal">
-    <div><h3>Back Roxxy on Patreon</h3><p>Go behind the scenes and get exclusive content from the whole Roxxy Haze universe.</p></div>
-    <a class="btn btn-primary big" href="https://patreon.com/roxxyhaze" target="_blank" rel="noopener">Join the Patreon</a>
+<section id="music" class="music collage-sec">
+  <div class="container">
+    <div class="sec-head"><span class="tag">Listen</span><h2 class="wonk">Music</h2></div>
+    <div class="embed-spotify embed-lead card-paste tilt-l"><iframe src="https://open.spotify.com/embed/album/3sxt7fMtvSrNO8YE1gdC7l" title="Roxxy Haze — featured album on Spotify" loading="lazy" width="100%" height="380" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="music-grid">
+      <article class="mu-card mu-feature card-paste tilt-r">
+        <div class="mu-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="mu-badge">Music Spotlight</span>
+        <h3>On Spotify</h3>
+        <p>Explore this featured project and Roxxy's nerdcore catalogue — game- and anime-inspired tracks — on Spotify.</p>
+        <div class="mu-links">
+          <a class="sp-link" href="https://open.spotify.com/album/3sxt7fMtvSrNO8YE1gdC7l" target="_blank" rel="noopener">Listen on Spotify <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="sp-link alt" href="https://open.spotify.com/artist/4Nr5lGdK7iDLqKDzscJRhf" target="_blank" rel="noopener">Artist Page <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="mu-card card-paste tilt-l">
+        <span class="mu-badge">Deep Cuts</span>
+        <h3>SoundCloud</h3>
+        <img class="mu-related-image" src="assets/roxxy-blue-hair.jpg" alt="Roxxy Haze blue-haired artist portrait" width="640" height="400" loading="lazy" decoding="async">
+        <p>More tracks, experiments and loosies live over on SoundCloud.</p>
+        <a class="sp-link" href="https://soundcloud.com/roxxyhaze" target="_blank" rel="noopener">Open SoundCloud <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="mu-card card-paste tilt-r">
+        <span class="mu-badge">On Camera</span>
+        <h3>YouTube</h3>
+        <img class="mu-related-image" src="assets/roxxy-podcast.webp" alt="Roxxy Haze in a green-backdrop portrait from a podcast interview" width="640" height="400" loading="lazy" decoding="async">
+        <p>Videos, bits and more of the Roxxy Haze universe on YouTube.</p>
+        <a class="sp-link" href="https://www.youtube.com/roxxyhaze" target="_blank" rel="noopener">Watch on YouTube <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M5 12h12.5"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
   </div>
 </section>
+
+
+<section id="stream" class="stream collage-sec" aria-labelledby="stream-title">
+  <div class="container stream-zine">
+    <div class="stream-zine-head">
+      <span class="stream-zine-issue">ROXXY'S CORNER OF THE INTERNET / NO. 01</span>
+      <p class="stream-zine-kicker">The after-hours hangout</p>
+      <h2 id="stream-title">PULL UP.<br><em>STAY WEIRD.</em></h2>
+      <p class="stream-zine-desc">Anime deep dives. Gaming detours. Pop-culture opinions nobody asked for. It's Roxxy's corner of Twitch, and everyone's invited.</p>
+      <div class="stream-zine-cta">
+        <a class="btn btn-primary" href="https://www.twitch.tv/roxxyhaze" target="_blank" rel="noopener noreferrer">Join Roxxy on Twitch <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="stream-zine-alt" href="https://www.youtube.com/roxxyhaze" target="_blank" rel="noopener noreferrer">Catch her on YouTube <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <p class="stream-zine-status">See her Twitch channel for current streams and notifications.</p>
+    </div>
+    <div class="stream-zine-art">
+      <div class="stream-zine-dots" aria-hidden="true"></div>
+      <span class="stream-zine-burst" aria-hidden="true">GEEK<br>OUT!</span>
+      <div class="stream-arcade" role="img" aria-label="Original animated Roxxyverse arcade artwork with neon concentric rings, sparkles and a glowing retro-futuristic title">
+        <div class="stream-arcade-screen" aria-hidden="true">
+          <div class="stream-arcade-topline"><span>ROXXYVERSE / VOL. 01</span><span>∞ XP</span></div>
+          <div class="stream-arcade-energy">
+            <span class="stream-arcade-ring ring-one"></span>
+            <span class="stream-arcade-ring ring-two"></span>
+            <span class="stream-arcade-ring ring-three"></span>
+            <span class="stream-arcade-star star-one"></span>
+            <span class="stream-arcade-star star-two"></span>
+            <span class="stream-arcade-star star-three"></span>
+            <span class="stream-arcade-cross cross-one">+</span>
+            <span class="stream-arcade-cross cross-two">+</span>
+          </div>
+          <div class="stream-arcade-wordmark">
+            <span class="stream-arcade-small">ENTER THE</span>
+            <strong>ROXXY<span>VERSE</span></strong>
+            <span class="stream-arcade-subtitle">UNLOCK YOUR UNIVERSE</span>
+          </div>
+          <div class="stream-arcade-bottomline"><span>ANIME / GAMES / CHAOS</span><span>001 / ∞</span></div>
+          <span class="stream-arcade-scan"></span>
+        </div>
+      </div>
+      <span class="stream-zine-tape" aria-hidden="true"></span>
+    </div>
+    <div class="stream-zine-bottom" aria-label="What Roxxy talks about on stream">
+      <span>01 / ANIME</span><span>02 / GAMES</span><span>03 / POP CULTURE</span><span>04 / WHATEVER'S NEXT</span>
+    </div>
+  </div>
+</section>
+
+<section id="connect" class="connect collage-sec">
+  <div class="container">
+    <div class="sec-head center"><span class="tag light">Say Hi</span><h2 class="wonk">Connect</h2></div>
+    <p class="connect-lead">Everywhere, all at once. Follow along, support the work, or just come say hey.</p>
+    <div class="social-grid">
+      <a class="so-card tilt-l" href="https://instagram.com/roxxyhaze" target="_blank" rel="noopener"><span class="so-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg></span><b>Instagram</b></a>
+      <a class="so-card tilt-r" href="https://x.com/roxxyhaze" target="_blank" rel="noopener"><span class="so-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M6 6l12 12M18 6L6 18"/></svg></span><b>X / Twitter</b></a>
+      <a class="so-card tilt-l" href="https://www.facebook.com/roxxyhaze" target="_blank" rel="noopener"><span class="so-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M7 11v8H4v-8zM7 11l3.2-7C11.7 4 12.7 5 12.7 6.6V9H17a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 16 19H7"/></svg></span><b>Facebook</b></a>
+      <a class="so-card tilt-r" href="https://www.twitch.tv/roxxyhaze" target="_blank" rel="noopener"><span class="so-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><rect x="3" y="8" width="18" height="9" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg></span><b>Twitch</b></a>
+      <a class="so-card tilt-l" href="https://www.youtube.com/roxxyhaze" target="_blank" rel="noopener"><span class="so-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span><b>YouTube</b></a>
+      <a class="so-card tilt-r" href="https://soundcloud.com/roxxyhaze" target="_blank" rel="noopener"><span class="so-ic"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.12em;display:inline-block"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="3.6" height="6" rx="1.6"/><rect x="17.4" y="13.5" width="3.6" height="6" rx="1.6"/></svg></span><b>SoundCloud</b></a>
+    </div>
+    <div class="patreon-bar card-paste tilt-l">
+      <span class="tape tape-c" aria-hidden="true"></span>
+      <div class="pb-copy">
+        <span class="tag">Support</span>
+        <h3>Back Roxxy on Patreon</h3>
+        <p>Go behind the scenes and get exclusive content from the whole Roxxy Haze universe.</p>
+      </div>
+      <a class="btn btn-primary big" href="https://patreon.com/roxxyhaze" target="_blank" rel="noopener">Join the Patreon</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
-  <div class="big" aria-hidden="true">ROXXY HAZE</div>
-  <p class="flinks"><a href="#about">About</a><a href="#book">Book</a><a href="#music">Music</a><a href="#stream">Stream</a><a href="#connect">Connect</a></p>
-  <p class="note">Independent design concept by Awe Concepts. Not affiliated with, authorized by, or endorsed by Roxxy Haze.</p>
-  <p class="credit">Designed by <a href="https://aweconcepts.com/" target="_blank" rel="noopener">Awe Concepts</a></p>
+  <div class="container">
+    <div class="footer-big">ROXXY HAZE</div>
+    <p class="footer-links"><a href="#about">About</a> · <a href="#book">Book</a> · <a href="#music">Music</a> · <a href="#stream">Stream</a> · <a href="#connect">Connect</a></p>
+    <p class="concept-note">Independent design concept by Awe Concepts. Not affiliated with, authorized by, or endorsed by Roxxy Haze.</p>
+    <p class="credit">Designed by <a href="https://aweconcepts.com/" target="_blank" rel="noopener"><strong>Awe Concepts</strong></a></p>
+  </div>
 </footer>
 
-<script src="./site.js?v=overhaul"></script>
+<script id="fxFrag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  float a=hash(i),b=hash(i+vec2(1.,0.)),c=hash(i+vec2(0.,1.)),d=hash(i+vec2(1.,1.));
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.02;a*=.5;}return v;}
+// one soft riso ink cloud: organic blob around a moving center
+float ink(vec2 p, vec2 c, float r, float t){
+  vec2 q=p-c;
+  float warp=fbm(p*1.6+t)*0.35;
+  float d=length(q)+warp-r;
+  return smoothstep(0.42,-0.12,d);
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes.xy;
+  float asp=uRes.x/uRes.y;
+  vec2 p=vec2(uv.x*asp,uv.y);
+  vec2 par=uMouse*0.04;
+  vec3 paper=vec3(0.957,0.925,0.871);
+  vec3 col=paper;
+  // riso ink layers with slight per-layer misregistration (printed-by-hand feel)
+  vec2 pPink=p+vec2(0.012,-0.010)+par;
+  vec2 pCyan=p+vec2(-0.014,0.008)+par*1.3;
+  vec2 pYel =p+vec2(0.006,0.013)+par*0.7;
+  float t=uTime*0.06;
+  float mPink=ink(pPink, vec2(0.30*asp+0.10*sin(t*1.1), 0.72+0.05*cos(t*0.9)), 0.33, t*1.7);
+  mPink+=ink(pPink, vec2(0.84*asp+0.08*cos(t*0.8), 0.30+0.06*sin(t)), 0.26, t*1.3+5.0);
+  float mCyan=ink(pCyan, vec2(0.70*asp+0.09*cos(t*0.7), 0.74+0.05*sin(t*1.2)), 0.30, t*1.1+2.0);
+  mCyan+=ink(pCyan, vec2(0.22*asp+0.07*sin(t*1.3), 0.26+0.05*cos(t*0.6)), 0.24, t*1.5+9.0);
+  float mYel=ink(pYel, vec2(0.52*asp+0.11*sin(t*0.5), 0.50+0.07*cos(t*0.8)), 0.30, t+3.0);
+  // lay inks down subtractively so overlaps deepen like real riso
+  vec3 pink=vec3(1.0,0.25,0.65), cyan=vec3(0.10,0.80,0.84), yellow=vec3(1.0,0.82,0.14);
+  col-=(paper-yellow)*clamp(mYel,0.,1.)*0.22;
+  col-=(paper-cyan)*clamp(mCyan,0.,1.)*0.22;
+  col-=(paper-pink)*clamp(mPink,0.,1.)*0.24;
+  // halftone screen so the ink reads as print, not gradient
+  vec2 hp=gl_FragCoord.xy/(uRes.y/120.0);
+  float dot=length(fract(hp)-0.5);
+  float density=clamp(mPink+mCyan+mYel,0.,1.);
+  float screen=smoothstep(0.5,0.46,dot);
+  col=mix(col,col*0.93,screen*density*0.5);
+  // paper grain
+  col+=(hash(gl_FragCoord.xy+uTime)-0.5)*0.015;
+  gl_FragColor=vec4(col,1.0);
+}
+</script>
+<script src="./fx-gl.js" defer></script>
+<script src="./site.js"></script>
 </body>
 </html>
