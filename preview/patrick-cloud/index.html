@@ -5,17 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#fbfcff" />
 <meta name="robots" content="noindex,nofollow">
-<title>Patrick Cloud — Content Creator · Streamer</title>
-<meta name="description" content="Patrick Cloud — content creator and streamer, formerly Head of Content at All Def. Welcome to Cloud Village: videos, streams, and Protect Your Light. An independent concept." />
+<title>Patrick Cloud — Cloud Village</title>
+<meta name="description" content="Patrick Cloud — content creator and streamer, formerly Head of Content at All Def. Welcome to Cloud Village: videos, streams and Protect Your Light. An independent concept by Awe Concepts." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>html{background:#fbfcff}body{visibility:hidden}</style>
-<link rel="stylesheet" href="./styles.css" onerror="document.body.style.visibility='visible'" />
+<link rel="stylesheet" href="./styles.css?v=overhaul" onerror="document.body.style.visibility='visible'" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="sky-progress" aria-hidden="true"><span class="sky-sun"></span></div>
 <nav id="nav" class="nav">
   <a href="#top" class="brand" aria-label="Patrick Cloud home">
     <svg class="cloud-mark" viewBox="0 0 40 26" fill="none" aria-hidden="true"><circle cx="30" cy="8" r="5" fill="#ffb62e"/><path d="M9 23h17a6 6 0 0 0 .6-12 8 8 0 0 0-15.4 1.7A5.2 5.2 0 0 0 9 23z" fill="currentColor"/></svg>
@@ -32,46 +31,44 @@
 </nav>
 
 <header id="top" class="hero">
-  <canvas id="skyGL" class="sky-gl" aria-hidden="true"></canvas>
-  <div class="scene" id="scene" aria-hidden="true">
-    <div class="sun"><span class="sun-rays"></span></div>
-    <div class="orb hero-orb"><span class="core"></span></div>
-    <div class="sky-glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="clouds">
-      <span class="cloud float" style="--z:-180px;width:170px;height:46px;top:20%;left:7%"></span>
-      <span class="cloud float slow" style="--z:60px;width:120px;height:34px;top:32%;right:10%"></span>
-      <span class="cloud float slower" style="--z:-90px;width:220px;height:58px;bottom:24%;left:12%;opacity:.9"></span>
-      <span class="cloud float slow" style="--z:150px;width:140px;height:40px;top:14%;right:24%;opacity:.85"></span>
-      <span class="cloud float" style="--z:240px;width:92px;height:26px;top:54%;left:30%;opacity:.8"></span>
-    </div>
-  </div>
+  <span class="hero-sun" aria-hidden="true"></span>
+  <span class="hero-cloud hc1" aria-hidden="true"></span>
+  <span class="hero-cloud hc2" aria-hidden="true"></span>
   <div class="hero-inner">
-    <svg class="sky-plane" viewBox="0 0 96 48" aria-hidden="true">
-      <path d="M8 25 Q30 16 64 18 Q82 19 90 24 Q82 29 64 30 Q30 32 8 25 Z" fill="#ffffff" stroke="#2f8fe6" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M12 24 L7 7 L24 23 Z" fill="#eaf4ff" stroke="#2f8fe6" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M40 27 L30 43 L54 28 Z" fill="#cfe8ff" stroke="#2f8fe6" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M74 21 Q82 21 87 24 Q82 25 74 24 Z" fill="#2f8fe6"/>
-      <circle cx="40" cy="23" r="1.6" fill="#2f8fe6"/><circle cx="48" cy="23" r="1.6" fill="#2f8fe6"/><circle cx="56" cy="23" r="1.6" fill="#2f8fe6"/><circle cx="64" cy="23.5" r="1.6" fill="#2f8fe6"/>
-    </svg>
-    <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Former Head of Content at All Def</span>
-    <p class="eyebrow">Content Creator · Streamer</p>
-    <h1 class="disp hero-title" style="margin-top:10px"><span class="w"><span class="l">P</span><span class="l">a</span><span class="l">t</span><span class="l">r</span><span class="l">i</span><span class="l">c</span><span class="l">k</span></span> <span class="w"><span class="l">C</span><span class="l">l</span><span class="l">o</span><span class="l">u</span><span class="l">d</span></span></h1>
-    <p class="tagline">Welcome to Cloud Village.</p>
-    <button class="forecast" id="forecastButton" type="button" title="Change the forecast"><span class="fc-ic" aria-hidden="true"><span class="fc-sun"></span></span><span class="fc-label">Cloud Village forecast:</span><span id="fcText" class="fc-text" aria-live="polite">100% good energy</span><span class="fc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 0-2 4.9"/></svg></span></button>
-    <p class="lead">The content creator who helped build <strong>All Def</strong> past 4.6M+ subscribers — creator of <strong>Roast Me</strong> and <strong>Dad Jokes</strong>, now streaming, gaming and spreading good energy every week.</p>
-    <div class="hero-cta">
-      <a class="btn btn-sun" href="https://www.youtube.com/@PatrickCloudChannel" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch on YouTube</a>
-      <a class="btn btn-ghost" href="#live">Catch the live show</a>
+    <div class="hero-copy">
+      <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Former Head of Content at All Def</span>
+      <p class="eyebrow">Content Creator · Streamer</p>
+      <h1 class="disp hero-title"><span class="w"><span class="l">P</span><span class="l">a</span><span class="l">t</span><span class="l">r</span><span class="l">i</span><span class="l">c</span><span class="l">k</span></span><span class="w"><span class="l">C</span><span class="l">l</span><span class="l">o</span><span class="l">u</span><span class="l">d</span></span></h1>
+      <p class="tagline">Welcome to Cloud Village.</p>
+      <p class="lead">The content creator who helped build <strong>All Def</strong> past 4.6M+ subscribers — creator of <strong>Roast Me</strong> and <strong>Dad Jokes</strong>, now streaming, gaming and spreading good energy every week.</p>
+      <div class="hero-cta">
+        <a class="btn btn-sun" href="https://www.youtube.com/@PatrickCloudChannel" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch on YouTube</a>
+        <a class="btn btn-ghost" href="#live">Catch the live show</a>
+      </div>
+      <button class="forecast" id="forecastButton" type="button" title="Change the forecast"><span class="fc-ic" aria-hidden="true"></span><span class="fc-label">Cloud Village forecast:</span><span id="fcText" class="fc-text" aria-live="polite">100% good energy</span><span class="fc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 0-2 4.9"/></svg></span></button>
+    </div>
+    <div class="hero-screen" id="heroVideo" data-embed="https://www.youtube-nocookie.com/embed/v4pBnrSHgkc?autoplay=1&amp;rel=0&amp;modestbranding=1" role="button" tabindex="0" aria-label="Play featured video">
+      <span class="screen-top"><span class="dot" aria-hidden="true"></span>Featured</span>
+      <img src="https://i.ytimg.com/vi/v4pBnrSHgkc/maxresdefault.jpg" alt="Patrick Cloud on All Def, Roast Me and the recipe for success" width="1280" height="720" loading="eager" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="cap">All Def, Roast Me &amp; the recipe for success</span>
     </div>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="Scroll to explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-  <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><path d="M0,64 C240,122 420,14 720,46 C1000,76 1200,18 1440,58 L1440,121 L0,121 Z"/></svg>
 </header>
 
 <section class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Content Creator</span><span class="sep" aria-hidden="true"></span><span>Streamer</span><span class="sep sep-b" aria-hidden="true"></span><span>All Def</span><span class="sep" aria-hidden="true"></span><span>Roast Me</span><span class="sep sep-b" aria-hidden="true"></span><span>Dad Jokes</span><span class="sep" aria-hidden="true"></span><span>Planet Sandwich</span><span class="sep sep-b" aria-hidden="true"></span><span>Protect Your Light</span><span class="sep" aria-hidden="true"></span>
-    <span>Content Creator</span><span class="sep" aria-hidden="true"></span><span>Streamer</span><span class="sep sep-b" aria-hidden="true"></span><span>All Def</span><span class="sep" aria-hidden="true"></span><span>Roast Me</span><span class="sep sep-b" aria-hidden="true"></span><span>Dad Jokes</span><span class="sep" aria-hidden="true"></span><span>Planet Sandwich</span><span class="sep sep-b" aria-hidden="true"></span><span>Protect Your Light</span><span class="sep" aria-hidden="true"></span>
+    <span>Content Creator</span><span class="sep"></span><span>Streamer</span><span class="sep"></span><span>All Def</span><span class="sep"></span><span>Roast Me</span><span class="sep"></span><span>Dad Jokes</span><span class="sep"></span><span>Planet Sandwich</span><span class="sep"></span><span>Protect Your Light</span><span class="sep"></span>
+    <span>Content Creator</span><span class="sep"></span><span>Streamer</span><span class="sep"></span><span>All Def</span><span class="sep"></span><span>Roast Me</span><span class="sep"></span><span>Dad Jokes</span><span class="sep"></span><span>Planet Sandwich</span><span class="sep"></span><span>Protect Your Light</span><span class="sep"></span>
+  </div>
+</section>
+
+<section class="statband">
+  <div class="statband-grid">
+    <div class="stat"><b data-count="4.6" data-dec="1" data-suffix="M+">4.6M+</b><span>Subscribers built at All Def</span></div>
+    <div class="stat"><b data-count="10" data-suffix="+ yrs">10+ yrs</b><span>Creating online</span></div>
+    <div class="stat"><b>Billions</b><span>Of views online</span></div>
+    <div class="stat"><b>Live</b><span>Planet Sandwich streams</span></div>
   </div>
 </section>
 
@@ -79,43 +76,48 @@
 <section id="about" class="section wrap pad">
   <div class="about-grid">
     <div class="about-body reveal">
-      <span class="eyebrow" style="display:block;margin-bottom:12px">The forecast</span>
-      <h2 class="disp" style="font-size:clamp(30px,4.4vw,48px);line-height:1.04;letter-spacing:-.02em;margin-bottom:18px">Ten years of good content, one bright community.</h2>
+      <span class="eyebrow">The forecast</span>
+      <h2>Ten years of good content, one bright community.</h2>
       <p>Patrick Cloud is a content creator and streamer who spent a decade making the internet laugh — most of it as <strong>Head of Content at All Def</strong>, where he helped spearhead the channel past <strong>4.6M+ subscribers</strong> and billions of views.</p>
       <p>He created fan-favorite formats like <strong>Roast Me</strong> and <strong>Dad Jokes</strong>, and today he streams, games and talks everything from anime to video-game movies — building Cloud Village and living out <strong>Protect Your Light</strong> one upload at a time.</p>
     </div>
-    <div class="stats reveal">
-      <div class="stat sun"><b data-count="4.6" data-dec="1" data-suffix="M+">4.6M+</b><span>Subscribers built at All Def</span></div>
-      <div class="stat"><b data-count="10" data-suffix="+ yrs">10+ yrs</b><span>Creating online</span></div>
-      <div class="stat"><b>Live</b><span>Planet Sandwich streams</span></div>
-      <div class="stat sun"><b>Billions</b><span>Of views online</span></div>
+    <div class="about-card reveal">
+      <div class="row">
+        <div class="cell"><b>4.6M+</b><span>Subscribers at All Def</span></div>
+        <div class="cell"><b>Roast Me</b><span>Fan-favorite format</span></div>
+        <div class="cell"><b>Dad Jokes</b><span>Fan-favorite format</span></div>
+        <div class="cell"><b>10+ yrs</b><span>Making the internet laugh</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="watch" class="watch section">
   <div class="wrap pad">
-    <div class="sec-head center reveal">
+    <div class="sec-head reveal">
       <span class="eyebrow">The channel</span>
       <h2 class="disp">Watch <span class="sun-text">Cloud Village</span></h2>
       <p>Interviews, bars, jokes and the conversations behind the content.</p>
     </div>
-    <div class="feature-video reveal" id="heroVideo" data-embed="https://www.youtube-nocookie.com/embed/v4pBnrSHgkc?autoplay=1&amp;rel=0&amp;modestbranding=1" role="button" tabindex="0" aria-label="Play featured video">
-      <img src="https://i.ytimg.com/vi/v4pBnrSHgkc/maxresdefault.jpg" alt="Patrick Cloud on All Def, Roast Me and the recipe for success" width="1280" height="720" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer">
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="cap"><span>Featured</span><b>All Def, Roast Me &amp; the recipe for success</b></span>
-    </div>
-    <div class="vid-grid stagger">
-      <a class="vcard reveal" href="https://www.youtube.com/watch?v=oJRzn753zxs" target="_blank" rel="noopener">
-        <div class="thumb"><img src="https://i.ytimg.com/vi/oJRzn753zxs/hqdefault.jpg" alt="Bars, jokes and laughs with Patrick Cloud" width="640" height="360" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer"><span class="mini"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+    <div class="mosaic reveal">
+      <div class="vcard feature" id="heroVideo2" data-embed="https://www.youtube-nocookie.com/embed/v4pBnrSHgkc?autoplay=1&amp;rel=0&amp;modestbranding=1" role="button" tabindex="0" aria-label="Play featured video">
+        <img src="https://i.ytimg.com/vi/v4pBnrSHgkc/maxresdefault.jpg" alt="All Def, Roast Me and the recipe for success" width="1280" height="720" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer">
+        <span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="vmeta"><div class="vtag">Featured</div><h3>All Def, Roast Me &amp; the recipe for success</h3></div>
+      </div>
+      <a class="vcard" href="https://www.youtube.com/watch?v=oJRzn753zxs" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/oJRzn753zxs/hqdefault.jpg" alt="Bars, jokes and laughs with Patrick Cloud" width="640" height="360" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer">
+        <span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
         <div class="vmeta"><div class="vtag">Comedy</div><h3>Bars, Jokes &amp; Laughs</h3></div>
       </a>
-      <a class="vcard reveal" href="https://www.youtube.com/watch?v=mGo5dGqhRTw" target="_blank" rel="noopener">
-        <div class="thumb"><img src="https://i.ytimg.com/vi/mGo5dGqhRTw/hqdefault.jpg" alt="Patrick Cloud on Ocarina of Time and video game movies" width="640" height="360" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer"><span class="mini"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+      <a class="vcard" href="https://www.youtube.com/watch?v=mGo5dGqhRTw" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/mGo5dGqhRTw/hqdefault.jpg" alt="Patrick Cloud on Ocarina of Time and video game movies" width="640" height="360" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer">
+        <span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
         <div class="vmeta"><div class="vtag">Gaming</div><h3>Ocarina of Time &amp; Game Movies</h3></div>
       </a>
-      <a class="vcard reveal" href="https://www.youtube.com/watch?v=WeomUznEgO0" target="_blank" rel="noopener">
-        <div class="thumb"><img src="https://i.ytimg.com/vi/WeomUznEgO0/hqdefault.jpg" alt="Patrick Cloud on creativity, Blerd culture and comedy" width="640" height="360" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer"><span class="mini"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+      <a class="vcard" href="https://www.youtube.com/watch?v=WeomUznEgO0" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/WeomUznEgO0/hqdefault.jpg" alt="Patrick Cloud on creativity, Blerd culture and comedy" width="640" height="360" loading="lazy" decoding="async" data-fallback="assets/cloud-fallback.svg" referrerpolicy="no-referrer">
+        <span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
         <div class="vmeta"><div class="vtag">Culture</div><h3>Creativity &amp; Blerd Culture</h3></div>
       </a>
     </div>
@@ -129,32 +131,28 @@
     <h2 class="disp">Live from <span class="sun-text">Cloud Village</span></h2>
     <p>Pull up for the stream — games, guests and good energy.</p>
   </div>
-  <div class="live-grid stagger">
+  <div class="live-grid">
     <div class="live-main reveal">
-      <span class="sun-glow" aria-hidden="true"></span>
       <span class="badge"><span class="dot" aria-hidden="true"></span>Live streams</span>
-      <h3 class="disp">Planet Sandwich</h3>
+      <h3>Planet Sandwich</h3>
       <p>Games, hot takes and the whole Village in chat. Follow Patrick for the next live stream.</p>
       <a class="btn btn-sun" href="https://www.tiktok.com/@officialpatrickcloud" target="_blank" rel="noopener">Follow on TikTok</a>
     </div>
-    <a class="live-card tw reveal" href="https://www.twitch.tv/patrickcloud" target="_blank" rel="noopener">
+    <a class="live-card reveal" href="https://www.twitch.tv/patrickcloud" target="_blank" rel="noopener">
       <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v11l-5 5h-4l-3 3H6v-3H4zm3 2v12h3v2l2-2h4l3-3V5zm5 2h2v5h-2zm5 0h2v5h-2z"/></svg></span>
-      <h4>Twitch</h4><p>Live gameplay and variety streams from the Village.</p><span class="go">Follow the stream</span>
+      <h4>Twitch</h4><p>Live gameplay and variety streams from the Village.</p><span class="go">Follow the stream →</span>
     </a>
-    <a class="live-card pa reveal" href="https://www.patreon.com/PatrickCloud" target="_blank" rel="noopener">
+    <a class="live-card reveal" href="https://www.patreon.com/PatrickCloud" target="_blank" rel="noopener">
       <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="9" r="5"/><rect x="4" y="4" width="2.6" height="16"/></svg></span>
-      <h4>Patreon</h4><p>Get closer to Cloud Village with exclusive drops and perks.</p><span class="go">Join the Village</span>
+      <h4>Patreon</h4><p>Get closer to Cloud Village with exclusive drops and perks.</p><span class="go">Join the Village →</span>
     </a>
   </div>
 </section>
 
-<section id="shop" class="section wrap pad">
-  <div class="shop-wrap reveal">
-    <span class="rays" aria-hidden="true"></span>
-    <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <div class="orb shop-orb" aria-hidden="true"><span class="core"></span></div>
+<section id="shop" class="section">
+  <div class="shop-band reveal">
     <span class="eyebrow">The brand</span>
-    <h2 class="disp">Protect Your Light</h2>
+    <h2>Protect Your Light</h2>
     <p>Patrick's clothing line — wear the good energy. Official Protect Your Light apparel.</p>
     <a class="btn btn-sky" href="https://protectyourlight.com" target="_blank" rel="noopener">Shop Protect Your Light</a>
   </div>
@@ -177,13 +175,8 @@
 </section>
 </main>
 
-<button id="toTop" class="to-top" aria-label="Back to top"><svg viewBox="0 0 40 26" fill="none" aria-hidden="true"><circle cx="30" cy="8" r="5" fill="#ffb62e"/><path d="M9 23h17a6 6 0 0 0 .6-12 8 8 0 0 0-15.4 1.7A5.2 5.2 0 0 0 9 23z" fill="#2f8fe6"/></svg></button>
-
 <footer class="footer">
-  <div class="clouds" aria-hidden="true">
-    <span class="cloud float slow" style="width:150px;height:42px;top:14%;left:8%;opacity:.8"></span>
-    <span class="cloud float slower" style="width:110px;height:32px;top:24%;right:12%;opacity:.7"></span>
-  </div>
+  <span class="hero-cloud hc1" aria-hidden="true" style="top:16%;opacity:.7"></span>
   <div class="wrap pad" style="position:relative;z-index:1">
     <div class="big">Cloud Village</div>
     <nav class="flinks"><a href="#about">About</a><a href="#watch">Watch</a><a href="#live">Live</a><a href="#shop">Shop</a><a href="#connect">Connect</a></nav>
@@ -192,7 +185,6 @@
   </div>
 </footer>
 
-<script src="./site.js"></script>
-<script src="./sky-gl.js" defer></script>
+<script src="./site.js?v=overhaul"></script>
 </body>
 </html>
