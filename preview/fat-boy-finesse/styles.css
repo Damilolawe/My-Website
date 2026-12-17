@@ -743,23 +743,57 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 560px) {
-  .hero-name { font-size: clamp(2.5rem, 14vw, 4rem); }
+  /* Hero mobile */
+  .hero { min-height: 100svh; }
+  .hero-content { padding: 2rem 1.25rem 5rem; }
+  .hero-name { font-size: clamp(2.75rem, 15vw, 4rem); }
+  .hero-sub {
+    font-size: .7rem;
+    letter-spacing: .1em;
+    margin-top: 1.25rem;
+  }
+  .hero-eyebrow { margin-bottom: 1rem; font-size: .875rem; }
+  .hero-scroll-hint { bottom: 1.5rem; }
+  .scroll-line { height: 28px; }
+
+  /* Chapters mobile */
   .ch { padding: clamp(3.5rem, 8vh, 5rem) 1.25rem; }
   .ch-podcast { padding: clamp(3.5rem, 8vh, 5rem) 1.25rem; }
+  .ch-lead { font-size: 1.0625rem; }
+  .ch-copy { font-size: .875rem; }
+
+  /* Video / Merch */
   .video-stage { padding: 0 1.25rem; }
   .merch-stack { padding: 0 1.25rem; }
   .merch-item {
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 1fr;
   }
   .merch-img-wrap {
-    width: 100px;
-    height: 100px;
+    width: 100%;
+    height: 200px;
   }
   .merch-info { padding: 1rem 1.25rem; }
+
+  /* Connect */
   .connect-heading { font-size: clamp(2.5rem, 10vw, 3.5rem); }
   .connect-links { gap: 1.25rem; }
+  .ch-connect { min-height: 50vh; padding: clamp(4rem, 10vh, 7rem) 1.25rem; }
+
+  /* Podcast */
   .podcast-img-wrap { width: 140px; }
+  .podcast-links { flex-direction: column; gap: .75rem; }
+  .podcast-links a { font-size: .7rem; }
+
+  /* Atmo */
   .atmo-break { height: 35vh; }
+
+  /* Tags */
+  .ch-tags { gap: .5rem; }
+  .ch-tags span { font-size: .6rem; padding: .3rem .6rem; }
+
+  /* Nav */
+  .nav-name { font-size: .7rem; }
+  .nav-logo { width: 30px; height: 30px; }
 }
 
 /* ── Reduced motion ── */
