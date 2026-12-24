@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T22:03:42.493Z",
+  "generatedAt": "2026-12-24T23:10:18.493Z",
   "mode": "desktop",
   "baseUrl": "https://preview.aweconcepts.com",
   "testedSites": 34,
@@ -12,7 +12,7 @@
       "controlVisible": false,
       "details": {
         "ok": false,
-        "reason": "ticker not found"
+        "pixelsMoved": 0
       }
     }
   ]
