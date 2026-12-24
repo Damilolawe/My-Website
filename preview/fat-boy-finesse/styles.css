@@ -60,3 +60,11 @@ body{overflow-x:clip}
 .live-frame.has-focus{outline:2px solid var(--action);outline-offset:4px}
 @media(max-width:420px){header.nav .nav__bar .nav__actions{display:none}header.nav:not(.is-open) .nav__bar .nav__actions + button.nav__toggle{margin-left:auto}}
 @media(max-width:1023px){.footer__col a,.ground-inverse .link{display:inline-flex;align-items:center;min-height:44px}}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(184,15,33,.18)}
+.shelf-side{display:flex;flex-direction:column;gap:24px}
+.vcard--row{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:16px;align-items:center}
+.vcard--row .vcard__text{display:flex;flex-direction:column;gap:8px}
+.vcard--row .vcard__text strong{margin-top:0}
+.vcard--row .vcard__text span{color:var(--muted)}
+.vcard>.vcard__text:last-child:not(.vcard__shot){color:inherit}
+@media(max-width:640px){.vcard--row{display:flex;align-items:stretch;gap:8px}}
