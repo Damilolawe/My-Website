@@ -1,472 +1,285 @@
-/* ═══════════════════════════════════════════
-   Fat Boy Finesse — Chaptered Editorial JS
-   Enhanced: smoke reveal, char splits, parallax
-   atmosphere breaks, staggered choreography
-   ═══════════════════════════════════════════ */
-
-(function () {
-  'use strict';
-
-  /* ── Video IDs (latest first) ── */
-  var longFormVideoIds = [
-    'JZDmA0w6nvA','UBbtyJ0vch0','fLd6aGAc7ZI','awSPhJQPWxM',
-    'qV0OFwGX4aY','_UkgZykod2o','I97RDnOmewQ','OAoxEMV98LE',
-    '-6pNvBstsT8','PhddUEsSEL8','HDSEbV_UNdI','FatRLDgXjCc',
-    'DJb4xBSUryc','oQbOUW6HLoQ','Gqj1NNd6qqY'
-  ];
-
-  /* ── Reduced motion ── */
-  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ── Sync latest video ── */
-  function syncVideo() {
-    var iframe = document.querySelector('.video-frame iframe');
-    if (!iframe || !longFormVideoIds.length) return;
-    iframe.src = 'https://www.youtube.com/embed/' + longFormVideoIds[0]
-      + '?rel=0&modestbranding=1&color=white';
+document.documentElement.classList.add('js');
+const menu=document.getElementById('menu-toggle');const nav=document.getElementById('primary-nav');
+if(menu&&nav){
+ const set=open=>{menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open);};
+ menu.addEventListener('click',()=>set(menu.getAttribute('aria-expanded')!=='true'));
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ window.addEventListener('resize',()=>{if(window.innerWidth>1100)set(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){set(false);menu.focus();}});
+}
+/* One entrance per block as it arrives. Content is never hidden without JavaScript. */
+const reveal=document.querySelectorAll('[data-reveal]');
+if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target);}});},{rootMargin:'0px 0px -40px 0px'});
+ reveal.forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('wait');observer.observe(el);}});
+}
+/* Two identical strips create a true continuous loop. Each strip is
+   longer than the viewport, so an empty red banner can never scroll into view.
+   ResizeObserver watches the banner's WIDTH (not mobile browser chrome
+   height changes), preventing animation restarts while people scroll. */
+const ticker=document.querySelector('.ticker');
+const tickerTrack=ticker?.querySelector('.ticker-track');
+if(ticker&&tickerTrack){
+ const groups=[...tickerTrack.querySelectorAll(':scope > .ticker-group')];
+ const originals=groups[0]?[...groups[0].children].map(node=>node.cloneNode(true)):[];
+ if(groups.length===2&&originals.length){
+  let lastWidth=0,queued=false;
+  const fillTicker=()=>{
+   const viewport=Math.ceil(ticker.getBoundingClientRect().width);
+   if(!viewport||(viewport===lastWidth&&tickerTrack.dataset.loopReady==='1'))return;
+   lastWidth=viewport;
+   const first=groups[0];
+   first.replaceChildren(...originals.map(node=>node.cloneNode(true)));
+   let repeats=1;
+   while(first.getBoundingClientRect().width<viewport+120&&repeats<24){
+    first.append(...originals.map(node=>node.cloneNode(true)));
+    repeats++;
+   }
+   // The second strip is an exact duplicate of the first, including widths.
+   groups[1].replaceChildren(...[...first.children].map(node=>node.cloneNode(true)));
+   const cycleWidth=first.getBoundingClientRect().width;
+   tickerTrack.style.setProperty('--ticker-duration',(cycleWidth/58).toFixed(2)+'s');
+   tickerTrack.dataset.loopReady='1';
+  };
+  const schedule=()=>{
+   if(queued)return;
+   queued=true;
+   requestAnimationFrame(()=>{queued=false;fillTicker();});
+  };
+  fillTicker();
+  if('ResizeObserver'in window){
+   const observer=new ResizeObserver(entries=>{
+    if(Math.abs(Math.ceil(entries[0].contentRect.width)-lastWidth)>1)schedule();
+   });
+   observer.observe(ticker);
+  }else{
+   window.addEventListener('resize',schedule,{passive:true});
   }
-
-  /* ── Nav scroll class ── */
-  function initNav() {
-    var nav = document.querySelector('.nav-bar');
-    if (!nav) return;
-
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        requestAnimationFrame(function () {
-          nav.classList.toggle('scrolled', window.scrollY > 60);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
+  // Recalculate once fonts settle so the two repeated strips stay identical.
+  if(document.fonts?.ready)document.fonts.ready.then(()=>{
+   lastWidth=0;
+   schedule();
+  }).catch(()=>{});
+ }
+}
+/* The watch room always starts on the newest known *video ID*, never an
+   uploads-playlist embed (which may render no player in browsers).
+   A scheduled GitHub Action syncs this ID against YouTube's official RSS feed.
+   YouTube IFrame API separately detects embeddable livestreams.
+*/
+const longFormVideoIds=["ojVd5Bnu0kg","uK2Ymi5u7Bw","hFSjuvhWO3I","24bz7btabUA","eOxlgctAmx4","Kgq875spPDc","JZDmA0w6nvA","UBbtyJ0vch0","fLd6aGAc7ZI","awSPhJQPWxM","qV0OFwGX4aY","_UkgZykod2o","I97RDnOmewQ","OAoxEMV98LE","-6pNvBstsT8"];
+const latestVideoId=longFormVideoIds[0];
+const watchRoom=document.getElementById('live-set');
+const videoFrame=document.getElementById('live-player');
+const liveFrame=document.getElementById('live-frame');
+const probeHost=document.getElementById('live-probe-host');
+if(watchRoom&&videoFrame&&liveFrame&&probeHost){
+ const channel='UC_-FXJoPsApGI_xV1SvRFNw';
+ const directUrl=videoId=>'https://www.youtube.com/embed/'+videoId+'?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';
+ let currentMode='latest';
+ let longFormIndex=0,consecutiveErrors=0;
+ let mainPlayer=null,mainReady=false,probePlayer=null,probeTimeout=null,checkSequence=0,lastCheck=0;
+ const markFallback=()=>{
+  liveFrame.classList.add('player-failed');
+  const fallback=document.getElementById('latest-video-link');
+  if(fallback)fallback.setAttribute('tabindex','0');
+ };
+ const updateFallback=videoId=>{
+  const link=document.getElementById('latest-video-link');
+  const poster=document.getElementById('latest-video-thumbnail');
+  if(link)link.href='https://www.youtube.com/watch?v='+videoId;
+  if(poster)poster.src='https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg';
+ };
+ // A published text queue lets open tabs notice new long-form uploads without a refresh.
+ let syncingUploads=false,lastUploadCheck=0;
+ const syncNewUploads=async()=>{
+  if(document.hidden||syncingUploads)return;
+  syncingUploads=true;
+  lastUploadCheck=Date.now();
+  try{
+   const url=new URL('./latest-videos.txt',location.href);
+   url.searchParams.set('checked',String(Date.now()));
+   const response=await fetch(url.toString(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+   if(!response.ok)return;
+   const found=(await response.text()).trim().split(/\r?\n/).filter(Boolean);
+   if(found.length<2||found.length>15||found.some(id=>!/^[A-Za-z0-9_-]{11}$/.test(id))||new Set(found).size!==found.length)return;
+   const oldLatest=longFormVideoIds[0];
+   const playingId=longFormVideoIds[longFormIndex];
+   longFormVideoIds.splice(0,longFormVideoIds.length,...found);
+   if(found[0]!==oldLatest){
+    updateFallback(found[0]);
+    // A new upload replaces normal playback immediately, not a verified live stream.
+    if(currentMode==='latest')playLongFormAt(0);
+   }else{
+    const updatedIndex=longFormVideoIds.indexOf(playingId);
+    if(updatedIndex>=0)longFormIndex=updatedIndex;
+   }
+  }catch(error){
+   // Keep existing playback if the update check is temporarily unavailable.
+  }finally{syncingUploads=false;}
+ };
+ const playLongFormAt=index=>{
+  if(currentMode!=='latest')return;
+  longFormIndex=((index%longFormVideoIds.length)+longFormVideoIds.length)%longFormVideoIds.length;
+  const id=longFormVideoIds[longFormIndex];
+  updateFallback(id);
+  liveFrame.classList.remove('player-failed');
+  if(mainReady&&mainPlayer){
+   try{
+    mainPlayer.loadVideoById(id);
+    mainPlayer.playVideo();
+    return;
+   }catch(error){}
   }
-
-  /* ── Menu overlay toggle ── */
-  function initMenu() {
-    var toggle = document.querySelector('.nav-toggle');
-    var overlay = document.querySelector('.menu-overlay');
-    if (!toggle || !overlay) return;
-
-    toggle.addEventListener('click', function () {
-      var isOpen = overlay.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-
-    overlay.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        overlay.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
-    });
+  videoFrame.src=directUrl(id);
+ };
+ const playNextLongForm=()=>{
+  if(currentMode==='latest')playLongFormAt(longFormIndex+1);
+ };
+ const setMode=(mode,liveId)=>{
+  if(currentMode===mode)return;
+  currentMode=mode;
+  const isLive=mode==='live';
+  watchRoom.classList.toggle('is-live',isLive);
+  liveFrame.classList.remove('player-failed');
+  if(!isLive){consecutiveErrors=0;playLongFormAt(0);return;}
+  const targetId=liveId;
+  if(!targetId)return;
+  if(mainReady&&mainPlayer){
+   try{
+    mainPlayer.mute();
+    mainPlayer.loadVideoById(targetId);
+    mainPlayer.playVideo();
+    return;
+   }catch(error){}
   }
-
-  /* ── Smooth scroll for anchor links ── */
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-      anchor.addEventListener('click', function (e) {
-        var id = this.getAttribute('href');
-        if (id === '#') return;
-        var target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
-      });
+  videoFrame.src=directUrl(targetId);
+ };
+ const detectId=player=>{
+  try{
+   const id=new URL(player.getVideoUrl()).searchParams.get('v')||'';
+   return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
+  }catch(error){return null;}
+ };
+ const clearProbe=()=>{
+  if(probeTimeout){clearTimeout(probeTimeout);probeTimeout=null;}
+  if(probePlayer){try{probePlayer.destroy();}catch(error){}probePlayer=null;}
+  probeHost.replaceChildren();
+ };
+ const checkLive=()=>{
+  if(!window.YT||typeof window.YT.Player!=='function')return;
+  const sequence=++checkSequence;
+  clearProbe();
+  lastCheck=Date.now();
+  let finished=false;
+  const finish=id=>{
+   if(finished||sequence!==checkSequence)return;
+   finished=true;
+   clearProbe();
+   if(id)setMode('live',id);
+   else if(currentMode==='live')setMode('latest');
+  };
+  probeTimeout=setTimeout(()=>finish(null),11000);
+  const probe=document.createElement('iframe');
+  probe.title='Background livestream check';
+  probe.setAttribute('aria-hidden','true');
+  probe.tabIndex=-1;
+  probe.allow='autoplay; encrypted-media';
+  const url=new URL('https://www.youtube.com/embed/live_stream');
+  url.searchParams.set('channel',channel);
+  url.searchParams.set('enablejsapi','1');
+  url.searchParams.set('origin',location.origin);
+  url.searchParams.set('playsinline','1');
+  url.searchParams.set('autoplay','1');
+  url.searchParams.set('mute','1');
+  probe.src=url.toString();
+  probeHost.append(probe);
+  // A video ID alone is not proof of a livestream. Require playback
+  // with zero duration twice, or YouTube's explicit isLive flag.
+  let verifying=false;
+  const verifyLive=player=>{
+   if(verifying||finished)return;
+   const id=detectId(player);
+   if(!id)return;
+   let live=false;
+   try{
+    const state=player.getPlayerState();
+    const duration=Number(player.getDuration());
+    const data=player.getVideoData();
+    live=(data?.isLive===true)||(state===1&&duration===0);
+   }catch(error){return;}
+   if(!live)return;
+   verifying=true;
+   setTimeout(()=>{
+    verifying=false;
+    if(finished||sequence!==checkSequence)return;
+    try{
+     const stillPlaying=player.getPlayerState()===1;
+     const duration=Number(player.getDuration());
+     const explicitLive=player.getVideoData()?.isLive===true;
+     if(explicitLive||(stillPlaying&&duration===0))finish(id);
+    }catch(error){}
+   },1250);
+  };
+  try{
+   probePlayer=new window.YT.Player(probe,{
+    events:{
+     onReady:event=>{try{event.target.mute();event.target.playVideo();}catch(error){}verifyLive(event.target);},
+     onStateChange:event=>{if(event.data===1)verifyLive(event.target);},
+     onError:()=>finish(null)
+    }
+   });
+  }catch(error){finish(null);}
+ };
+ const init=()=>{
+  if(!window.YT||typeof window.YT.Player!=='function')return;
+  if(!mainPlayer){
+   try{
+    mainPlayer=new window.YT.Player(videoFrame,{
+     events:{
+      onReady:event=>{
+       mainReady=true;
+       liveFrame.classList.add('is-ready');
+       liveFrame.classList.remove('player-failed');
+       try{event.target.mute();event.target.playVideo();}catch(error){}
+      },
+      onStateChange:event=>{
+       if(currentMode!=='latest')return;
+       if(event.data===0)playNextLongForm();
+       if(event.data===1)consecutiveErrors=0;
+      },
+      onError:()=>{
+       if(currentMode==='live'){setMode('latest');return;}
+       consecutiveErrors+=1;
+       if(consecutiveErrors<longFormVideoIds.length)playNextLongForm();
+       else markFallback();
+      }
+     }
     });
+   }catch(error){markFallback();}
   }
-
-  /* ── Character-split utility ── */
-  function splitChars(el) {
-    var text = el.textContent;
-    el.textContent = '';
-    el.setAttribute('aria-label', text);
-    for (var i = 0; i < text.length; i++) {
-      var span = document.createElement('span');
-      span.className = 'char';
-      span.setAttribute('aria-hidden', 'true');
-      if (text[i] === ' ') {
-        span.innerHTML = '&nbsp;';
-      } else {
-        span.textContent = text[i];
-      }
-      el.appendChild(span);
-    }
+  checkLive();
+ };
+ window.onYouTubeIframeAPIReady=init;
+ if(window.YT&&typeof window.YT.Player==='function')init();
+ else{
+  const script=document.createElement('script');
+  script.src='https://www.youtube.com/iframe_api';
+  script.async=true;
+  document.head.append(script);
+ }
+ syncNewUploads();
+ // Safety net: if the player never signals ready (API blocked, offline), reveal the
+ // tap-through fallback so the Watch Room is never stuck behind an endless loader.
+ window.setTimeout(()=>{if(!mainReady&&currentMode!=='live')markFallback();},7000);
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+   syncNewUploads();
+   if(Date.now()-lastCheck>2*60*1000)checkLive();
   }
-
-  /* ── GSAP ScrollTrigger animations ── */
-  function initAnimations() {
-    if (prefersReduced) return;
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    /* ---- Hero smoke layer ---- */
-    var smokeImg = document.querySelector('.hero-smoke-img');
-    if (smokeImg) {
-      gsap.to('.hero-smoke', {
-        opacity: 0.4,
-        duration: 2.5,
-        ease: 'power2.inOut',
-        delay: 0.1
-      });
-    }
-
-    /* ---- Hero entrance choreography ---- */
-    var heroTl = gsap.timeline({ delay: 0.5 });
-
-    heroTl
-      .to('.hero-eyebrow', {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        ease: 'power3.out'
-      })
-      .to('.name-line[data-line="1"]', {
-        clipPath: 'inset(0 0 0% 0)',
-        opacity: 1,
-        duration: 1,
-        ease: 'power3.out'
-      }, '-=0.3')
-      .to('.name-line[data-line="2"]', {
-        clipPath: 'inset(0 0 0% 0)',
-        opacity: 1,
-        duration: 1,
-        ease: 'power3.out'
-      }, '-=0.6')
-      .to('.hero-sub', {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out'
-      }, '-=0.4')
-      .to('.hero-scroll-hint', {
-        opacity: 0.6,
-        duration: 1.2,
-        ease: 'power2.out'
-      }, '-=0.2');
-
-    /* Fade out scroll hint on scroll */
-    ScrollTrigger.create({
-      trigger: '.hero',
-      start: 'top top',
-      end: '30% top',
-      onUpdate: function (self) {
-        gsap.set('.hero-scroll-hint', { opacity: 0.6 * (1 - self.progress) });
-      }
-    });
-
-    /* ---- Character-split text reveals ---- */
-    var splitEls = document.querySelectorAll('.reveal-split');
-    splitEls.forEach(function (el) {
-      splitChars(el);
-      var chars = el.querySelectorAll('.char');
-      gsap.to(chars, {
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.03,
-        ease: 'power3.out'
-      });
-    });
-
-    /* ---- Reveal-up elements ---- */
-    gsap.utils.toArray('.reveal-up').forEach(function (el) {
-      gsap.to(el, {
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: 'power2.out'
-      });
-    });
-
-    /* ---- Chapter number parallax drift ---- */
-    gsap.utils.toArray('.ch-num').forEach(function (num) {
-      gsap.to(num, {
-        scrollTrigger: {
-          trigger: num.closest('.ch') || num.parentElement,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1
-        },
-        y: -40,
-        ease: 'none'
-      });
-    });
-
-    /* ---- Atmosphere break parallax + fade-in ---- */
-    gsap.utils.toArray('.atmo-break').forEach(function (brk) {
-      var imgWrap = brk.querySelector('.atmo-img-wrap');
-      var img = brk.querySelector('.atmo-img');
-
-      /* Parallax on the image wrapper */
-      if (imgWrap) {
-        gsap.fromTo(imgWrap, {
-          yPercent: -8
-        }, {
-          scrollTrigger: {
-            trigger: brk,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1
-          },
-          yPercent: 8,
-          ease: 'none'
-        });
-      }
-
-      /* Fade in and scale the image */
-      if (img) {
-        ScrollTrigger.create({
-          trigger: brk,
-          start: 'top 80%',
-          onEnter: function () { img.classList.add('visible'); },
-          once: true
-        });
-      }
-    });
-
-    /* ---- Connect heading scale entrance ---- */
-    var connectHeading = document.querySelector('.connect-heading');
-    if (connectHeading) {
-      /* Split chars in connect heading too */
-      var connectChars = connectHeading.querySelectorAll('.char');
-      if (connectChars.length) {
-        gsap.to(connectChars, {
-          scrollTrigger: {
-            trigger: connectHeading,
-            start: 'top 82%',
-            toggleActions: 'play none none none'
-          },
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.6,
-          stagger: 0.025,
-          ease: 'power3.out'
-        });
-      } else {
-        gsap.fromTo(connectHeading, {
-          scale: 0.85,
-          opacity: 0
-        }, {
-          scrollTrigger: {
-            trigger: connectHeading,
-            start: 'top 80%',
-            toggleActions: 'play none none none'
-          },
-          scale: 1,
-          opacity: 1,
-          duration: 1,
-          ease: 'power3.out'
-        });
-      }
-    }
-
-    /* ---- Merch items stagger ---- */
-    var merchItems = gsap.utils.toArray('.merch-item');
-    if (merchItems.length) {
-      gsap.to(merchItems, {
-        scrollTrigger: {
-          trigger: '.merch-stack',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.15,
-        ease: 'power2.out'
-      });
-    }
-
-    /* ---- Connect links stagger ---- */
-    var connectLinks = gsap.utils.toArray('.connect-links a');
-    if (connectLinks.length) {
-      gsap.to(connectLinks, {
-        scrollTrigger: {
-          trigger: '.connect-links',
-          start: 'top 88%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power2.out'
-      });
-    }
-
-    /* ---- Hero parallax on scroll ---- */
-    ScrollTrigger.create({
-      trigger: '.hero',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-      onUpdate: function (self) {
-        var p = self.progress;
-        gsap.set('.hero-content', { y: p * 80, opacity: 1 - p * 0.6 });
-        if (smokeImg) {
-          gsap.set('.hero-smoke', { y: p * 40 });
-        }
-      }
-    });
-
-    /* ---- Tags stagger ---- */
-    var tags = gsap.utils.toArray('.ch-tags .tag');
-    if (tags.length) {
-      gsap.fromTo(tags, {
-        opacity: 0,
-        scale: 0.85
-      }, {
-        scrollTrigger: {
-          trigger: '.ch-tags',
-          start: 'top 88%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        scale: 1,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: 'back.out(1.4)'
-      });
-    }
-
-    /* ---- Podcast card entrance ---- */
-    var podcastCard = document.querySelector('.podcast-card');
-    if (podcastCard) {
-      gsap.fromTo(podcastCard, {
-        opacity: 0,
-        y: 40,
-        scale: 0.97
-      }, {
-        scrollTrigger: {
-          trigger: podcastCard,
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.9,
-        ease: 'power3.out'
-      });
-    }
-
-    /* ---- Video stage entrance ---- */
-    var videoStage = document.querySelector('.video-stage');
-    if (videoStage) {
-      gsap.fromTo(videoStage, {
-        opacity: 0,
-        y: 30
-      }, {
-        scrollTrigger: {
-          trigger: videoStage,
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out'
-      });
-    }
-  }
-
-  /* ── Scent Trail progress ── */
-  function initScentTrail() {
-    if (prefersReduced) return;
-
-    var trail = document.querySelector('.scent-trail');
-    if (!trail) return;
-
-    var labelTop = trail.querySelector('.trail-top');
-    var labelHeart = trail.querySelector('.trail-heart');
-    var labelBase = trail.querySelector('.trail-base');
-    var dots = trail.querySelectorAll('.trail-dot');
-
-    var sections = [
-      { el: document.getElementById('hero'),              note: 'top' },
-      { el: document.getElementById('the-person'),        note: 'top' },
-      { el: document.getElementById('the-channel'),       note: 'heart' },
-      { el: document.getElementById('the-conversation'),  note: 'heart' },
-      { el: document.getElementById('the-family'),        note: 'base' },
-      { el: document.getElementById('the-trail'),         note: 'base' }
-    ].filter(function (s) { return s.el; });
-
-    var ticking = false;
-
-    function update() {
-      var scrollY = window.scrollY;
-      var viewH = window.innerHeight;
-      var mid = scrollY + viewH * 0.4;
-
-      var current = 'top';
-      for (var i = sections.length - 1; i >= 0; i--) {
-        if (mid >= sections[i].el.offsetTop) {
-          current = sections[i].note;
-          break;
-        }
-      }
-
-      labelTop.classList.toggle('active', current === 'top');
-      labelHeart.classList.toggle('active', current === 'heart');
-      labelBase.classList.toggle('active', current === 'base');
-
-      var docH = document.documentElement.scrollHeight - viewH;
-      var progress = docH > 0 ? Math.min(scrollY / docH, 1) : 0;
-
-      if (dots.length >= 2) {
-        if (progress < 0.33) {
-          dots[0].style.top = (progress / 0.33 * 100) + '%';
-          dots[1].style.top = '0%';
-        } else if (progress < 0.66) {
-          dots[0].style.top = '100%';
-          dots[1].style.top = ((progress - 0.33) / 0.33 * 100) + '%';
-        } else {
-          dots[0].style.top = '100%';
-          dots[1].style.top = '100%';
-        }
-      }
-
-      ticking = false;
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
-    }, { passive: true });
-
-    update();
-  }
-
-  /* ── Init ── */
-  function init() {
-    syncVideo();
-    initNav();
-    initMenu();
-    initSmoothScroll();
-    initAnimations();
-    initScentTrail();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
+ });
+ window.addEventListener('focus',()=>{if(Date.now()-lastUploadCheck>10000)syncNewUploads();});
+ window.addEventListener('online',syncNewUploads);
+ window.setInterval(()=>{if(!document.hidden)checkLive();},2*60*1000);
+ window.setInterval(()=>{if(!document.hidden)syncNewUploads();},60*1000);
+}

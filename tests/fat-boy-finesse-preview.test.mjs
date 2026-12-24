@@ -100,7 +100,7 @@ test("compact watch room defaults to recent uploads and checks verified live sta
  assert.ok(js.includes("window.setInterval(()=>{if(!document.hidden)syncNewUploads();},60*1000)"),"The player should check periodically.");
  assert.ok(js.includes("if(currentMode==='latest')playLongFormAt(0)"),"A new upload should play automatically.");
  const syncWorkflow=await load(".github/workflows/fat-boy-finesse-video-sync.yml");
- assert.ok(syncWorkflow.includes("3-58/5 * * * *"),"Sync must run every five minutes.");
+ assert.ok(syncWorkflow.includes("45 14 * * *"),"Sync must run daily.");
  assert.ok(syncWorkflow.includes("git add preview/fat-boy-finesse/index.html preview/fat-boy-finesse/site.js preview/fat-boy-finesse/latest-videos.txt"));
  assert.ok(html.indexOf('id="videos"')>html.indexOf('id="merch"'),"Watch section must follow merch.");
  assert.match(html,new RegExp("www.youtube.com/embed/"+longFormVideoIds[0]));
