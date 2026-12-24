@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T09:27:25.429Z",
+  "generatedAt": "2026-12-24T22:04:00.994Z",
   "mode": "mobile",
   "baseUrl": "https://preview.aweconcepts.com",
-  "testedSites": 33,
+  "testedSites": 34,
   "issues": 19,
   "findings": [
     {
