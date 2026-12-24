@@ -16,7 +16,7 @@ test("Fat Boy Finesse creator concept uses original red, black, white identity a
  for(const section of ["live","videos","about","podcast","merch","connect"]) assert.ok(html.includes('id="'+section+'"'),"Missing section "+section);
  assert.match(html,/https:\/\/fat-boy-finesse-shop\.fourthwall\.com\/products\/fat-boy-finesse-logo-t-shirt|https:\/\/fat-boy-finesse-shop\.fourthwall\.com\/products\/extraitvert-t-shirt/);
  assert.match(html,/https:\/\/podcasts\.apple\.com\/us\/podcast\/the-take-notes-podcast/);
- assert.match(html,/data-reveal/);
+ assert.match(html,/data-moment="word-highlight"/);
  assert.doesNotMatch(html,/FEATURED VIDEOS|class="strips"|class="strip"|class="fine-print"/);
  assert.doesNotMatch(css,/\.strips\{|\.strip\{|\.feature-label\{/);
  assert.match(html,/href="https:\/\/www\.youtube\.com\/@fatboyfinesse\/videos"/);
@@ -51,7 +51,7 @@ test("Fat Boy Finesse creator concept uses original red, black, white identity a
  assert.doesNotMatch(html,/class="creator-stage"/);
  assert.equal((html.match(/id="live-player"/g)||[]).length,1);
  assert.equal((html.match(/id="live"/g)||[]).length,1);
- assert.ok(html.indexOf('id="live-player"')>html.indexOf('<section class="hero"'));
+ assert.ok(html.indexOf('id="live-player"')>html.search(/<section class="hero[ "]/));
  assert.ok(html.indexOf('id="live-player"')<html.indexOf('<div class="ticker"'));
  assert.doesNotMatch(html,/<section class="live"/);
  assert.doesNotMatch(html,/class="bottle-stage"/);
