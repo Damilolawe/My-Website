@@ -16,7 +16,7 @@ test("Fat Boy Finesse creator concept uses original red, black, white identity a
  for(const section of ["live","videos","about","podcast","merch","connect"]) assert.ok(html.includes('id="'+section+'"'),"Missing section "+section);
  assert.match(html,/https:\/\/fat-boy-finesse-shop\.fourthwall\.com\/products\/fat-boy-finesse-logo-t-shirt|https:\/\/fat-boy-finesse-shop\.fourthwall\.com\/products\/extraitvert-t-shirt/);
  assert.match(html,/https:\/\/podcasts\.apple\.com\/us\/podcast\/the-take-notes-podcast/);
- assert.match(html,/data-moment="word-highlight"/);
+ assert.match(html,/data-reveal/);
  assert.doesNotMatch(html,/FEATURED VIDEOS|class="strips"|class="strip"|class="fine-print"/);
  assert.doesNotMatch(css,/\.strips\{|\.strip\{|\.feature-label\{/);
  assert.match(html,/href="https:\/\/www\.youtube\.com\/@fatboyfinesse\/videos"/);

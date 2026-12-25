@@ -1,4 +1,18 @@
 document.documentElement.classList.add('js');
+const menu=document.getElementById('menu-toggle');const nav=document.getElementById('primary-nav');
+if(menu&&nav){
+ const set=open=>{menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open);};
+ menu.addEventListener('click',()=>set(menu.getAttribute('aria-expanded')!=='true'));
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ window.addEventListener('resize',()=>{if(window.innerWidth>1100)set(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){set(false);menu.focus();}});
+}
+/* One entrance per block as it arrives. Content is never hidden without JavaScript. */
+const reveal=document.querySelectorAll('[data-reveal]');
+if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target);}});},{rootMargin:'0px 0px -40px 0px'});
+ reveal.forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('wait');observer.observe(el);}});
+}
 /* Two identical strips create a true continuous loop. Each strip is
    longer than the viewport, so an empty red banner can never scroll into view.
    ResizeObserver watches the banner's WIDTH (not mobile browser chrome
@@ -269,7 +283,24 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
  window.setInterval(()=>{if(!document.hidden)checkLive();},2*60*1000);
  window.setInterval(()=>{if(!document.hidden)syncNewUploads();},60*1000);
 }
-
+/* Shelf filter for the review wall. Without JavaScript every review stays visible. */
+(()=>{
+ const wall=document.getElementById('wall');const chips=[...document.querySelectorAll('[data-filter]')];
+ const status=document.getElementById('wall-status');
+ if(!wall||!chips.length)return;
+ const show=(key,push)=>{
+  if(!chips.some(c=>c.dataset.filter===key))key='all';
+  let n=0;
+  wall.querySelectorAll('[data-shelf]').forEach(card=>{const on=key==='all'||card.dataset.shelf===key;card.hidden=!on;if(on)n++;card.classList.remove('lead');});
+  if(key==='all')wall.querySelector('[data-shelf]')?.classList.add('lead');
+  wall.dataset.count=n;
+  chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===key)));
+  if(status)status.textContent=n+(n===1?' review shown':' reviews shown');
+  if(push){const u=new URL(location.href);key==='all'?u.searchParams.delete('shelf'):u.searchParams.set('shelf',key);history.replaceState(null,'',u);}
+ };
+ chips.forEach(c=>c.addEventListener('click',()=>show(c.dataset.filter,true)));
+ show(new URLSearchParams(location.search).get('shelf')||'all');
+})();
 /* A focused cross-origin player draws no ring of its own, so mark its frame. */
 (()=>{const frame=document.getElementById('live-frame');if(!frame)return;
 const sync=()=>setTimeout(()=>frame.classList.toggle('has-focus',document.activeElement?.id==='live-player'),0);
