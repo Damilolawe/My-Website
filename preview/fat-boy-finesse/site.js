@@ -306,7 +306,7 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
   if(!chips.some(c=>c.dataset.filter===key))key='all';
   let n=0;
   wall.querySelectorAll('[data-shelf]').forEach(card=>{const on=key==='all'||card.dataset.shelf===key;card.hidden=!on;if(on)n++;card.classList.remove('lead');});
-  if(key==='all')wall.querySelector('[data-shelf]')?.classList.add('lead');
+  
   wall.dataset.count=n;
   chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===key)));
   if(status)status.textContent=n+(n===1?' review shown':' reviews shown');
