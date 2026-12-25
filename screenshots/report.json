@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T05:20:21.282Z",
+  "generatedAt": "2026-12-25T06:17:27.296Z",
   "mode": "mobile",
   "baseUrl": "https://preview.aweconcepts.com",
   "testedSites": 34,
-  "issues": 23,
+  "issues": 27,
   "findings": [
     {
       "site": "fat-boy-finesse",
@@ -14,6 +14,30 @@
         "ok": false,
         "pixelsMoved": 0
       }
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "iphone-13",
+      "type": "visual",
+      "message": "clipped text: button Designer and niche"
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "iphone-13",
+      "type": "visual",
+      "message": "clipped text: button Best of 2026"
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "iphone-13",
+      "type": "visual",
+      "message": "clipped text: button Fall"
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "iphone-13",
+      "type": "visual",
+      "message": "clipped text: button Wear tests"
     },
     {
       "site": "kevonstage",
