@@ -241,6 +241,9 @@ await cp("casa-lalo", `${output}/casa-lalo`, { recursive: true });
 const casaLaloPage = `${output}/casa-lalo/index.html`;
 await writeFile(casaLaloPage, applyAweDesignCredit(await readFile(casaLaloPage, "utf8")));
 
+// Fat Boy Finesse design comparison. Copied last so no shared enhancement or credit is injected into these designs.
+await cp("preview/fat-boy-finesse/lab", `${output}/fat-boy-finesse/lab`, { recursive: true });
+
 console.log("Built branded public previews. Only explicitly allowlisted public concepts are included.");
 
 // batch-five-caputo-fix
