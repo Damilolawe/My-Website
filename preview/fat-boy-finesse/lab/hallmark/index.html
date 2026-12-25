@@ -5,143 +5,161 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="An unofficial concept page for Fat Boy Finesse: fragrance reviews, the Take Notes podcast and tees.">
+  <meta name="theme-color" content="#0b0808">
   <title>Fat Boy Finesse: fragrance reviews (unofficial concept)</title>
   <link rel="icon" href="assets/panda-logo-v2.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <nav class="container mast__row" aria-label="Main">
-      <ul class="mast__links mast__links--a"><li><a href="#watch">Watch</a></li><li><a href="#listen">Listen</a></li></ul>
+  <header class="slab">
+    <div class="container slab__row">
       <a class="wordmark" href="#main" aria-label="Fat Boy Finesse, back to top"><img src="assets/panda-logo-v2.webp" width="103" height="160" alt=""><span>Fat Boy Finesse</span></a>
-      <ul class="mast__links mast__links--b"><li><a href="#tees">Tees</a></li><li><a href="#brands">Brands</a></li></ul>
-    </nav>
+      <nav aria-label="Main"><ul><li><a href="#watch">Watch</a></li><li><a href="#listen">Listen</a></li><li><a href="#tees">Tees</a></li></ul></nav>
+      <a class="btn btn--secondary btn--bar" href="mailto:hifatboyfinesse@gmail.com"><span>Email<span class="wide"> for brands</span></span></a>
+    </div>
   </header>
   <main id="main">
-    <section class="hero fibre">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <h1>Smell good.<br>No gatekeeping.</h1>
-          <p class="lead">Walter Jennette reviews designer, niche and clone fragrances.</p>
+    <section class="hero">
+      <div class="container">
+        <h1 class="poster"><span><span class="hot">No</span> gatekeeping.</span></h1>
+        <div class="hero__row vid vid--hero" id="latest">
+          <div class="hero__text">
+            <p class="lead">Walter Jennette reviews designer, niche and clone fragrances.</p>
+            <h2 class="hero__title"><a href="https://www.youtube.com/watch?v=ojVd5Bnu0kg" data-video="ojVd5Bnu0kg" data-title="Three days wearing Iyrah L’Artisan">Latest: Three days wearing Iyrah L’Artisan</a></h2>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://www.youtube.com/watch?v=ojVd5Bnu0kg" data-plays="latest"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch the latest</a>
+              <a class="btn btn--secondary" href="https://www.youtube.com/@fatboyfinesse?sub_confirmation=1">Subscribe on YouTube</a>
+            </div>
+          </div>
+          <div class="vid__media"><a href="https://www.youtube.com/watch?v=ojVd5Bnu0kg" data-video="ojVd5Bnu0kg" data-title="Three days wearing Iyrah L’Artisan" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 60rem)" srcset="https://i.ytimg.com/vi/ojVd5Bnu0kg/mqdefault.jpg 320w, https://i.ytimg.com/vi/ojVd5Bnu0kg/sddefault.jpg 640w" sizes="100vw"><img src="https://i.ytimg.com/vi/ojVd5Bnu0kg/sddefault.jpg" srcset="https://i.ytimg.com/vi/ojVd5Bnu0kg/mqdefault.jpg 320w, https://i.ytimg.com/vi/ojVd5Bnu0kg/sddefault.jpg 640w, https://i.ytimg.com/vi/ojVd5Bnu0kg/maxresdefault.jpg 1280w" sizes="(min-width: 60rem) 52vw, 100vw" width="640" height="360" alt="" fetchpriority="high"></picture><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--well" id="listen" aria-labelledby="h-listen">
+      <div class="container pod">
+        <img class="pod__cover" src="assets/podcast-cover.jpg" width="320" height="320" alt="Cover of The Take Notes Podcast, with Walter Jennette in a black tee" loading="lazy">
+        <div>
+          <h2 id="h-listen">The Take Notes Podcast</h2>
+          <ol class="eps" reversed>
+            <li><span class="ep__n" aria-hidden="true">3</span><div><h3><a href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952?i=1000702945780">Three reasons I buy clone fragrances</a></h3><p class="ep__m">Episode 3 on Apple Podcasts</p></div></li>
+            <li><span class="ep__n" aria-hidden="true">2</span><div><h3><a href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952?i=1000701969179">Why fragrance reviewers are sellouts</a></h3><p class="ep__m">Episode 2 on Apple Podcasts</p></div></li>
+            <li><span class="ep__n" aria-hidden="true">1</span><div><h3><a href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952?i=1000700982170">Why is fragcomm such a weird place?</a></h3><p class="ep__m">Episode 1 on Apple Podcasts</p></div></li>
+          </ol>
           <div class="actions">
-            <a class="btn btn--primary" href="https://www.youtube.com/watch?v=ojVd5Bnu0kg" data-plays="latest">Watch the latest</a>
-            <a class="btn btn--secondary" href="https://www.youtube.com/@fatboyfinesse?sub_confirmation=1">Subscribe on YouTube</a>
+            <a class="btn btn--primary" href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952">Listen on Apple</a>
+            <a class="btn btn--secondary" href="https://creators.spotify.com/pod/profile/fat-boy-finesse">Listen on Spotify</a>
           </div>
         </div>
-        <figure class="sheet hero__video" id="latest">
-          <a class="play" href="https://www.youtube.com/watch?v=ojVd5Bnu0kg" data-video="ojVd5Bnu0kg" data-title="Three days wearing Iyrah L’Artisan">
-          <img src="https://i.ytimg.com/vi/ojVd5Bnu0kg/maxresdefault.jpg" width="1280" height="720" alt="" fetchpriority="high">
-          <span class="play__label">Play<span class="visually-hidden">: Three days wearing Iyrah L’Artisan</span></span>
-        </a>
-          <figcaption>Latest upload: Three days wearing Iyrah L’Artisan</figcaption>
-        </figure>
       </div>
     </section>
 
     <section class="sec" id="watch" aria-labelledby="h-watch">
-      <div class="container split">
-        <div class="split__text">
-          <h2 id="h-watch">The 2026 favorites</h2>
-          <p class="lead">Designer picks, and the best of the year.</p>
-          <p><a class="btn btn--secondary" href="https://www.youtube.com/@fatboyfinesse/videos">All videos on YouTube</a></p>
-        </div>
-        <div class="split__proof stack">
-          <figure class="sheet tilt-r">
-            <a class="play" href="https://www.youtube.com/watch?v=OAoxEMV98LE" data-video="OAoxEMV98LE" data-title="The favorite designer fragrances of 2026">
-          <img src="https://i.ytimg.com/vi/OAoxEMV98LE/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy">
-          <span class="play__label">Play<span class="visually-hidden">: The favorite designer fragrances of 2026</span></span>
-        </a>
-            <figcaption>The favorite designer fragrances of 2026</figcaption>
-          </figure>
-          <figure class="sheet stack__small tilt-l">
-            <a class="play" href="https://www.youtube.com/watch?v=uK2Ymi5u7Bw" data-video="uK2Ymi5u7Bw" data-title="My favorite fragrance of 2026, part 3">
-          <img src="https://i.ytimg.com/vi/uK2Ymi5u7Bw/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy">
-          <span class="play__label">Play<span class="visually-hidden">: My favorite fragrance of 2026, part 3</span></span>
-        </a>
-            <figcaption>My favorite fragrance of 2026, part 3</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="h-dupes">
-      <div class="container split">
-        <div class="split__text">
-          <h2 id="h-dupes">Clones get tested too</h2>
-        </div>
-        <ul class="split__proof rows rows--band">
-          <li><a href="https://www.youtube.com/watch?v=UBbtyJ0vch0">We tested the best clone fragrances</a></li>
-          <li><a href="https://www.youtube.com/watch?v=HDSEbV_UNdI">Do I still review dupes?</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sec" id="listen" aria-labelledby="h-listen">
-      <div class="container split">
-        <div class="split__text">
-          <h2 id="h-listen">The Take Notes Podcast</h2>
-          <ol class="rows eps" reversed>
-          <li><a href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952?i=1000702945780"><span class="ep__n">Ep 3</span><span>Three reasons I buy clone fragrances</span></a></li>
-          <li><a href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952?i=1000701969179"><span class="ep__n">Ep 2</span><span>Why fragrance reviewers are sellouts</span></a></li>
-          <li><a href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952?i=1000700982170"><span class="ep__n">Ep 1</span><span>Why is fragcomm such a weird place?</span></a></li>
-          </ol>
-          <div class="actions">
-            <a class="btn btn--secondary" href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952">Apple Podcasts</a>
-            <a class="btn btn--secondary" href="https://creators.spotify.com/pod/profile/fat-boy-finesse">Spotify</a>
-          </div>
-        </div>
-        <figure class="split__proof sheet cover tilt-r">
-          <img src="assets/podcast-cover.jpg" width="320" height="320" alt="Cover of The Take Notes Podcast, with Walter Jennette in a black tee" loading="lazy">
-        </figure>
-      </div>
-    </section>
-
-    <section class="sec sec--shelf" aria-labelledby="h-shelf">
-      <div class="container split">
-        <div class="split__text split__text--stick">
-          <h2 id="h-shelf">More from the shelf</h2>
-          <p class="lead">Check a bottle before you buy it.</p>
-        </div>
-        <ul class="split__proof sheet index">
-          <li><a href="https://www.youtube.com/watch?v=_UkgZykod2o"><img src="https://i.ytimg.com/vi/_UkgZykod2o/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>Fall fragrance battle: which is worth it?</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=FatRLDgXjCc"><img src="https://i.ytimg.com/vi/FatRLDgXjCc/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>Why I skipped a new Bond No 9</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=hFSjuvhWO3I"><img src="https://i.ytimg.com/vi/hFSjuvhWO3I/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>The 2026 pickups I had to buy, part 2</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=24bz7btabUA"><img src="https://i.ytimg.com/vi/24bz7btabUA/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>The 2026 pickups I had to buy, part 1</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=DJb4xBSUryc"><img src="https://i.ytimg.com/vi/DJb4xBSUryc/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>Maison Asrar Ameer, before you buy for fall</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=qV0OFwGX4aY"><img src="https://i.ytimg.com/vi/qV0OFwGX4aY/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>Game of Spades Deuce, tested</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=Kgq875spPDc"><img src="https://i.ytimg.com/vi/Kgq875spPDc/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>Is Fragrance Du Bois Forbidden Plum worth the hype?</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=I97RDnOmewQ"><img src="https://i.ytimg.com/vi/I97RDnOmewQ/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>Paris Corner Rifaaqat Ume, tested</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=JZDmA0w6nvA"><img src="https://i.ytimg.com/vi/JZDmA0w6nvA/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><span>Are these $45 extraits good?</span></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sec sec--tees fibre" id="tees" aria-labelledby="h-tees">
       <div class="container">
-        <div class="head">
-          <h2 id="h-tees">Tees for the Family</h2>
-          <p><a class="btn btn--secondary" href="https://fat-boy-finesse-shop.fourthwall.com/collections/all">Shop all merch</a></p>
+        <div class="head"><h2 id="h-watch">Favorites and fall picks</h2><a class="btn btn--secondary" href="https://www.youtube.com/@fatboyfinesse/videos">All videos on YouTube</a></div>
+        <div class="bento">
+<article class="vid b-lead">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/OAoxEMV98LE/sddefault.jpg" srcset="https://i.ytimg.com/vi/OAoxEMV98LE/mqdefault.jpg 320w, https://i.ytimg.com/vi/OAoxEMV98LE/sddefault.jpg 640w, https://i.ytimg.com/vi/OAoxEMV98LE/maxresdefault.jpg 1280w" sizes="(min-width: 60rem) 860px, 100vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=OAoxEMV98LE" data-video="OAoxEMV98LE" data-title="The favorite designer fragrances of 2026">The favorite designer fragrances of 2026</a></h3>
+</article>
+<article class="vid b-side">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/uK2Ymi5u7Bw/sddefault.jpg" srcset="https://i.ytimg.com/vi/uK2Ymi5u7Bw/mqdefault.jpg 320w, https://i.ytimg.com/vi/uK2Ymi5u7Bw/sddefault.jpg 640w" sizes="(min-width: 60rem) 420px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=uK2Ymi5u7Bw" data-video="uK2Ymi5u7Bw" data-title="My favorite fragrance of 2026, part 3">My favorite fragrance of 2026, part 3</a></h3>
+</article>
+<article class="vid b-side">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/hFSjuvhWO3I/sddefault.jpg" srcset="https://i.ytimg.com/vi/hFSjuvhWO3I/mqdefault.jpg 320w, https://i.ytimg.com/vi/hFSjuvhWO3I/sddefault.jpg 640w" sizes="(min-width: 60rem) 420px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=hFSjuvhWO3I" data-video="hFSjuvhWO3I" data-title="The 2026 pickups I had to buy, part 2">The 2026 pickups I had to buy, part 2</a></h3>
+</article>
+<article class="vid b-third">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/24bz7btabUA/sddefault.jpg" srcset="https://i.ytimg.com/vi/24bz7btabUA/mqdefault.jpg 320w, https://i.ytimg.com/vi/24bz7btabUA/sddefault.jpg 640w" sizes="(min-width: 60rem) 420px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=24bz7btabUA" data-video="24bz7btabUA" data-title="The 2026 pickups I had to buy, part 1">The 2026 pickups I had to buy, part 1</a></h3>
+</article>
+<article class="vid b-third">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/_UkgZykod2o/sddefault.jpg" srcset="https://i.ytimg.com/vi/_UkgZykod2o/mqdefault.jpg 320w, https://i.ytimg.com/vi/_UkgZykod2o/sddefault.jpg 640w" sizes="(min-width: 60rem) 420px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=_UkgZykod2o" data-video="_UkgZykod2o" data-title="Fall fragrance battle: which is worth it?">Fall fragrance battle: which is worth it?</a></h3>
+</article>
+<article class="vid b-third">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/DJb4xBSUryc/sddefault.jpg" srcset="https://i.ytimg.com/vi/DJb4xBSUryc/mqdefault.jpg 320w, https://i.ytimg.com/vi/DJb4xBSUryc/sddefault.jpg 640w" sizes="(min-width: 60rem) 420px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=DJb4xBSUryc" data-video="DJb4xBSUryc" data-title="Maison Asrar Ameer, before you buy for fall">Maison Asrar Ameer, before you buy for fall</a></h3>
+</article>
         </div>
-        <ul class="tees">
-        <li class="tee tee--lead"><a href="https://fat-boy-finesse-shop.fourthwall.com/products/only-fragcomm-cares-t-shirt"><img src="assets/merch-fragcomm.jpg" width="720" height="960" alt="Dark grey tee reading Only Fragcomm Cares, with the panda" loading="lazy"><span>Only Fragcomm Cares Tee</span></a></li>
-        <li class="tee "><a href="https://fat-boy-finesse-shop.fourthwall.com/products/extraitvert-t-shirt"><img src="assets/merch-extraitvert.jpg" width="720" height="960" alt="Red tee reading I am an extraitvert, I only smell good" loading="lazy"><span>Extraitvert Tee</span></a></li>
-        <li class="tee "><a href="https://fat-boy-finesse-shop.fourthwall.com/products/fat-boy-layers-t-shirt"><img src="assets/merch-layers.jpg" width="720" height="960" alt="Green tee reading There are layers to this scent" loading="lazy"><span>Fat Boy Layers Tee</span></a></li>
+      </div>
+    </section>
+
+    <section class="sec" id="tees" aria-labelledby="h-tees">
+      <div class="container">
+        <div class="head"><h2 id="h-tees">Wear the Family</h2><a class="btn btn--secondary" href="https://fat-boy-finesse-shop.fourthwall.com/collections/all">Shop all merch</a></div>
+        <ul class="tees" aria-label="Tees">
+          <li class="tee"><img src="assets/merch-fragcomm.jpg" width="720" height="960" alt="Dark grey tee reading Only Fragcomm Cares, with the panda" loading="lazy"><h3>Only Fragcomm Cares Tee</h3><a class="btn btn--secondary" href="https://fat-boy-finesse-shop.fourthwall.com/products/only-fragcomm-cares-t-shirt">Shop<span class="visually-hidden"> the Only Fragcomm Cares Tee</span></a></li>
+          <li class="tee"><img src="assets/merch-extraitvert.jpg" width="720" height="960" alt="Red tee reading I am an extraitvert, I only smell good" loading="lazy"><h3>Extraitvert Tee</h3><a class="btn btn--secondary" href="https://fat-boy-finesse-shop.fourthwall.com/products/extraitvert-t-shirt">Shop<span class="visually-hidden"> the Extraitvert Tee</span></a></li>
+          <li class="tee"><img src="assets/merch-layers.jpg" width="720" height="960" alt="Green tee reading There are layers to this scent" loading="lazy"><h3>Fat Boy Layers Tee</h3><a class="btn btn--secondary" href="https://fat-boy-finesse-shop.fourthwall.com/products/fat-boy-layers-t-shirt">Shop<span class="visually-hidden"> the Fat Boy Layers Tee</span></a></li>
         </ul>
       </div>
     </section>
-  </main>
 
+    <section class="red" aria-labelledby="h-dupes">
+      <div class="container">
+        <h2 id="h-dupes" class="shout"><span>Clones get tested.</span></h2>
+        <div class="pair">
+<article class="vid ">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/UBbtyJ0vch0/sddefault.jpg" srcset="https://i.ytimg.com/vi/UBbtyJ0vch0/mqdefault.jpg 320w, https://i.ytimg.com/vi/UBbtyJ0vch0/sddefault.jpg 640w" sizes="(min-width: 60rem) 640px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=UBbtyJ0vch0" data-video="UBbtyJ0vch0" data-title="We tested the best clone fragrances">We tested the best clone fragrances</a></h3>
+</article>
+<article class="vid ">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/HDSEbV_UNdI/sddefault.jpg" srcset="https://i.ytimg.com/vi/HDSEbV_UNdI/mqdefault.jpg 320w, https://i.ytimg.com/vi/HDSEbV_UNdI/sddefault.jpg 640w" sizes="(min-width: 60rem) 640px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=HDSEbV_UNdI" data-video="HDSEbV_UNdI" data-title="Do I still review dupes?">Do I still review dupes?</a></h3>
+</article>
+        </div>
+        <p class="red__more"><a class="btn btn--paper" href="https://podcasts.apple.com/us/podcast/the-take-notes-podcast/id1804733952?i=1000702945780">Episode 3: why buy clones</a></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-shelf">
+      <div class="container">
+        <h2 id="h-shelf">Worth the hype?</h2>
+        <ul class="shelf">
+          <li><article class="vid ">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/FatRLDgXjCc/sddefault.jpg" srcset="https://i.ytimg.com/vi/FatRLDgXjCc/mqdefault.jpg 320w, https://i.ytimg.com/vi/FatRLDgXjCc/sddefault.jpg 640w, https://i.ytimg.com/vi/FatRLDgXjCc/maxresdefault.jpg 1280w" sizes="(min-width: 60rem) 760px, 100vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=FatRLDgXjCc" data-video="FatRLDgXjCc" data-title="Why I skipped a new Bond No 9">Why I skipped a new Bond No 9</a></h3>
+</article></li>
+          <li><article class="vid ">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/qV0OFwGX4aY/sddefault.jpg" srcset="https://i.ytimg.com/vi/qV0OFwGX4aY/mqdefault.jpg 320w, https://i.ytimg.com/vi/qV0OFwGX4aY/sddefault.jpg 640w" sizes="(min-width: 60rem) 640px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=qV0OFwGX4aY" data-video="qV0OFwGX4aY" data-title="Game of Spades Deuce, tested">Game of Spades Deuce, tested</a></h3>
+</article></li>
+          <li><article class="vid ">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/Kgq875spPDc/sddefault.jpg" srcset="https://i.ytimg.com/vi/Kgq875spPDc/mqdefault.jpg 320w, https://i.ytimg.com/vi/Kgq875spPDc/sddefault.jpg 640w" sizes="(min-width: 60rem) 640px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=Kgq875spPDc" data-video="Kgq875spPDc" data-title="Is Fragrance Du Bois Forbidden Plum worth the hype?">Is Fragrance Du Bois Forbidden Plum worth the hype?</a></h3>
+</article></li>
+          <li><article class="vid ">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/I97RDnOmewQ/sddefault.jpg" srcset="https://i.ytimg.com/vi/I97RDnOmewQ/mqdefault.jpg 320w, https://i.ytimg.com/vi/I97RDnOmewQ/sddefault.jpg 640w" sizes="(min-width: 60rem) 640px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=I97RDnOmewQ" data-video="I97RDnOmewQ" data-title="Paris Corner Rifaaqat Ume, tested">Paris Corner Rifaaqat Ume, tested</a></h3>
+</article></li>
+          <li><article class="vid ">
+  <div class="vid__media"><img src="https://i.ytimg.com/vi/JZDmA0w6nvA/sddefault.jpg" srcset="https://i.ytimg.com/vi/JZDmA0w6nvA/mqdefault.jpg 320w, https://i.ytimg.com/vi/JZDmA0w6nvA/sddefault.jpg 640w" sizes="(min-width: 60rem) 640px, 45vw" width="640" height="360" alt="" loading="lazy"><span class="vid__play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
+  <h3 class="vid__title"><a class="vid__link" href="https://www.youtube.com/watch?v=JZDmA0w6nvA" data-video="JZDmA0w6nvA" data-title="Are these $45 extraits good?">Are these $45 extraits good?</a></h3>
+</article></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
   <footer class="close" id="brands">
     <div class="container">
-      <h2>Brands, write in</h2>
-      <p class="lead">For brand and PR inquiries.</p>
-      <p><a class="close__mail" href="mailto:hifatboyfinesse@gmail.com">hifatboyfinesse<wbr>@gmail.com</a></p>
-      <p class="close__sign">Until the next review, Fat Boy Family.</p>
+      <h2 class="close__head">Brands, write in.</h2>
+      <p class="lead">For brand and PR inquiries, say who you are, what you make and what you have in mind.</p>
+      <p class="close__address"><a href="mailto:hifatboyfinesse@gmail.com">hifatboyfinesse<wbr>@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:hifatboyfinesse@gmail.com">Email a brand inquiry</a>
+        <button class="btn btn--secondary" type="button" data-copy="hifatboyfinesse@gmail.com" hidden>Copy the address</button>
+      </div>
+      <p class="close__status" role="status"></p>
       <ul class="close__links">
         <li><a href="https://www.youtube.com/@fatboyfinesse">YouTube</a></li>
         <li><a href="https://www.instagram.com/thefatboyfinesse/">Instagram</a></li>

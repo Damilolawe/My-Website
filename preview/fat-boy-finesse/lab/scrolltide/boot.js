@@ -1,5 +1,10 @@
-/* Runs before first paint so script-only states never flash. If main.js fails, undo after 3s. */
-document.documentElement.classList.add('js');
-setTimeout(function () {
-  if (!window.fbfReady) document.documentElement.classList.remove('js');
-}, 3000);
+/* Runs before first paint so the pinned layout never flashes in. If the app fails, undo. */
+(function (d) {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    d.classList.add('reveal');
+    if (matchMedia('(min-height: 560px)').matches) d.classList.add('cinema');
+  }
+  setTimeout(function () {
+    if (!window.fbfReady) d.classList.remove('cinema', 'reveal');
+  }, 4000);
+})(document.documentElement);
