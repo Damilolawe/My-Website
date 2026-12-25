@@ -1,40 +1,50 @@
 /* page CSS: only what sits inside a visual or a list the kit lacks */
 .logo-panda { width: 26px; height: 40px; object-fit: contain; }
 .head { margin-bottom: var(--s-7); }
-.head h2 { margin: 0; }
-.hero__shots { display: grid; gap: 10px; align-content: start; background: none; }
-.hero__shots a { display: block; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 9; }
-.hero__shots img, .develop img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero__shots img { transition: transform .3s ease; }
-.tiles { row-gap: var(--s-6); }
+.head h2, .pod h2 { margin: 0; }
+.tiles { row-gap: var(--s-5); }
 .tiles .tile { gap: var(--s-3); }
-.develop { margin: 0 0 var(--s-4); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; }
-.develop a { display: block; width: 100%; height: 100%; }
-.feature h3 { margin: 0; font-size: var(--t-card); }
+.tile__media > img { object-fit: cover; }
+#reviews .head { margin-bottom: var(--s-6); }
 .eps { list-style: none; margin: 0; padding: 0; }
 .eps a { display: block; flex: 1; color: inherit; text-decoration: none; padding-block: var(--s-4); }
 .eps li { padding-block: 0; }
 .eps small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
-.eps a:hover .rows__name { text-decoration: underline; text-underline-offset: 4px; }
-.eps__btns { margin-top: var(--s-6); }
-.cover { display: grid; place-items: center; min-height: 420px; background: var(--p-surface); border-radius: var(--r-lg); }
-.cover img { width: min(320px, 80%); height: auto; border-radius: var(--r-md); }
-@media (hover: hover) and (pointer: fine) { .hero__shots a:hover img, .develop a:hover img { transform: scale(1.03); } }
-@media (prefers-reduced-motion: reduce) { .hero__shots img { transition: none; } .hero__shots a:hover img, .develop a:hover img { transform: none; } }
-@media (max-width: 639px) {
-  .head { margin-bottom: var(--s-6); }
-  .hero__shots a + a { display: none; }
-  .cover { min-height: 220px; margin-top: var(--s-6); }
-  .cover img { width: 180px; }
-  .eps__btns { margin-top: var(--s-4); }
+.eps a:hover .rows__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--p-accent); }
+.player { position: relative; aspect-ratio: 16 / 9; margin-bottom: var(--s-4); border-radius: var(--r-lg); overflow: hidden; background: #000; }
+.player a, .player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.player__disc { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--p-accent); color: #fff; transition: scale .2s ease; }
+.player__disc svg { width: 24px; height: 24px; }
+.feature h3 { margin: 0; font-size: var(--t-card); }
+.feature h3 .link { display: block; }
+.statement .mo-wh__text { margin: 0; font: var(--display-weight) clamp(40px, 8vw, 116px)/1.04 var(--font-display); letter-spacing: var(--display-tracking-xl); max-width: 100%; }
+.statement .mo-wh__text strong { font-weight: 600; color: var(--p-accent); }
+.pod { display: grid; gap: var(--s-5); align-content: start; }
+.pod__cover { width: 208px; height: 208px; border-radius: var(--r-md); }
+.mic { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit, 600px)); }
+.mic > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.btn.btn--secondary { box-shadow: inset 0 0 0 1px currentColor; }
+.hero--photo .btn--secondary { box-shadow: none; }
+.hero .dot { background: var(--p-accent); }
+.closing p { overflow-wrap: anywhere; }
+.closing .wrap, .closing .wrap * { min-width: 0; }
+@media (hover: hover) and (pointer: fine) { .player a:hover img { transform: scale(1.03); } .player a:hover .player__disc { scale: 1.08; } }
+@media (prefers-reduced-motion: reduce) { .player img, .player__disc { transition: none; } .player a:hover img { transform: none; } }
+@media (min-width: 1024px) {
+  .hero.hero--photo h1 { font-size: clamp(56px, 7vw, 104px); max-width: 11ch; }
+  .tiles .tile--row { grid-template-columns: 180px 1fr; align-items: center; gap: var(--s-4); }
+  #picks .eps a { min-height: 84px; display: flex; align-items: center; }
+  #picks .eps .rows__name { font-size: var(--t-card); }
 }
-.hero.hero--split h1 { font-size: clamp(40px, 4.2vw, 60px); }
 @media (min-width: 640px) and (max-width: 1023px) {
   #picks .feature { margin-top: var(--s-5); }
-  #picks .develop { aspect-ratio: 2 / 1; }
+  #picks .player { aspect-ratio: 2 / 1; }
   #picks .eps a { padding-block: 10px; }
+  .mic { height: auto; aspect-ratio: 2 / 1; margin-top: var(--s-5); }
   #merch .tees > .tile { grid-column: auto / span 4; }
-  #merch .tees .tile__media { aspect-ratio: 3 / 5; }
+  #merch .tees > .tile:first-child { grid-column: auto / span 8; grid-row: span 2; }
+  #merch .tees .tile__media { aspect-ratio: 4 / 5; }
   #merch .tees .tile__media > img { width: 100%; height: 100%; object-fit: cover; }
   .closing__links .grid > .span-6 { grid-column: 1 / -1; }
   .closing__links .grid > .span-3 { grid-column: auto / span 6; }
@@ -42,39 +52,103 @@
 @media (max-width: 639px) {
   .nav:not(.is-open) .nav__actions { display: none; }
   .nav:not(.is-open) .nav__bar .nav__toggle { margin-left: auto; }
-  #merch .tees > .tile { grid-column: 1 / -1; }
-}
-@media (max-width: 639px) {
   .nav .nav__logo { font-size: 17px; gap: 6px; }
   .nav .logo-panda { width: 20px; height: 31px; }
+  .head { margin-bottom: var(--s-6); }
+  .head .link { justify-self: stretch; width: 100%; }
+  .pod { gap: var(--s-4); }
+  .pod__cover { width: 150px; height: 150px; }
+  .eps a { padding-block: var(--s-3); }
+  #picks .eps a { padding-block: 10px; }
+  .mic { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-6); }
+  #merch .tees > .tile { grid-column: 1 / -1; }
   #merch .tees .tile__media { aspect-ratio: 5 / 6; }
   #merch .tees .tile__media > img { width: 100%; height: 100%; object-fit: cover; }
 }
-.btn.btn--secondary { box-shadow: inset 0 0 0 1px var(--ink); }
-.tiles { row-gap: var(--s-5); }
-.tile--big .tile__media { aspect-ratio: 2 / 1; }
-.tile__media > img { object-fit: cover; }
-#reviews .head { margin-bottom: var(--s-6); }
-
-.closing p { overflow-wrap: anywhere; }
-@media (max-width: 639px) {
-  .head .link { justify-self: stretch; width: 100%; }
-  .cover img { width: 100%; }
-  .cover { padding: var(--s-4); }
+.hero.hero--photo h1 { font-size: clamp(52px, 6vw, 88px); max-width: 12ch; }
+@media (max-width: 1023px) {
+  .hero.hero--photo[data-box="none"][data-tone="dark"] { background: var(--p-inv-bg); }
+  .hero.hero--photo[data-box="none"][data-tone="dark"] .btn--secondary { background: #fff; color: #0c0c0d; }
 }
-.feature h3 .link { display: block; }
-.cover { min-height: 500px; }
-.cover img { width: min(400px, 80%); }
-.closing .wrap, .closing .wrap * { min-width: 0; }
+@media (max-width: 639px) {
+  #reviews .tiles { row-gap: var(--s-3); }
+  #reviews .tiles > .tile:not(:first-child) { grid-column: 1 / -1; grid-template-columns: 136px 1fr; align-items: center; gap: var(--s-3); }
+  #reviews .tiles > .tile:not(:first-child) .tile__media { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 639px) {
+  .closing .close__media { flex: none; height: auto; aspect-ratio: 4 / 3; }
+  .closing .close__media > img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 639px) {
+  .hero.hero--photo { --photo: 34svh; }
+  .hero.hero--photo h1 { font-size: 40px; }
+}
+.hero.hero--photo h1 { max-width: 12ch; } @media (max-width: 639px) { .hero.hero--photo h1 { max-width: 100%; } }
 @media (min-width: 640px) and (max-width: 1023px) {
-  .cover { min-height: 420px; }
-  #merch .tees > .tile { grid-column: auto / span 4; }
-  #merch .tees > .tile:first-child { grid-column: auto / span 8; grid-row: span 2; }
-  #merch .tees .tile__media { aspect-ratio: 4 / 5; }
+  #reviews .tiles > .tile--row { grid-column: auto / span 4; grid-template-columns: 1fr; gap: var(--s-3); align-content: start; }
+  #merch .tees > .tile:first-child, #merch .tees > .tile { grid-column: auto / span 4; grid-row: auto; }
+  #merch .tees .tile__media { aspect-ratio: 1 / 2; background: #ebebeb; }
+  #merch .tees .tile__media > img { object-fit: contain; }
+  #podcast .pod { gap: var(--s-4); }
+  #podcast .pod__cover { width: 112px; height: 112px; }
+  #podcast .eps a { padding-block: var(--s-3); }
+  #podcast .mic { aspect-ratio: 8 / 3; margin-top: var(--s-4); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #reviews .tiles > .tile:first-child { grid-column: 1 / -1; }
+  #reviews .tiles > .tile:first-child .tile__media { aspect-ratio: 2 / 1; }
+  #reviews .tiles > .tile:not(:first-child) { grid-column: auto / span 6; grid-template-columns: 136px 1fr; align-items: center; gap: var(--s-3); }
+  #reviews .tiles > .tile:not(:first-child) .tile__media { aspect-ratio: 16 / 9; }
+  #merch .tees > .tile:first-child, #merch .tees > .tile { grid-column: 1 / -1; grid-template-columns: 168px 1fr; align-items: center; gap: var(--s-6); }
+  #merch .tees .tile__media { aspect-ratio: 3 / 4; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { #reviews .tiles > .tile:first-child .tile__media { aspect-ratio: 16 / 9; } #reviews .tiles { row-gap: var(--s-7); } }
+.hero .latest { color: inherit; display: inline-flex; align-items: center; gap: var(--s-2, 8px); min-height: 44px; margin-block: -12px; text-decoration: underline; text-underline-offset: 4px; }
+.hero .latest .dot { margin: 0; flex: none; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero.hero--photo h1 { font-size: clamp(72px, 11vw, 96px); max-width: 100%; }
+  .hero.hero--photo .hero__lead { max-width: 100%; font-size: 24px; line-height: 1.45; }
 }
 @media (max-width: 639px) {
-  #reviews .tile--big { grid-column: auto / span 6; }
-  .cover { min-height: 0; padding: var(--s-5); }
-  .cover img { width: 180px; }
-  #picks .eps a { padding-block: 10px; }
+  #reviews .tiles { row-gap: 8px; }
+  #picks .rows a { padding-block: 8px; min-height: 44px; }
+  #podcast .pod { gap: var(--s-3); }
+  #podcast .pod__cover { width: 112px; height: 112px; }
+  #podcast .eps a { padding-block: var(--s-2, 8px); }
+  #podcast .mic { aspect-ratio: 3 / 1; height: auto; min-height: 0; margin-top: var(--s-3); }
+  #podcast .mic img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* Player focus: drawn inside the frame, which clips anything outside it. */
+.player a:focus-visible, .player iframe:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+/* Enlarged text: a section is at least its screens and grows with its words. */
+@media (min-width: 640px) {
+  main > :is(section, .section):not(.hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); }
+  main > :is(section, .section):not(.hero), footer.closing { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero) > .wrap, footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+main .grid > *, footer .grid > *, .hero__text, .hero__text > * { min-width: 0; }
+.btn { white-space: normal; text-align: center; height: auto; min-height: var(--btn-h); padding-block: 6px; line-height: 1.2; max-width: 100%; }
+/* Display sizes are capped so that doubled text still fits its column without breaking a word. */
+.hero.hero--photo h1 { font-size: min(var(--t-h1-page, 5.5rem), 6vw, 9vw) !important; }
+@media (max-width: 1023px) { .hero.hero--photo h1 { font-size: min(6rem, 11vw) !important; } }
+@media (max-width: 639px) {
+  .hero.hero--photo h1 { font-size: min(2.5rem, 16vw) !important; }
+  .statement .mo-wh__text { font-size: min(2.5rem, 12vw) !important; }
+  main h2, footer h2 { font-size: min(2rem, 12vw) !important; }
+  .closing .t-lead { font-size: min(1.25rem, 8.5vw) !important; }
+}
+.statement .mo-wh__text *, .hero h1 *, main h2 * { font-size: inherit !important; }
+@media (max-width: 639px) { .nav .nav__logo { font-size: min(1.25rem, 7vw) !important; } }
+/* The hero too is at least one screen; its facts keep the foot and move down when the words grow. */
+@media (min-width: 640px) {
+  main > .hero.hero--photo { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > .hero.hero--photo > .wrap { flex: 1 0 auto; height: auto; display: flex; flex-direction: column; }
+  main > .hero.hero--photo > .wrap > .hero-text { flex: 1 0 auto; height: auto; }
+}
+@media (min-width: 1024px) {
+  /* a spacer as tall as the facts keeps the words centred; it gives way first when the words grow */
+  main > .hero.hero--photo > .wrap > .hero-text::before { content: ""; flex: 1 0 0px; max-height: 70px; }
+  main > .hero.hero--photo .hero__text { margin-block: auto; flex: none; }
+  main > .hero.hero--photo .hero__facts { position: static; flex: none; margin: -8px 0 0; }
 }
