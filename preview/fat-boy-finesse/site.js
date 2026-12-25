@@ -140,7 +140,7 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
  };
  /* Each question plays its answer here. Without JavaScript, or during a live stream, the link opens YouTube. */
  asks.forEach(a=>a.addEventListener('click',event=>{
-  if(currentMode!=='latest'||event.metaKey||event.ctrlKey||event.shiftKey)return;
+  if(currentMode!=='latest'||liveFrame.classList.contains('player-failed')||event.metaKey||event.ctrlKey||event.shiftKey)return;
   event.preventDefault();
   const key=a.dataset.play;
   if(key==='latest')playLongFormAt(0);
