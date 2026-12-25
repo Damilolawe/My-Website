@@ -28,10 +28,10 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-h">
- <h1 id="hero-h"><span>Smell good.</span> <span>No gatekeeping.</span></h1>
  <div class="stage">
-  <div class="hero-watch" id="live" role="region" aria-label="Video player with the latest review, or the livestream when one is on">
-   <div class="live-set" id="live-set">
+  <h1 id="hero-h">Worth your money?</h1>
+  <div class="hero-watch" id="live">
+   <div class="live-set" id="live-set" role="region" aria-label="Video player with the chosen review, or the livestream when one is on">
     <div class="live-top"><strong>THE WATCH ROOM</strong><span class="live-dot" aria-hidden="true"></span></div>
     <div class="live-content">
      <div class="live-frame" id="live-frame">
@@ -41,19 +41,25 @@
     </div>
    </div>
    <div class="youtube-probe" id="live-probe-host" aria-hidden="true"></div>
+   <div class="intro">
+    <div class="lede"><b>Walter Jennette</b>, known as <span translate="no">Fat Boy Finesse</span>, tests designer, niche and clone fragrances. Pick a question and watch the answer.</div>
+    <img class="mascot" src="./panda-logo-v2.webp" alt="" width="103" height="160">
+   </div>
   </div>
-  <div class="intro">
-   <a class="pick" href="https://www.youtube.com/watch?v=JZDmA0w6nvA" target="_blank" rel="noopener noreferrer" aria-label="Watch: Did I just find a hidden gem? NBDY unboxing"><img src="https://i.ytimg.com/vi/JZDmA0w6nvA/maxresdefault.jpg" alt="" width="1280" height="720"></a>
-   <div class="lede"><b>Walter Jennette</b>, a.k.a. <span translate="no">Fat Boy Finesse</span>, reviews designer, niche and clone fragrances and tells you which ones are worth your money.</div>
-   <div class="actions"><a class="btn solid" href="#about">Pick a shelf</a><a class="btn" href="#merch">Shop the tees</a></div>
-   <img class="mascot" src="./panda-logo-v2.webp" alt="" width="103" height="160">
-  </div>
+  <ul class="asks" aria-label="Questions answered on video">
+   <li><a data-play="latest" href="https://www.youtube.com/@fatboyfinesse/videos" aria-current="true" target="_blank" rel="noopener noreferrer">What did I just post?</a></li>
+   <li><a data-play="JZDmA0w6nvA" href="https://www.youtube.com/watch?v=JZDmA0w6nvA" target="_blank" rel="noopener noreferrer">Are these $45 extraits good?</a></li>
+   <li><a data-play="Kgq875spPDc" href="https://www.youtube.com/watch?v=Kgq875spPDc" target="_blank" rel="noopener noreferrer">Is Forbidden Plum worth $600?</a></li>
+   <li><a data-play="HDSEbV_UNdI" href="https://www.youtube.com/watch?v=HDSEbV_UNdI" target="_blank" rel="noopener noreferrer">Do I still review dupes?</a></li>
+   <li><a data-play="FatRLDgXjCc" href="https://www.youtube.com/watch?v=FatRLDgXjCc" target="_blank" rel="noopener noreferrer">Why did I skip the new Bond No 9?</a></li>
+   <li><a data-play="24bz7btabUA" href="https://www.youtube.com/watch?v=24bz7btabUA" target="_blank" rel="noopener noreferrer">What did I have to buy in 2026?</a></li>
+  </ul>
  </div>
  <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-group"><span>Designer</span><span>Niche</span><span>Clones and dupes</span><span>No gatekeeping</span><span>Fat Boy Family</span></div><div class="ticker-group"><span>Designer</span><span>Niche</span><span>Clones and dupes</span><span>No gatekeeping</span><span>Fat Boy Family</span></div></div></div>
 </section>
 
 <section class="reviews" id="about" aria-labelledby="about-h">
- <div class="head"><h2 id="about-h">Pick your shelf</h2><div class="chips" role="group" aria-label="Filter reviews"><button type="button" data-filter="all" aria-pressed="true">Everything</button><button type="button" data-filter="clones" aria-pressed="false">Clones</button><button type="button" data-filter="designer" aria-pressed="false">Designer and niche</button><button type="button" data-filter="best" aria-pressed="false">Best of 2026</button><button type="button" data-filter="fall" aria-pressed="false">Fall</button><button type="button" data-filter="wear" aria-pressed="false">Wear tests</button></div></div>
+ <div class="head"><h2 id="about-h">Pick a shelf</h2><div class="chips" role="group" aria-label="Filter reviews"><button type="button" data-filter="all" aria-pressed="true">Everything</button><button type="button" data-filter="clones" aria-pressed="false">Clones</button><button type="button" data-filter="designer" aria-pressed="false">Designer and niche</button><button type="button" data-filter="best" aria-pressed="false">Best of 2026</button><button type="button" data-filter="fall" aria-pressed="false">Fall</button><button type="button" data-filter="wear" aria-pressed="false">Wear tests</button></div></div>
  <p class="sr" id="wall-status" aria-live="polite"></p>
  <div class="wall" id="wall" data-count="13">
    <a class="card lead" data-shelf="clones" href="https://www.youtube.com/watch?v=HDSEbV_UNdI" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/HDSEbV_UNdI/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tag">Clones</span><strong>Do I still review dupes?</strong></a>
@@ -72,6 +78,7 @@
  </div>
 </section>
 
+<div class="duo">
 <section class="podcast" id="podcast" aria-labelledby="pod-h" data-reveal>
  <img src="./podcast-cover.jpg" alt="The Take Notes Podcast cover art" width="400" height="400" loading="lazy">
  <div><h2 id="pod-h">The Take Notes Podcast</h2>
@@ -84,6 +91,7 @@
  <div class="head"><h2 id="merch-h">Wear the family</h2><a class="btn solid" href="https://fat-boy-finesse-shop.fourthwall.com/collections/all" target="_blank" rel="noopener noreferrer">Shop all merch</a></div>
  <div class="tees"><a class="tee" href="https://fat-boy-finesse-shop.fourthwall.com/products/extraitvert-t-shirt" target="_blank" rel="noopener noreferrer"><img src="./merch-extraitvert.jpg" alt="" width="720" height="960" loading="lazy"><strong>Extraitvert Tee</strong></a><a class="tee" href="https://fat-boy-finesse-shop.fourthwall.com/products/only-fragcomm-cares-t-shirt" target="_blank" rel="noopener noreferrer"><img src="./merch-fragcomm.jpg" alt="" width="720" height="960" loading="lazy"><strong>Only Fragcomm Cares Tee</strong></a><a class="tee" href="https://fat-boy-finesse-shop.fourthwall.com/products/fat-boy-layers-t-shirt" target="_blank" rel="noopener noreferrer"><img src="./merch-layers.jpg" alt="" width="720" height="960" loading="lazy"><strong>Fat Boy Layers Tee</strong></a></div>
 </section>
+</div>
 
 <section class="more" id="videos" aria-labelledby="videos-h">
  <h2 id="videos-h">Every review is on YouTube</h2>

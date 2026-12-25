@@ -24,75 +24,78 @@ h2{font-size:clamp(2.4rem,5vw,4.4rem)}
 .btn.solid{background:var(--white);border-color:var(--white);color:var(--black)}
 .btn:hover{background:var(--black);border-color:var(--black);color:var(--white)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero{background:var(--red);display:flex;flex-direction:column;gap:24px;container-type:inline-size}
-/* The headline is sized from the hero width so the two sentences fill one line edge to edge. */
-h1{font-size:8vw;font-size:calc((100cqi - 2*var(--pad))/11.3);padding:24px var(--pad) 0;display:flex;justify-content:space-between;white-space:nowrap;line-height:1}
-h1 span+span{color:var(--black)}
-.stage{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:32px;padding:0 var(--pad);align-items:stretch}
-.hero-watch{position:relative;width:min(820px,60vw,calc((100svh - 300px)*16/9));min-width:min(520px,100%)}
-.live-set{width:min(100%,820px);background:var(--black);border-radius:14px;padding:10px}
-.live-top{display:flex;align-items:center;gap:8px;padding:2px 6px 10px;font-family:var(--display);font-size:18px;line-height:1.2}
+.hero{background:var(--white);color:var(--black)}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head watch" "asks watch";grid-template-rows:auto 1fr}
+h1{grid-area:head;font-size:clamp(3rem,6.8vw,8.5rem);line-height:.98;padding:32px var(--pad) 24px}
+.asks{grid-area:asks;list-style:none;margin:0;padding:0 0 24px;display:flex;flex-direction:column}
+.asks li{flex:1;display:flex;border-top:2px solid var(--black)}
+.asks a{flex:1;display:flex;align-items:center;min-height:56px;padding:8px var(--pad);font:400 clamp(20px,2.1vw,32px)/1.15 var(--display);text-transform:uppercase;text-decoration:none;transition:background-color .15s ease-out,color .15s ease-out}
+.asks a:focus-visible{outline-color:var(--black);outline-offset:-6px}
+.asks a[aria-current="true"]{background:var(--red);color:var(--white)}
+@media(hover:hover){.asks a:hover{background:var(--black);color:var(--white)}}
+.hero-watch{grid-area:watch;background:var(--black);color:var(--white);padding:24px var(--pad) 0 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-width:0}
+.live-set{width:min(100%,820px);margin:0 auto}
+.live-top{display:flex;align-items:center;gap:8px;padding:0 0 10px;font-family:var(--display);font-size:18px;line-height:1.2}
 .live-top strong{font-weight:400}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--idle)}.is-live .live-dot{background:var(--red)}
-.live-frame{position:relative;aspect-ratio:16/9;background:var(--screen);border-radius:6px;overflow:hidden}
+.live-frame{position:relative;aspect-ratio:16/9;background:var(--screen);overflow:hidden}
 .live-frame iframe,.live-fallback{position:absolute;inset:0;width:100%;height:100%;border:0}
 .live-fallback{display:none}.live-fallback img{width:100%;height:100%;object-fit:cover}
 .live-fallback span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--deep);padding:12px 24px;border-radius:999px;white-space:nowrap}
 .player-failed .live-fallback{display:block}
 .live-frame.has-focus{outline:3px solid var(--white);outline-offset:4px}
 .youtube-probe{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}.youtube-probe iframe{width:200px;height:200px}
-.intro{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
-.intro .actions{padding-right:100px}
-/* The panda stands on the ticker. */
-.mascot{position:absolute;right:0;bottom:-26px;width:auto;height:118px;pointer-events:none}
-.pick{display:block;flex:1 1 0;min-height:0;border-radius:14px;overflow:hidden}
-.pick img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
-@media(hover:hover){.pick:hover img{transform:scale(1.03)}}
-.intro .lede{margin:0;font-size:clamp(17px,1.6vw,23px);line-height:1.4;text-wrap:pretty}
-.ticker{overflow:hidden;background:var(--white);color:var(--black)}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;width:min(100%,820px);margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,22px);line-height:1.45;padding-bottom:28px;max-width:34em;text-wrap:pretty}
+.mascot{width:auto;height:132px}
+.ticker{overflow:hidden;background:var(--red);color:var(--white)}
 .ticker-track{display:flex;width:max-content;min-width:0;animation:fatboy-ticker-scroll var(--ticker-duration,30s) linear infinite}
 .ticker-group{display:flex;flex:none}
-.ticker-group span{display:flex;align-items:center;white-space:nowrap;padding:10px 0;font:400 24px/1.2 var(--display);text-transform:uppercase}
-.ticker-group span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);margin:0 28px}
+.ticker-group span{display:flex;align-items:center;white-space:nowrap;padding:12px 0;font:400 28px/1.2 var(--display);text-transform:uppercase}
+.ticker-group span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--black);margin:0 28px}
 @keyframes fatboy-ticker-scroll{to{transform:translate3d(-50%,0,0)}}
-.reviews,.podcast,.merch{padding:64px var(--pad)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:32px var(--pad) 24px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{border-color:var(--line)}
 .chips button:hover{border-color:var(--white)}
 .chips button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
-.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;grid-auto-flow:dense}
-.card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-decoration:none;min-width:0}
+/* Edge-to-edge thumbnail wall: the thumbnails carry their own loud titles. */
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;grid-auto-flow:dense}
+.card{position:relative;display:block;text-decoration:none;min-width:0;overflow:hidden}
 .card[hidden]{display:none}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;transition:transform .25s}
-@media(hover:hover){.card:hover img{transform:translateY(-4px)}}
-.card .tag{margin-top:6px;font-size:14px;color:var(--rose);font-weight:600}
-.card strong{font-size:18px;line-height:1.3;font-weight:600}
+.card img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.card:focus-visible{outline-offset:-4px}
+.card .tag{display:none}
+.card strong{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:var(--black);font-size:15px;line-height:1.3;font-weight:600;transform:translateY(101%);transition:transform .18s ease-out}
+.card:focus-visible strong{transform:none}
+@media(hover:hover){.card:hover strong{transform:none}}
 .card.lead{grid-column:span 2;grid-row:span 2}
-.card.lead img{flex:1 1 0;min-height:0;aspect-ratio:auto;object-position:75% 50%}
-.card.lead strong{font:400 clamp(26px,2.6vw,40px)/1.1 var(--display);text-transform:uppercase}
 .wall[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wall[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-.podcast{background:var(--white);color:var(--black);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
-.podcast>img{width:100%;border-radius:14px;aspect-ratio:1;object-fit:cover}
-.podcast ul{list-style:none;margin:20px 0 28px;padding:0;border-top:2px solid var(--black)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.podcast,.merch{padding:48px var(--pad)}
+.podcast{background:var(--white);color:var(--black);display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-content:start}
+.podcast>img{width:160px;aspect-ratio:1;object-fit:cover}
+.podcast h2,.merch h2{font-size:clamp(2rem,3.4vw,3.2rem)}
+.podcast ul{list-style:none;margin:16px 0 24px;padding:0;border-top:2px solid var(--black)}
 .podcast li{border-bottom:2px solid var(--black)}
-.podcast li a{display:flex;gap:24px;align-items:center;padding:20px 0;text-decoration:none}
+.podcast li a{display:flex;gap:16px;align-items:center;min-height:56px;padding:12px 0;text-decoration:none}
 .podcast li a:hover strong{color:var(--deep)}
-.podcast .no{font:400 44px/1 var(--display);color:var(--deep);font-variant-numeric:tabular-nums}
-.podcast li strong{font-size:clamp(18px,2vw,26px);line-height:1.25}
+.podcast .no{font:400 30px/1 var(--display);color:var(--deep);font-variant-numeric:tabular-nums}
+.podcast li strong{font-size:18px;line-height:1.3}
 .podcast .btn.solid{background:var(--black);border-color:var(--black);color:var(--white)}
-.merch{background:var(--paper);color:var(--black)}
-.merch .btn.solid{background:var(--black);border-color:var(--black);color:var(--white)}
-.tees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tee{display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0}
-.tee img{width:100%;aspect-ratio:6/7;object-fit:cover;border-radius:10px;background:var(--shirt);transition:transform .25s}
-@media(hover:hover){.tee:hover img{transform:translateY(-4px)}}
-.tee strong{font:400 clamp(18px,2vw,28px)/1.15 var(--display);text-transform:uppercase}
-.more{background:var(--red);padding:48px var(--pad);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.more .btn{border-color:var(--white);background:var(--white);color:var(--black)}
-.more .btn:hover{background:var(--black);border-color:var(--black);color:var(--white)}
-footer{padding:56px var(--pad) 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.merch{background:var(--red)}
+.merch .head{padding:0 0 24px}
+.merch .btn.solid:hover{background:var(--black);border-color:var(--black);color:var(--white)}
+.tees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tee{display:flex;flex-direction:column;gap:10px;text-decoration:none;min-width:0}
+.tee img{width:100%;aspect-ratio:6/7;object-fit:cover;background:var(--shirt)}
+.tee strong{font:400 clamp(17px,1.5vw,22px)/1.15 var(--display);text-transform:uppercase}
+@media(hover:hover){.tee:hover strong{text-decoration:underline}}
+.more{padding:40px var(--pad) 0;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;border-top:8px solid var(--red)}
+.more h2{font-size:clamp(2rem,3.4vw,3.2rem)}
+footer{padding:40px var(--pad) 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+footer h2{font-size:clamp(2rem,3.4vw,3.2rem)}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(18px,3vw,36px);font-weight:600;overflow-wrap:anywhere}
 .social{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0;padding:0}
 .social a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
@@ -106,33 +109,30 @@ footer{padding:56px var(--pad) 32px;display:flex;flex-wrap:wrap;justify-content:
 .nav-links.open{display:flex}
 html:not(.js) .menu-toggle{display:none}html:not(.js) .nav-links{display:flex;position:static;flex-direction:row;padding:0}
 .nav-links .nav-yt{justify-content:center}
+.duo{grid-template-columns:minmax(0,1fr)}
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card.lead{grid-row:auto}
-.card.lead img{flex:none;aspect-ratio:16/9}
 .wall[data-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-.wall[data-count="3"] .card:not([hidden]):first-child{grid-column:auto}
 }
-/* Narrow screens stack the two sentences, each sized to the same width. */
 @media(max-width:900px){
-.stage{grid-template-columns:minmax(0,1fr);gap:20px}
-.hero-watch{width:100%;min-width:0}
-.hero-watch .live-set{width:100%}
-.pick{display:none}
-h1{flex-direction:column;white-space:normal;font-size:12vw}
-h1 span:first-child{font-size:19vw;font-size:calc((100cqi - 2*var(--pad))/4.9);white-space:nowrap}
-h1 span+span{font-size:14vw;font-size:calc((100cqi - 2*var(--pad))/6.35);white-space:nowrap}
+.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "watch" "asks"}
+h1{font-size:11.2vw;padding:20px var(--pad);white-space:nowrap}
+.hero-watch{padding:20px var(--pad) 0}
+.asks{padding:0}
+.asks a{font-size:clamp(18px,3.4vw,30px)}
 }
+@media(min-width:901px) and (max-width:1100px){.hero-watch{justify-content:center;gap:32px}.live-set,.intro{margin-top:0;margin-bottom:0}.intro{align-items:center}.lede{padding-bottom:0}}
+/* Touch screens have no hover, so titles sit under each thumbnail. */
+@media(hover:none){.wall{gap:16px 4px}.card img{height:auto}.card strong{position:static;display:block;transform:none;padding:8px 10px 0;background:none;font-size:14px}}
 @media(max-width:640px){
-.mascot{height:92px}
-.intro .actions{padding-right:72px}
-.actions .btn{padding:0 16px}
-.reviews,.podcast,.merch{padding:48px var(--pad)}
-.podcast{grid-template-columns:minmax(0,1fr);gap:24px}
-.wall{gap:20px 12px}
-.card strong{font-size:15px}
+h1{font-size:19vw;white-space:normal;line-height:1}
+.mascot{height:96px}
+.lede{padding-bottom:20px}
+.intro{gap:12px}
+.podcast{grid-template-columns:minmax(0,1fr)}
 .tees{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tee:first-child{grid-column:1/-1}
 .actions .btn{flex:1 1 auto}
-.ticker-group span{font-size:20px}
+.ticker-group span{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}*{transition:none!important}}

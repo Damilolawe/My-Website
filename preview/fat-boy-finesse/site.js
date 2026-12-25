@@ -118,10 +118,9 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
    // Keep existing playback if the update check is temporarily unavailable.
   }finally{syncingUploads=false;}
  };
- const playLongFormAt=index=>{
-  if(currentMode!=='latest')return;
-  longFormIndex=((index%longFormVideoIds.length)+longFormVideoIds.length)%longFormVideoIds.length;
-  const id=longFormVideoIds[longFormIndex];
+ const asks=[...document.querySelectorAll('[data-play]')];
+ const markAsk=key=>asks.forEach(a=>a.dataset.play===key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ const playVideoId=id=>{
   updateFallback(id);
   liveFrame.classList.remove('player-failed');
   if(mainReady&&mainPlayer){
@@ -133,6 +132,21 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
   }
   videoFrame.src=directUrl(id);
  };
+ const playLongFormAt=index=>{
+  if(currentMode!=='latest')return;
+  longFormIndex=((index%longFormVideoIds.length)+longFormVideoIds.length)%longFormVideoIds.length;
+  markAsk(longFormIndex===0?'latest':longFormVideoIds[longFormIndex]);
+  playVideoId(longFormVideoIds[longFormIndex]);
+ };
+ /* Each question plays its answer here. Without JavaScript, or during a live stream, the link opens YouTube. */
+ asks.forEach(a=>a.addEventListener('click',event=>{
+  if(currentMode!=='latest'||event.metaKey||event.ctrlKey||event.shiftKey)return;
+  event.preventDefault();
+  const key=a.dataset.play;
+  if(key==='latest')playLongFormAt(0);
+  else{markAsk(key);playVideoId(key);}
+  watchRoom.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ }));
  const playNextLongForm=()=>{
   if(currentMode==='latest')playLongFormAt(longFormIndex+1);
  };
