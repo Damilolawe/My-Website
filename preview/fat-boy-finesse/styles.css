@@ -32,7 +32,7 @@ h1{grid-area:head;font-size:clamp(3rem,6.8vw,8.5rem);line-height:.98;padding:32p
 .asks a{flex:1;display:flex;align-items:center;min-height:56px;padding:8px var(--pad);font:400 clamp(20px,2.1vw,32px)/1.15 var(--display);text-transform:uppercase;text-decoration:none;transition:background-color .15s ease-out,color .15s ease-out}
 .asks a:focus-visible{outline-color:var(--black);outline-offset:-6px}
 .asks a[aria-current="true"]{background:var(--red);color:var(--white)}
-@media(hover:hover){.asks a:hover{background:var(--black);color:var(--white)}}
+@media(hover:hover){.asks a:not([aria-current]):hover{background:var(--black);color:var(--white)}}
 .hero-watch{grid-area:watch;background:var(--black);color:var(--white);padding:24px var(--pad) 0 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-width:0}
 .live-set{width:min(100%,820px);margin:0 auto}
 .live-top{display:flex;align-items:center;gap:8px;padding:0 0 10px;font-family:var(--display);font-size:18px;line-height:1.2}
