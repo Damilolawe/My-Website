@@ -165,7 +165,11 @@ void main(){
     buttons.forEach((x) => x.setAttribute('aria-pressed', x === b));
     report(apply());
   }));
-  more.addEventListener('click', () => { expanded = !expanded; report(apply()); });
+  more.addEventListener('click', () => {
+    expanded = !expanded;
+    report(apply());
+    if (!expanded) more.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
   apply();
 
   const menu = $('.menu');

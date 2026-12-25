@@ -176,3 +176,31 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .tees { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); padding-bottom: var(--space-sm); }
   .tee { scroll-snap-align: start; }
 }
+
+/* a playing card takes the full row on a phone, at least 200px tall for the YouTube player */
+@media (max-width: 40rem) {
+  .bento .is-playing, .pair .is-playing, .shelf li:has(.is-playing) { grid-column: 1 / -1; }
+  .vid__media.is-playing { aspect-ratio: auto; height: max(200px, 52vw); }
+}
+
+/* enlarged text: the header wraps and button labels break instead of running off the screen */
+.slab__row, .slab ul { flex-wrap: wrap; }
+.slab nav { max-width: 100%; }
+.wordmark { min-width: 0; max-width: 100%; white-space: normal; }
+.btn { min-width: 0; max-width: 100%; padding-block: var(--space-2xs); white-space: normal; text-align: center; }
+.ep__n { font-size: min(4rem, 14vw); }
+.eps li { grid-template-columns: auto minmax(0, 1fr); }
+.eps h3, .eps li > div { min-width: 0; overflow-wrap: anywhere; }
+
+/* one header row at normal text size from 320 up; it still wraps when text is enlarged */
+@media (max-width: 48rem) {
+  .wordmark span, .btn--bar .wide { display: none; }
+  .slab__row { gap: var(--space-sm); }
+  .slab ul { gap: var(--space-md); }
+}
+@media (max-width: 23rem) {
+  .slab__row { gap: var(--space-xs); }
+  .slab ul { gap: var(--space-sm); }
+  .slab nav a { font-size: 0.9375rem; }
+  .btn--bar { padding-inline: var(--space-sm); font-size: 0.9375rem; }
+}

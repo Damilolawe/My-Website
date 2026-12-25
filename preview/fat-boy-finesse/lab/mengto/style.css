@@ -44,7 +44,7 @@ main:focus{outline:0}
 /* Story: without JS or WebGL this is a plain, complete document */
 .stage{display:none}
 .big{font-size:clamp(2.5rem,13vw,12rem);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.03em;overflow-wrap:normal}
-html:not(.gl) .gate .big{font-size:min(10.5vw,5rem)}
+html:not(.gl) .gate .big{font-size:min(9vw,5rem)}
 .beat{padding:5.5rem var(--pad) 3rem}
 .beat .copy{max-width:34rem;margin-top:1.5rem;display:flex;flex-direction:column;align-items:flex-start}
 .poster{width:min(100%,34rem);height:auto;margin:0 auto}
@@ -212,3 +212,16 @@ footer{padding:3rem var(--pad) 2rem}
 .arrows svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2}
 @media(hover:hover) and (pointer:fine){.reel:not(.pinned) .arrows:not([hidden]){display:flex}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}a:hover>.thumb img{transform:none}}
+
+/* Large text (em queries follow the reader's font size): nothing stays pinned, headings stack */
+@media(max-width:860px){html{scroll-padding-bottom:4.75rem}}
+@media(max-width:19em){
+  html{scroll-padding:0}
+  body{padding-bottom:0}
+  .top{position:absolute}
+  .dock{position:static}
+  .hero.beat{padding-top:7.5rem}
+  .big{font-size:13vw}
+  .podcast{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "cover" "eps" "act";row-gap:1.5rem}
+  .podcast .title{font-size:11vw}
+}

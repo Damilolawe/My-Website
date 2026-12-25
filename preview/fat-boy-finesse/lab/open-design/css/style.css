@@ -34,7 +34,6 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 :focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
 .strip :focus-visible, .tees :focus-visible, .colophon :focus-visible, .lane-niche :focus-visible, .player :focus-visible { outline-color: var(--paper); }
 .pod :focus-visible, .lane-clones :focus-visible { outline-color: var(--ink); }
-[id] { scroll-margin-top: var(--nav-h); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: .5rem; top: -20rem; z-index: 30; background: var(--ink); color: var(--paper); padding: .75rem 1rem; }
 .skip:focus { top: .5rem; }
@@ -69,11 +68,12 @@ svg.out { fill: none; stroke: currentColor; stroke-width: 2.5; display: inline-b
   .nav nav a { flex: 1 1 auto; border-left: 0; border-right: 1px solid var(--ink); padding-inline: .5rem; min-height: 3rem; font-size: .875rem; letter-spacing: .02em; }
   .nav nav a:last-child { border-right: 0; }
 }
-@media (min-width: 56em) and (min-height: 44em) { .nav { position: sticky; top: 0; z-index: 10; } }
+@media (min-width: 56em) and (min-height: 44em) { html { scroll-padding-top: var(--nav-h); } .nav { position: sticky; top: 0; z-index: 10; } }
 
 /* buttons */
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; max-width: 100%; padding: .75rem 1.25rem; border: var(--rule); background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: .9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; text-align: center; }
+.btn[hidden] { display: none; }
 .btn-red { background: var(--red); border-color: var(--red); color: var(--paper); }
 .btn-ink { background: var(--ink); color: var(--paper); }
 .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -85,7 +85,7 @@ svg.out { fill: none; stroke: currentColor; stroke-width: 2.5; display: inline-b
 .mist { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; margin-bottom: 1.25rem; }
 .who span { background: var(--paper); padding: 0 .3rem; }
-h1 span { display: block; white-space: nowrap; }
+h1 span { display: block; }
 h1 .sm { display: none; }
 h1 span { width: max-content; max-width: 100%; -webkit-text-stroke: .09em var(--paper); paint-order: stroke fill; }
 h1 .l1 { font-size: min(10.6vw, 18vh, 15rem); }
@@ -93,8 +93,8 @@ h1 .l2 { font-size: min(7.9vw, 13.4vh, 11rem); color: var(--red); margin-top: .0
 .panda { position: absolute; right: var(--pad); bottom: 0; width: clamp(4.5rem, 8vw, 6.4375rem); pointer-events: none; }
 @media (max-width: 47.99em) {
   h1 .sm { display: inline; }
-  h1 .l1 { font-size: 11.4vw; }
-  h1 .l2 { font-size: 13.6vw; }
+  h1 .l1 { font-size: 11vw; }
+  h1 .l2 { font-size: 10.6vw; }
   .panda { top: .2rem; bottom: auto; right: .5rem; width: 1.9rem; }
   .masthead { padding-block: .75rem 1rem; }
   .who { margin-bottom: .75rem; }
@@ -115,7 +115,7 @@ a:hover .play { background: var(--paper); color: var(--red); }
 @media (max-width: 55.99em) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .latest { border-left: 0; order: -1; } .latest-bar { order: 1; } }
 
 /* section titles */
-.section-title { font-size: clamp(min(2.25rem, 11vw), 7.6vw, 8rem); }
+.section-title { font-size: clamp(min(1.75rem, 8vw), 7.6vw, 8rem); }
 
 /* lanes: sticky stack */
 .lanes > .section-title { padding: clamp(3rem, 7vw, 6rem) var(--pad) 2rem; }
@@ -124,7 +124,7 @@ a:hover .play { background: var(--paper); color: var(--red); }
 .lane-clones { background: var(--red); color: var(--paper); }
 .lane-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; min-height: var(--head-h); padding: .75rem var(--pad); border-bottom: 1px solid currentColor; }
 @media (max-width: 40em) { .lane-mark { display: none; } }
-.lane-head h3 { font-size: clamp(min(2rem, 10vw), 4.5vw, 4rem); margin-right: auto; }
+.lane-head h3 { font-size: clamp(min(1.5rem, 7vw), 4.5vw, 4rem); margin-right: auto; }
 .lane-body { flex: 1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--pad); padding: var(--pad); align-items: center; }
 .lane-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 .lane-copy > p:first-child { font-size: clamp(1.4rem, 2.4vw, 2.25rem); font-weight: 700; line-height: 1.18; max-width: 20ch; }
@@ -142,7 +142,7 @@ a:hover .play { background: var(--paper); color: var(--red); }
 
 /* review log */
 .log { position: relative; z-index: 6; background: var(--paper); border-top: 4px solid var(--ink); }
-.log-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: clamp(3rem, 7vw, 6rem) var(--pad) 1.5rem; }
+.log-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: clamp(3rem, 7vw, 6rem) var(--pad) 1.5rem; }
 .numeral { display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; font: clamp(5rem, 20vw, 18rem)/.72 var(--display); color: var(--red); letter-spacing: -.07em; }
 .numeral small { color: var(--ink); }
 @media (max-width: 40em) { .numeral { display: none; } }
@@ -189,7 +189,7 @@ a:hover .play { background: var(--paper); color: var(--red); }
 /* podcast */
 .pod { background: var(--red); color: var(--paper); padding: clamp(3rem, 7vw, 6rem) var(--pad); }
 .pod-top { display: flex; flex-wrap: wrap; gap: 2rem 3.5rem; align-items: flex-end; margin-bottom: 3rem; }
-.pod-top > div { flex: 1 1 18rem; min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; }
+.pod-top > div { flex: 1 1 18rem; max-width: 100%; display: flex; flex-direction: column; gap: 1.25rem; }
 .cover { width: 20rem; border: 2px solid var(--paper); }
 .pod .btn { border-color: var(--paper); }
 .pod .btn:not(.btn-ink) { background: var(--paper); }
@@ -317,3 +317,6 @@ a:hover .play { background: var(--paper); color: var(--red); }
 .masthead.nogl h1 span, .masthead.nogl .who span { background: var(--paper); }
 .proof li { min-width: 0; max-width: 100%; }
 .proof a { max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
+.pod h2 { overflow-wrap: break-word; min-width: auto; }
+@media (max-width: 47.99em) { .who { padding-right: 2rem; } }
+@media (max-width: 40em) { .colophon li a { font-size: min(1.5rem, 6.25vw); } }

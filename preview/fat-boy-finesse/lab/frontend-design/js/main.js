@@ -101,6 +101,7 @@
   frame.addEventListener('click', function (e) {
     if (!e.target.closest('a') || !plain(e)) return;
     e.preventDefault();
+    stopAll();
     var f = player(current);
     frame.replaceChildren(f);
     f.focus();
@@ -191,8 +192,19 @@
   function stopAll() {
     all('.row-player').forEach(function (p) { p.remove(); });
     var f = stage.querySelector('iframe');
-    if (f) f.remove();
+    if (f) {
+      f.remove();
+      feature(chosen);
+    }
   }
+  /* One video at a time: the hero goes back to its still. */
+  function restHero() {
+    if (frame.querySelector('iframe')) frame.replaceChildren(poster(current.dataset.id, current.dataset.title));
+  }
+  // The preview is hidden on a narrow screen, so it must not keep playing there.
+  narrowScreen.addEventListener('change', function (e) {
+    if (e.matches && stage.querySelector('iframe')) stopAll();
+  });
   function feature(row) {
     // Pointing at a row never interrupts a video that is playing.
     if (stage.querySelector('iframe')) return;
@@ -209,6 +221,7 @@
   }
   function playRow(row) {
     stopAll();
+    restHero();
     var f = player({ dataset: { id: row.dataset.id, title: row.textContent.trim() } });
     if (narrowScreen.matches) {
       f.className = 'row-player';

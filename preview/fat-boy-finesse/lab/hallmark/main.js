@@ -1,7 +1,16 @@
 // Videos play in place. Without script every one is an ordinary link to YouTube.
 (() => {
+  let current; // the one player on the page, with the nodes it replaced
+  const stop = () => {
+    if (!current) return;
+    current.media.replaceChildren(...current.nodes);
+    current.media.classList.remove('is-playing');
+    current.card.classList.remove('is-playing');
+    current = null;
+  };
   const play = (link) => {
-    const media = link.closest('.vid').querySelector('.vid__media');
+    const card = link.closest('.vid');
+    const media = card.querySelector('.vid__media');
     let frame = media.querySelector('iframe');
     if (!frame) {
       frame = document.createElement('iframe');
@@ -9,8 +18,12 @@
       frame.title = link.dataset.title;
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      stop();
+      current = { card, media, nodes: [...media.childNodes] };
       media.replaceChildren(frame);
       media.classList.add('is-playing');
+      card.classList.add('is-playing');
+      frame.scrollIntoView({ block: 'nearest' });
     }
     frame.focus();
   };

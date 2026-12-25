@@ -59,7 +59,6 @@
     window.scrollTo({ top: reelPosition(i), behavior: instant ? 'instant' : 'smooth' });
   }
   function markChapter(i) {
-    selected = i;
     links.forEach(function (t, n) {
       if (n === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
     });
@@ -67,7 +66,7 @@
   links.forEach(function (t, i) {
     t.addEventListener('click', function (e) {
       e.preventDefault();
-      if (mode === 'reel') goTo(i); else select(i);
+      if (mode === 'reel') { selected = i; goTo(i); } else select(i);
     });
     t.addEventListener('keydown', function (e) {
       if (mode !== 'tabs') return;
@@ -99,7 +98,7 @@
       function size() { watch.style.setProperty('--vw', root.clientWidth + 'px'); }
       size();
       watch.classList.add('is-reel');
-      markChapter(0);
+      markChapter(selected);
       reel = gsap.to(track, {
         x: function () { return -(panels.length - 1) * root.clientWidth; },
         ease: 'none',
@@ -108,7 +107,13 @@
           end: function () { return '+=' + (panels.length - 1) * window.innerHeight; },
           snap: { snapTo: 1 / (panels.length - 1), directional: false, inertia: false, duration: { min: 0.2, max: 0.5 }, delay: 0.15, ease: 'power1.inOut' },
           onRefreshInit: size,
-          onUpdate: function (s) { markChapter(Math.round(s.progress * (panels.length - 1))); }
+          onUpdate: function (s) {
+            var i = Math.round(s.progress * (panels.length - 1));
+            // ignore updates fired while the layout is switching at the breakpoint
+            if (window.innerWidth !== lastWidth) return;
+            selected = i;
+            markChapter(i);
+          }
         }
       });
       return function () {
@@ -131,8 +136,6 @@
           });
         });
       }
-      // Band scrubbed by scroll, so nothing moves on its own
-      gsap.to('.band-track', { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
       // Short staggered entrances; content is visible without them
       $$('.episodes, .tee-grid, .socials').forEach(function (list) {
         gsap.from(list, { y: 32, duration: 0.45, ease: 'power2.out', scrollTrigger: { trigger: list, start: 'top 90%', once: true } });
