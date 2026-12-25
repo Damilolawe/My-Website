@@ -107,7 +107,8 @@ footer h2{font-size:clamp(2rem,3.4vw,3.2rem)}
 .menu-toggle span{display:block;height:2px;background:var(--white)}
 .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px var(--pad) 24px;background:var(--black)}
 .nav-links.open{display:flex}
-html:not(.js) .menu-toggle{display:none}html:not(.js) .nav-links{display:flex;position:static;flex-direction:row;padding:0}
+html:not(.js) .menu-toggle{display:none}html:not(.js) .nav-links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;padding:0}
+html:not(.js) .site-header{position:static;height:auto;flex-wrap:wrap}
 .nav-links .nav-yt{justify-content:center}
 .duo{grid-template-columns:minmax(0,1fr)}
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
