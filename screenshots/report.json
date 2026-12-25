@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T01:39:52.371Z",
+  "generatedAt": "2026-12-25T05:20:21.282Z",
   "mode": "mobile",
   "baseUrl": "https://preview.aweconcepts.com",
   "testedSites": 34,
-  "issues": 19,
+  "issues": 23,
   "findings": [
     {
       "site": "fat-boy-finesse",
@@ -68,6 +68,30 @@
       "viewport": "iphone-13",
       "type": "visual",
       "message": "clipped text: p Watch KevOnStage's reactions, sketches and the comedy t"
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "pixel-7",
+      "type": "visual",
+      "message": "clipped text: button Designer and niche"
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "pixel-7",
+      "type": "visual",
+      "message": "clipped text: button Best of 2026"
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "pixel-7",
+      "type": "visual",
+      "message": "clipped text: button Fall"
+    },
+    {
+      "site": "fat-boy-finesse",
+      "viewport": "pixel-7",
+      "type": "visual",
+      "message": "clipped text: button Wear tests"
     },
     {
       "site": "kevonstage",
