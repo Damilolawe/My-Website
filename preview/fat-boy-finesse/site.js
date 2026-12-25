@@ -68,7 +68,7 @@ if(ticker&&tickerTrack){
    A scheduled GitHub Action syncs this ID against YouTube's official RSS feed.
    YouTube IFrame API separately detects embeddable livestreams.
 */
-const longFormVideoIds=["ojVd5Bnu0kg","uK2Ymi5u7Bw","hFSjuvhWO3I","24bz7btabUA","eOxlgctAmx4","Kgq875spPDc","JZDmA0w6nvA","UBbtyJ0vch0","fLd6aGAc7ZI","awSPhJQPWxM","qV0OFwGX4aY","_UkgZykod2o","I97RDnOmewQ","OAoxEMV98LE","-6pNvBstsT8"];
+const longFormVideoIds=["M8QzW9C9zBY","ojVd5Bnu0kg","uK2Ymi5u7Bw","hFSjuvhWO3I","24bz7btabUA","eOxlgctAmx4","Kgq875spPDc","JZDmA0w6nvA","UBbtyJ0vch0","fLd6aGAc7ZI","awSPhJQPWxM","qV0OFwGX4aY","_UkgZykod2o","I97RDnOmewQ","OAoxEMV98LE"];
 const latestVideoId=longFormVideoIds[0];
 const watchRoom=document.getElementById('live-set');
 const videoFrame=document.getElementById('live-player');
