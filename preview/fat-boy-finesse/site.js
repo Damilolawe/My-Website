@@ -6,6 +6,7 @@ if(menu&&nav){
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
  window.addEventListener('resize',()=>{if(window.innerWidth>1100)set(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){set(false);menu.focus();}});
+ document.querySelector('.site-header').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))set(false);});
 }
 /* One entrance per block as it arrives. Content is never hidden without JavaScript. */
 const reveal=document.querySelectorAll('[data-reveal]');
@@ -78,6 +79,8 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
  const directUrl=videoId=>'https://www.youtube.com/embed/'+videoId+'?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';
  let currentMode='latest';
  let longFormIndex=0,consecutiveErrors=0;
+ // Set while a visitor's own choice is playing, so uploads and livestreams do not replace it.
+ let userPicked=false;
  let mainPlayer=null,mainReady=false,probePlayer=null,probeTimeout=null,checkSequence=0,lastCheck=0;
  const markFallback=()=>{
   liveFrame.classList.add('player-failed');
@@ -107,9 +110,10 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
    const playingId=longFormVideoIds[longFormIndex];
    longFormVideoIds.splice(0,longFormVideoIds.length,...found);
    if(found[0]!==oldLatest){
-    updateFallback(found[0]);
+    if(!userPicked)updateFallback(found[0]);
     // A new upload replaces normal playback immediately, not a verified live stream.
-    if(currentMode==='latest')playLongFormAt(0);
+    if(userPicked)longFormIndex=Math.max(0,longFormVideoIds.indexOf(playingId));
+    else if(currentMode==='latest')playLongFormAt(0);
    }else{
     const updatedIndex=longFormVideoIds.indexOf(playingId);
     if(updatedIndex>=0)longFormIndex=updatedIndex;
@@ -119,7 +123,12 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
   }finally{syncingUploads=false;}
  };
  const asks=[...document.querySelectorAll('[data-play]')];
- const markAsk=key=>asks.forEach(a=>a.dataset.play===key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ const nowPlaying=document.getElementById('now-playing');
+ const markAsk=key=>{
+  asks.forEach(a=>a.dataset.play===key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const source=asks.find(a=>a.dataset.play===key)||document.querySelector('.card[href$="'+key+'"] strong');
+  if(nowPlaying)nowPlaying.textContent=source?source.textContent:'';
+ };
  const playVideoId=id=>{
   updateFallback(id);
   liveFrame.classList.remove('player-failed');
@@ -138,23 +147,43 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
   markAsk(longFormIndex===0?'latest':longFormVideoIds[longFormIndex]);
   playVideoId(longFormVideoIds[longFormIndex]);
  };
+ const scrollBehavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ // A visitor's own tap also turns the sound on.
+ const pick=key=>{
+  if(key==='latest'){userPicked=false;playLongFormAt(0);}
+  else{
+   userPicked=true;markAsk(key);playVideoId(key);
+   const index=longFormVideoIds.indexOf(key);if(index>=0)longFormIndex=index;
+  }
+  if(mainReady&&mainPlayer){try{mainPlayer.unMute();}catch(error){}}
+ };
  /* Each question plays its answer here. Without JavaScript, or during a live stream, the link opens YouTube. */
  asks.forEach(a=>a.addEventListener('click',event=>{
   if(currentMode!=='latest'||event.metaKey||event.ctrlKey||event.shiftKey)return;
   event.preventDefault();
-  const key=a.dataset.play;
-  if(key==='latest')playLongFormAt(0);
-  else{markAsk(key);playVideoId(key);}
-  watchRoom.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  pick(a.dataset.play);
+  watchRoom.scrollIntoView({block:'nearest',behavior:scrollBehavior()});
  }));
+ document.getElementById('wall')?.addEventListener('click',event=>{
+  const card=event.target.closest('.card');
+  if(!card||currentMode!=='latest'||event.metaKey||event.ctrlKey||event.shiftKey)return;
+  event.preventDefault();
+  pick(new URL(card.href).searchParams.get('v'));
+  watchRoom.scrollIntoView({block:'center',behavior:scrollBehavior()});
+  document.getElementById('live-player')?.focus({preventScroll:true});
+ });
  const playNextLongForm=()=>{
+  userPicked=false;
   if(currentMode==='latest')playLongFormAt(longFormIndex+1);
  };
  const setMode=(mode,liveId)=>{
-  if(currentMode===mode)return;
+  if(currentMode===mode||(mode==='live'&&userPicked))return;
   currentMode=mode;
   const isLive=mode==='live';
   watchRoom.classList.toggle('is-live',isLive);
+  const onAir=document.getElementById('onair');
+  if(onAir)onAir.textContent=isLive?'ON AIR':'';
+  if(isLive&&nowPlaying)nowPlaying.textContent='';
   liveFrame.classList.remove('player-failed');
   if(!isLive){consecutiveErrors=0;playLongFormAt(0);return;}
   const targetId=liveId;
@@ -272,7 +301,8 @@ if(watchRoom&&videoFrame&&liveFrame&&probeHost){
     });
    }catch(error){markFallback();}
   }
-  checkLive();
+  const later=()=>setTimeout(checkLive,8000);
+  if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
  };
  window.onYouTubeIframeAPIReady=init;
  if(window.YT&&typeof window.YT.Player==='function')init();
