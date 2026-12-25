@@ -60,16 +60,18 @@ h1{grid-area:head;font-size:clamp(3rem,6.8vw,8.5rem);line-height:.98;padding:32p
 .chips button:hover{border-color:var(--white)}
 .chips button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
 /* Edge-to-edge thumbnail wall: the thumbnails carry their own loud titles. */
-.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;grid-auto-flow:dense}
-.card{position:relative;display:block;text-decoration:none;min-width:0;overflow:hidden}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px;grid-auto-flow:dense;padding-bottom:24px}
+.card{display:flex;flex-direction:column;text-decoration:none;min-width:0}
 .card[hidden]{display:none}
-.card img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .card:focus-visible{outline-offset:-4px}
 .card .tag{display:none}
-.card strong{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:var(--black);font-size:15px;line-height:1.3;font-weight:600;transform:translateY(101%);transition:transform .18s ease-out}
-.card:focus-visible strong{transform:none}
-@media(hover:hover){.card:hover strong{transform:none}}
+.card strong{padding:8px 12px 0;font-size:15px;line-height:1.3;font-weight:600;text-wrap:pretty}
+@media(hover:hover){.card:hover strong{text-decoration:underline;text-underline-offset:4px}}
 .card.lead{grid-column:span 2;grid-row:span 2}
+/* The lead fills both rows, so no blank strip opens beneath it. */
+.card.lead img{flex:1 1 0;min-height:0;aspect-ratio:auto;object-position:75% 50%}
+.card.lead strong{font-size:20px}
 .wall[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wall[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -113,6 +115,7 @@ html:not(.js) .site-header{position:static;height:auto;flex-wrap:wrap}
 .duo{grid-template-columns:minmax(0,1fr)}
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card.lead{grid-row:auto}
+.card.lead img{flex:none;aspect-ratio:16/9}
 .wall[data-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:900px){
@@ -123,12 +126,11 @@ h1{font-size:11.2vw;padding:20px var(--pad);white-space:nowrap}
 .asks a{font-size:clamp(18px,3.4vw,30px)}
 }
 @media(min-width:901px) and (max-width:1100px){.hero-watch{justify-content:center;gap:32px}.live-set,.intro{margin-top:0;margin-bottom:0}.intro{align-items:center}.lede{padding-bottom:0}}
-/* Touch screens have no hover, so titles sit under each thumbnail. */
-@media(hover:none){.wall{gap:16px 4px}.card img{height:auto}.card strong{position:static;display:block;transform:none;padding:8px 10px 0;background:none;font-size:14px}}
 @media(max-width:640px){
 h1{font-size:19vw;white-space:normal;line-height:1}
 .mascot{height:96px}
 .lede{padding-bottom:20px}
+.card strong,.card.lead strong{padding:8px 8px 0;font-size:14px}
 .intro{gap:12px}
 .podcast{grid-template-columns:minmax(0,1fr)}
 .tees{grid-template-columns:repeat(2,minmax(0,1fr))}
