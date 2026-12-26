@@ -243,6 +243,8 @@ await writeFile(casaLaloPage, applyAweDesignCredit(await readFile(casaLaloPage, 
 
 // Fat Boy Finesse design comparison. Copied last so no shared enhancement or credit is injected into these designs.
 await cp("preview/fat-boy-finesse/lab", `${output}/fat-boy-finesse/lab`, { recursive: true });
+// Fat Boy Finesse Runway: a separate multi-page concept with its own address and its own "Designed by Awe Concepts" footer.
+await cp("preview/fat-boy-finesse-runway", `${output}/fat-boy-finesse-runway`, { recursive: true });
 
 console.log("Built branded public previews. Only explicitly allowlisted public concepts are included.");
 
