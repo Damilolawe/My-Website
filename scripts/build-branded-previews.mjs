@@ -183,7 +183,7 @@ await writeFile(`${output}/preview-manifest.json`, JSON.stringify({
   generatedAt: new Date().toISOString(),
   previewBase: "https://preview.aweconcepts.com",
   productionHostExcluded: true,
-  inventoryCount: manifestSlugs.length + recoveredSlugs.size,
+  inventoryCount: manifestSlugs.length + recoveredSlugs.size + 1,
   sites: [
     ...[...recoveredSlugs].map(slug => ({
       slug, url: "https://preview.aweconcepts.com/" + slug + "/",
@@ -200,7 +200,15 @@ await writeFile(`${output}/preview-manifest.json`, JSON.stringify({
       researchStatus: "individual-verification-required",
       addressStatus: "verified-full-address",
       readiness: "see qa/awe-concepts-master-progress.json"
-    })))
+    }))),
+    {
+      slug: "fat-boy-finesse-runway", url: "https://preview.aweconcepts.com/fat-boy-finesse-runway/",
+      sourceClass: "owner-requested-concept",
+      pages: (await readdir("preview/fat-boy-finesse-runway")).filter(f => f.endsWith(".html")).sort(),
+      researchStatus: "source-defined",
+      addressStatus: "source-defined",
+      readiness: "browser-checked"
+    }
   ]
 }, null, 2) + "\n");
 
