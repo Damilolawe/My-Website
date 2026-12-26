@@ -113,12 +113,14 @@ function frame(now) {
   }
   if (Math.abs(s) > V * 4) { const shift = Math.trunc(s / V) * V; s -= shift; T -= shift; }
   place();
-  const a = mod(Math.round(s), N); if (a !== active) caption(a, T >= s ? 1 : -1);
+  const a = mod(Math.round(drag ? s : T), N); if (a !== active) caption(a, T >= s ? 1 : -1);
   if (moving) wake();
 }
 
 /* caption rolls through a mask */
 function roll(mask, text, dir) {
+  /* never more than one name leaving at a time */
+  while (mask.children.length > 1) mask.firstElementChild.remove();
   const old = [...mask.children], next = document.createElement("span"); next.textContent = text; mask.append(next);
   if (still.matches || active < 0) { old.forEach(o => o.remove()); return; }
   const opt = { duration: 560, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" };

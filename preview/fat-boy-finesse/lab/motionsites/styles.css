@@ -1,5 +1,5 @@
 html,body{background:#f5f4f1}
-:root{--wall:#f5f4f1;--table:#eae7e1;--ink:#161514;--red:#a5121d;--mute:#66625d;--rule:#d8d4cd;--g:clamp(22px,4.4vw,72px);--ease:cubic-bezier(.22,.8,.24,1);--serif:"Bodoni Moda","Bodoni 72",Didot,serif;--H:min(46svh,31vw,540px);--line:73%}
+:root{--wall:#f5f4f1;--table:#eae7e1;--ink:#161514;--red:#a5121d;--mute:#66625d;--rule:#d8d4cd;--g:clamp(22px,4.4vw,72px);--ease:cubic-bezier(.22,.8,.24,1);--serif:"Bodoni Moda","Bodoni 72",Didot,serif;--H:min(47svh,43vw,600px);--line:73%}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding:71px 0 12px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{color:var(--ink);font:400 16px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
