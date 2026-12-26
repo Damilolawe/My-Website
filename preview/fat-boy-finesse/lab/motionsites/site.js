@@ -1,18 +1,18 @@
 (() => {
 "use strict";
 const DATA = [
-["Kgq875spPDc","plum","Forbidden Plum","Is it worth $600?","Is Fragrance Du Bois Forbidden Plum worth the massive hype?","tested","#3d1233","#f4cda6",1,1.05,"deco"],
-["ojVd5Bnu0kg","iyrah","Iyrah L’Artisan","What happened after three days?","I wore Iyrah L’Artisan for 3 days. Here’s what happened.","tested","#dccb45","#1f1b08",0.8,1.2,"line"],
-["qV0OFwGX4aY","deuce","Spades Deuce","Best one yet?","I tested Game of Spades Deuce so you don’t have to.","tested","#15120f","#dcae45",0.93,1,"spade"],
-["JZDmA0w6nvA","nbdy","NBDY Extraits","Any good for $45?","Did I just find a hidden gem? The NBDY unboxing.","tested","#ec5a8d","#260713",0.72,1.3,"dot"],
-["M8QzW9C9zBY","best4","Best of 2026, 4","Which pickups made part four?","My favorite fragrance pickups of 2026, part 4.","best","#c8101c","#ffffff",0.97,0.85,"rule"],
-["FatRLDgXjCc","peace","Peace For All","Why didn’t he buy it?","Why I didn’t buy the Bond No 9 Scent of Peace For All.","tested","#2e2a86","#ebe8ff",0.86,1.1,"star"],
-["HDSEbV_UNdI","dupes","No More Dupes?","Did he stop reviewing them?","They said I don’t review dupes anymore. Is this true?","clones","#4a5030","#f3edd2",0.78,1,"line"],
-["DJb4xBSUryc","ameer","Asrar Ameer","The one to buy for fall?","Don’t buy a new fall fragrance until you see this: Maison Asrar Ameer.","tested","#cf6a2c","#200d04",1,1.15,"arch"],
-["uK2Ymi5u7Bw","best3","Best of 2026, 3","What’s his favorite?","My favorite fragrance of 2026, part 3.","best","#fbfaf7","#c8101c",0.97,0.85,"rule"],
-["UBbtyJ0vch0","clones","Best Clones","Which ones hold up?","We tested the best clone fragrances so you don’t have to.","clones","#9fd0b8","#0c2b1c",0.83,1.2,"dot"],
-["I97RDnOmewQ","ume","Rifaaqat Ume","What’s the truth about it?","I tested Paris Corner Rifaaqat Ume. Here is the truth.","tested","#efcfa4","#4d1030",0.9,1,"arch"],
-["OAoxEMV98LE","designer","Best Designers","Which made the 2026 list?","My favorite designer fragrances of 2026, the ultimate list.","best","#10233f","#efcd83",1,1.05,"deco"]
+["Kgq875spPDc","plum","Forbidden Plum","Is it worth $600?","Is Fragrance Du Bois Forbidden Plum worth the massive hype?","tested","#3b1a31","#ecd0b4",1,1,"deco"],
+["ojVd5Bnu0kg","iyrah","Iyrah L’Artisan","What happened after three days?","I wore Iyrah L’Artisan for 3 days. Here’s what happened.","tested","#d3c88a","#2a2612",0.93,1.05,"loz"],
+["qV0OFwGX4aY","deuce","Spades Deuce","Best one yet?","I tested Game of Spades Deuce so you don’t have to.","tested","#1b1917","#d5b678",0.97,1,"spade"],
+["JZDmA0w6nvA","nbdy","NBDY Extraits","Any good for $45?","Did I just find a hidden gem? The NBDY unboxing.","tested","#ddb0b3","#3a141c",0.9,1.08,"ring"],
+["M8QzW9C9zBY","best4","Best of 2026, 4","Which pickups made part four?","My favorite fragrance pickups of 2026, part 4.","best","#8c0f19","#fbeeea",1,0.92,"star"],
+["FatRLDgXjCc","peace","Peace For All","Why didn’t he buy it?","Why I didn’t buy the Bond No 9 Scent of Peace For All.","tested","#2c2e55","#e3e2f3",0.95,1,"star"],
+["HDSEbV_UNdI","dupes","No More Dupes?","Did he stop reviewing them?","They said I don’t review dupes anymore. Is this true?","clones","#4d503c","#ebe7d3",0.92,1,"loz"],
+["DJb4xBSUryc","ameer","Asrar Ameer","The one to buy for fall?","Don’t buy a new fall fragrance until you see this: Maison Asrar Ameer.","tested","#a55f3a","#fff6ee",0.99,1.04,"arch"],
+["uK2Ymi5u7Bw","best3","Best of 2026, 3","What’s his favorite?","My favorite fragrance of 2026, part 3.","best","#fbfaf7","#8c0f19",1,0.92,"star"],
+["UBbtyJ0vch0","clones","Best Clones","Which ones hold up?","We tested the best clone fragrances so you don’t have to.","clones","#b3c5b8","#1d3327",0.93,1.05,"ring"],
+["I97RDnOmewQ","ume","Rifaaqat Ume","What’s the truth about it?","I tested Paris Corner Rifaaqat Ume. Here is the truth.","tested","#dfcdb0","#4b1a2f",0.96,1,"arch"],
+["OAoxEMV98LE","designer","Best Designers","Which made the 2026 list?","My favorite designer fragrances of 2026, the ultimate list.","best","#1a2740","#e6d2a6",1,1,"deco"]
 ].map(([yt, id, name, ask, line, group, c, k, hs, ws, pat]) => ({ yt, id, name, ask, line, group, c, k, hs, ws, pat }));
 const N = DATA.length, COPIES = 3, V = N * COPIES;
 const $ = s => document.querySelector(s);
@@ -21,45 +21,40 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const mod = (a, n) => ((a % n) + n) % n;
 const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
-/* printed patterns, drawn per box */
+/* one small foil emblem per box */
 const PAT = {
-  deco: [28, '<path d="M0 28a14 14 0 0 1 28 0M5 28a9 9 0 0 1 18 0M10 28a4 4 0 0 1 8 0M-14 14a14 14 0 0 1 28 0M14 14a14 14 0 0 1 28 0"/>'],
-  line: [8, '<path d="M4 0v8"/>'],
-  spade: [26, '<path fill="K" stroke="none" d="M13 4c2 4 8 6 8 11 0 4-5 5-7 2l2 5h-6l2-5c-2 3-7 2-7-2 0-5 6-7 8-11z"/>'],
-  dot: [14, '<circle cx="7" cy="7" r="2.6" fill="K" stroke="none"/>'],
-  rule: [10, '<path d="M0 5h10"/>'],
-  star: [24, '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>'],
-  arch: [22, '<path d="M3 22V11a8 8 0 0 1 16 0v11M7 22V11a4 4 0 0 1 8 0v11"/>']
+  deco: '<path d="M3 20a9 9 0 0 1 18 0M6.5 20a5.5 5.5 0 0 1 11 0M10 20a2 2 0 0 1 4 0M12 7V4"/>',
+  spade: '<path fill="K" stroke="none" d="M12 3c2 4 7.5 6 7.5 10.5 0 3.7-4.5 4.7-6.5 1.800l1.800 5.200H9.200L11 15.300c-2 2.900-6.5 1.900-6.5-1.800C4.5 9 10 7 12 3z"/>',
+  star: '<path d="M12 3v18M3 12h18M6.200 6.200l11.600 11.600M17.800 6.200 6.200 17.800"/>',
+  arch: '<path d="M5 21V11a7 7 0 0 1 14 0v10M9 21V11a3 3 0 0 1 6 0v10"/>',
+  ring: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',
+  loz: '<path d="M12 3l7 9-7 9-7-9zM12 8l3 4-3 4-3-4z"/>'
 };
-const pattern = b => {
-  const [s, d] = PAT[b.pat];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" fill="none" stroke="K" stroke-width="1.4">${d}</svg>`;
-  return [`url("data:image/svg+xml,${encodeURIComponent(svg.replaceAll("K", b.k))}")`, s];
-};
+const pattern = b => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="K" stroke-width="1">${PAT[b.pat]}</svg>`.replaceAll("K", b.k))}")`;
 
 /* build the boxes: spine, cover, top, left side, contact shadow */
 const boxes = [];
 for (let v = 0; v < V; v++) {
-  const b = DATA[v % N], el = document.createElement("div"), [p, ps] = pattern(b);
+  const b = DATA[v % N], el = document.createElement("div"), p = pattern(b);
   el.className = "bx";
-  for (const [key, val] of [["--c", b.c], ["--k", b.k], ["--p", p], ["--ps", ps + "px"]]) el.style.setProperty(key, val);
-  el.innerHTML = `<div class="sd"></div><div class="f lf"></div><div class="f tp"></div><div class="f sp"><i class="pat"></i><b>${b.name}</b></div><div class="f cv"><img src="./assets/c-${b.yt}.webp" alt="" width="564" height="600" draggable="false"><b>${b.name}</b></div>`;
+  for (const [key, val] of [["--c", b.c], ["--k", b.k], ["--p", p]]) el.style.setProperty(key, val);
+  el.innerHTML = `<div class="sd"></div><div class="f lf"></div><div class="f tp"></div><div class="f sp"><i></i><b>${b.name}</b></div><div class="f cv"><img src="./assets/c-${b.yt}.webp" alt="" width="564" height="600" draggable="false"><b>${b.name}</b></div>`;
   stage.append(el);
   boxes.push({ v, b, el, sd: el.children[0], lf: el.children[1], tp: el.children[2], sp: el.children[3], cv: el.children[4], lift: 0, x: 0, o: 0 });
 }
 
 let H = 0, W = 0, gap = 0, phone = false;
 const ruler = document.createElement("canvas").getContext("2d");
-const textW = t => { ruler.font = '100px "Rozha One", Didot, serif'; return ruler.measureText(t).width / 100; };
+const textW = t => { ruler.font = '100px "Bodoni Moda", Didot, serif'; return ruler.measureText(t).width / 100; };
 function measure() {
   const probe = document.createElement("i");
   probe.style.cssText = "position:absolute;visibility:hidden;height:var(--H)";
   hero.append(probe); H = probe.offsetHeight; probe.remove();
-  W = hero.clientWidth; phone = W <= 900; gap = Math.max(3, H * .012);
+  W = hero.clientWidth; phone = W <= 900; gap = Math.max(4, H * .02);
   const line = stage.offsetTop;
   shelf.style.perspectiveOrigin = `50% ${line - H * .62}px`;
   for (const q of boxes) {
-    const h = q.h = Math.round(H * q.b.hs), w = q.w = Math.round(H * .178 * q.b.ws), d = q.d = Math.round(h * .655);
+    const h = q.h = Math.round(H * q.b.hs), w = q.w = Math.round(H * .15 * q.b.ws), d = q.d = Math.round(h * .655);
     const put = (el, ww, hh, left, top, t) => { el.style.cssText = `width:${ww}px;height:${hh}px;left:${left}px;top:${top}px;transform:${t}`; };
     put(q.sp, w, h, -w / 2, -h, `translateZ(${d / 2}px)`);
     put(q.cv, d, h, -d / 2, -h, `rotateY(90deg) translateZ(${w / 2}px)`);
@@ -68,8 +63,8 @@ function measure() {
     put(q.sd, w * 2.3, d * 1.25, -w * 1.15, -d * .625, "rotateX(90deg)");
     q.cv.style.setProperty("--h", h + "px"); q.cv.style.padding = `${d * .05}px ${d * .05}px ${d * .06}px`;
     const tw = textW(q.b.name);
-    q.sp.querySelector("b").style.fontSize = Math.min(w * .62, h * .68 / tw) + "px";
-    q.cv.querySelector("b").style.fontSize = Math.min(h * .108, d * .88 / tw) + "px";
+    q.sp.querySelector("b").style.fontSize = Math.min(w * .4, h * .7 / tw) + "px";
+    q.cv.querySelector("b").style.fontSize = Math.min(h * .072, d * .84 / tw) + "px";
   }
   wake();
 }
@@ -85,7 +80,7 @@ function place() {
   for (let i = 0; i < V; i++) {
     const idx = lo + i, q = boxes[mod(idx, V)], r = idx - s;
     q.r = r; q.o = smooth(1 - Math.abs(r));
-    q.eff = q.w + (q.d * .97 + q.w * .22 + gap * 7 - q.w) * q.o;
+    q.eff = q.w + (q.d * .97 + q.w * .22 + gap * 8 - q.w) * q.o;
     seq.push(q);
   }
   let x = 0; for (const q of seq) { q.x = x + q.eff / 2; x += q.eff + gap; }
@@ -96,20 +91,21 @@ function place() {
     const vis = Math.abs(q.x) < W * .62 + q.d;
     if (q.vis !== vis) { q.vis = vis; q.el.style.visibility = vis ? "visible" : "hidden"; }
     if (!vis) continue;
-    const o = q.o, z = -q.d / 2 * (1 - o) + o * H * (phone ? .12 : .2) + q.lift * H * .07;
-    q.el.style.transform = `translate3d(${q.x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${(-90 * o + (15 + tilt) * o).toFixed(2)}deg)`;
-    q.sp.style.setProperty("--sh", (o * .42).toFixed(3));
-    q.cv.style.setProperty("--sh", ((1 - o) * .5).toFixed(3));
+    const o = q.o, z = -q.d / 2 * (1 - o) + o * H * (phone ? .1 : .16) + q.lift * H * .07;
+    q.el.style.transform = `translate3d(${q.x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${(-90 * o + (11 + tilt) * o).toFixed(2)}deg)`;
+    q.sp.style.setProperty("--sh", (o * .3).toFixed(3));
+    q.cv.style.setProperty("--sh", ((1 - o) * .4).toFixed(3));
+    q.cv.style.setProperty("--op", smooth(o * 3.5).toFixed(3));
     q.sd.style.opacity = o.toFixed(2);
   }
 }
 function frame(now) {
   raf = 0;
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  const k = still.matches ? 1 : 1 - Math.exp(-(drag ? 18 : 4.6) * dt);
+  const k = still.matches ? 1 : 1 - Math.exp(-(drag ? 18 : 3.9) * dt);
   s += (T - s) * k;
   let moving = Math.abs(T - s) > .0004; if (!moving) s = T;
-  const want = still.matches || phone ? 0 : mx * 9;
+  const want = still.matches || phone ? 0 : mx * 6;
   tilt += (want - tilt) * (still.matches ? 1 : 1 - Math.exp(-6 * dt)); if (Math.abs(want - tilt) > .02) moving = true;
   for (const q of boxes) {
     const goal = q.v === hover && q.o < .3 ? 1 : 0;
@@ -233,7 +229,7 @@ document.querySelectorAll(".chips button").forEach(btn => btn.onclick = () => {
 
 addEventListener("resize", measure);
 measure(); document.fonts?.ready.then(measure);
-document.fonts?.load('20px "Rozha One"').then(measure).catch(() => {});
+document.fonts?.load('20px "Bodoni Moda"').then(measure).catch(() => {});
 const linked = DATA.findIndex(b => location.hash === "#box-" + b.id);
 if (linked >= 0) { s = T = start + linked; measure(); requestAnimationFrame(() => requestAnimationFrame(() => openBox(linked))); }
 })();
